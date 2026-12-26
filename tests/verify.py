@@ -42,15 +42,19 @@ subprocess.run([sys.executable, here / 'how_it_works.py'], check=True)
 paid, _ = run('PolicyPayments', holder='over')
 check([r['payment'] for r in paid] == ['p1', 'p2'], 'the policy realm answers', str(paid))
 
-rows, env = run('RequirementStatus', days=7)
+for _ in range(30): # the examples are tried once somebody asks
+    rows, env = run('RequirementStatus', days=7)
+    if any(r['tested'] == 'tested' for r in rows): break
+    time.sleep(1)
 mine = {r['id']: r for r in rows if r['realm'] == 'payments-policy'}
-want = {'limit': 'broken', 'positive': 'built', 'listed': 'built', 'notice': 'partial', 'balance': 'outdated', 'approval': 'missing', 'weekend': 'question'}
+want = {'limit': 'broken', 'positive': 'tested', 'least': 'failing', 'listed': 'built', 'notice': 'partial', 'balance': 'outdated', 'approval': 'missing', 'weekend': 'question'}
 got = {k: r['state'] for k, r in mine.items()}
 check(got == want, 'RequirementStatus gives each requirement its state', str(got))
 check({r['title'] for r in mine.values()} == {'Payments policy'}, 'and its document by title', str({r['title'] for r in mine.values()}))
 check(mine['notice']['missing'] == ['action'] and mine['balance']['outdated'] == ['PolicyBalances'], 'and what it lacks, or what is older than its words')
+check({k: (r['tested'], r['notAgreed']) for k, r in mine.items() if r['notAgreed'] or r['tested'] != 'untested'} == {'limit': ('tested', 2), 'positive': ('tested', 0), 'least': ('failing', 1)}, 'and how its examples come out, and how many nobody agreed to', str({k: (r['tested'], r['notAgreed']) for k, r in mine.items()}))
 then, _ = run('RequirementStatus', days=0)
-check(next(r['state'] for r in then if r['key'] == P + 'limit') == 'built', 'days=0 looks at no rule runs')
+check(next(r['state'] for r in then if r['key'] == P + 'limit') == 'tested', 'days=0 looks at no rule runs')
 
 src, _ = run('RequirementSource', key=P + 'limit')
 check(len(src) == 1 and src[0]['sections'][0]['title'] == 'Limits' and [d['link'] for d in src[0]['decisions']] == ['serves'], 'RequirementSource: section and decision', str(src)[:300])
@@ -63,8 +67,15 @@ check(broke and all(b['records'] == ['p1'] and '900' in str(b['because']) for b 
 check(broke and len(broke) == min(20, mine['limit']['breaks']) and broke[0]['at'] == mine['limit']['lastBroken'], 'and agrees with RequirementStatus on how many and when last')
 check(len(run('RequirementBreaks', key=P + 'limit', days=7, limit=1)[0]) == 1 and run('RequirementBreaks', key=P + 'limit', days=0)[0] == [], 'and keeps to limit and days')
 check(run('RequirementBreaks', key=P + 'approval', days=7)[0] == [], 'and is empty for a requirement no rule carries out')
-for k in set(want) - {'limit', 'approval'}: run('RequirementSource', key=P + k); run('RequirementParts', key=P + k); run('RequirementBreaks', key=P + k, days=7)
+for k in set(want) - {'limit', 'approval'}: run('RequirementSource', key=P + k); run('RequirementParts', key=P + k); run('RequirementExamples', key=P + k); run('RequirementBreaks', key=P + k, days=7)
 
+shown, _ = run('RequirementExamples', key=P + 'limit')
+check([(e['name'], e['breaks'], e['broken'], e['outcome'], e['agreed']) for e in shown] == [('exactly 20%', [], [], 'passed', False), ('just over', ['p1'], ['p1'], 'passed', False)] and json.loads(shown[0]['records'])['Payment'][0]['amount'] == 200, 'RequirementExamples: at the limit and over it', str(shown))
+shown, _ = run('RequirementExamples', key=P + 'least')
+check([(e['outcome'], e['broken']) for e in shown] == [('failed', [])] and 'P1 should be found' in shown[0]['problem'], 'RequirementExamples: one the rule gets wrong, and how', str(shown))
+shown, _ = run('RequirementExamples', key=P + 'positive')
+check([(e['agreed'], e['agreedBy'], e['agreedOn']) for e in shown] == [(True, 'the finance lead', '2026-06-01')], 'RequirementExamples: who agreed, and when', str(shown))
+check(run('RequirementExamples', key=P + 'approval')[0] == [], 'RequirementExamples: a criterion with none, no row')
 parts, _ = run('RequirementParts', key=P + 'limit')
 check([(p['kind'], p['name'], p['language'], p['file']) for p in parts] == [('ConfigRule', 'too_large', 'prolog', 'functions/checks.pl')] and 'X > 0.2 * B' in parts[0]['code'], 'RequirementParts: a rule and its code', str(parts))
 parts, _ = run('RequirementParts', key=P + 'listed')

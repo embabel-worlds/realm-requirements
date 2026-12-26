@@ -14,6 +14,7 @@ Requirements page says so by itself, and that happens only when the link is reco
 |---|---|
 | Its state, what carries it out, what it still needs | `RequirementStatus` |
 | The document's own words, how it is to be seen to be met, what was decided | `RequirementSource(key)` |
+| The made-up records it is tested on, and how each came out | `RequirementExamples(key)` |
 | The records that broke it, and why | `RequirementBreaks(key)` |
 
 Read the criteria and decisions before designing. A decision says what was turned down: do not build that.
@@ -59,13 +60,40 @@ Where the part is for a criterion or a decision too, name that as well.
 
 ## 5. Prove it
 
-Try a rule on made-up records whose answers come from the requirement's words. Run a view and read its rows
-against the criteria. Then install, run `RequirementStatus` again, and tell the person the state it gives.
+**A rule** is tested on examples that stay in the realm. Put them under the criterion they show, in `requirements/criteria/`, and write
+the criterion if there is none. Take each answer from the requirement's words before you run the rule, never from what the rule says:
+
+```yaml
+- id: limit/over
+  requirement: limit
+  text: A payment of more than 20% of the balance breaks the limit, and one of exactly 20% does not
+  examples:
+    - name: just over
+      records: { Account: [{ id: a1, balance: 1000 }], Payment: [{ id: p1, account: a1, amount: 201 }] }
+      breaks: [p1]
+    - name: exactly 20%
+      records: { Account: [{ id: a1, balance: 1000 }], Payment: [{ id: p1, account: a1, amount: 200 }] }
+      breaks: []
+```
+
+Give at least one that breaks it, one that does not, and one exactly at each limit. Validation says which fail. When every criterion has examples and
+all pass, the requirement is `tested`.
+
+**The examples are your reading of the words until the person agrees.** Show them, each in one line with its answer, and ask. Write `agreed` only for
+what a person has told you they agree with, in this conversation:
+`agreed: { by: <who they are>, date: <today>, of: <wording> }`, with `wording` from `RequirementExamples`. Never write it for them. If the wording there is not the one
+they agreed to, the example was changed since: show it again.
+
+**A view** has no examples yet: run it and read its rows against the criteria.
+
+Then install, run `RequirementStatus` again, and tell the person the state it gives.
 
 ## When the prompt is about something else
 
 - **Reworded.** Compare what was built with the new words. Change it if they ask for something else. Pin the link
   again only after that.
+- **Failing its examples.** Show the example, what the rule says of it and the requirement's words, and ask which is wrong. Never change an example only
+  to agree with the rule.
 - **Being broken.** Say which records and why, from `RequirementBreaks`. The records may be wrong, or the rule. Ask which before
   changing either, and never loosen a rule to make the page go quiet.
 - **An open question.** Put it to the person with what the records and the document say. Write down their answer as a

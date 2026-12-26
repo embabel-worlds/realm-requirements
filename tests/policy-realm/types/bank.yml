@@ -14,7 +14,7 @@
   virtualJoins:
     - { anchorLabel: AssistantUser, relationship: MADE_PAYMENT, keyField: id, recordKeyField: holder, producer: payments }
   invariants:
-    - { holds: positive, message: "A payment is for nothing or less", implements: [positive] }
+    - { holds: positive, message: "A payment is for nothing or less", implements: [positive, least] }
     - breaks: too_large
       message: "A payment is over 20% of its account's balance"
       reads: ["(Payment)-[:FROM]->(Account)", "Payment.amount", "Account.balance"]

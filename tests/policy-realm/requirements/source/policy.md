@@ -2,7 +2,7 @@
 
 ## Limits
 
-No payment may be over 20% of the balance of the account it is from. A payment is for more than nothing.
+No payment may be over 20% of the balance of the account it is from. A payment is for more than nothing. The smallest payment is 1.
 Does the limit also hold for payments made at the weekend?
 
 ## What a holder sees

@@ -52,7 +52,7 @@ test("every requirement is listed under its document with its state, worst first
   const errors = await open(page);
   await expect(page.locator(".req")).toHaveCount(rows.length);
   await expect(page.locator("#list h2")).toContainText("Payments policy");
-  await expect(page.locator(".req .chip").first()).toHaveText("Being broken");
+  await expect(page.locator(".req .chip").first()).toHaveText("Failing");
   await expect(card(page, "notice")).toContainText("Still needs: action");
   await expect(card(page, "balance")).toContainText("Reworded since");
   expect(errors).toEqual([]);
@@ -61,7 +61,7 @@ test("every requirement is listed under its document with its state, worst first
 test("a requirement opens on what broke it, the document's words and what was decided", async ({ page }) => {
   const errors = await open(page);
   await card(page, "limit").getByRole("button").first().click();
-  await expect(card(page, "limit").locator("tr")).toHaveCount(1 + captured['view:RequirementBreaks:{"days":7,"key":"payments-policy/limit"}'].data.length);
+  await expect(card(page, "limit").locator("table:not(.examples) tr")).toHaveCount(1 + captured['view:RequirementBreaks:{"days":7,"key":"payments-policy/limit"}'].data.length);
   await expect(card(page, "limit")).toContainText("p1");
   await expect(card(page, "limit").locator("blockquote")).toContainText("20% of the balance");
   await expect(card(page, "limit")).toContainText("Rejected: One fixed amount");
@@ -71,12 +71,12 @@ test("a requirement opens on what broke it, the document's words and what was de
 });
 
 for (const [id, says] of [["approval", /^Build requirement payments-policy\/approval/], ["notice", /^Finish .*It still needs: action/], ["balance", /^Check .*reworded after PolicyBalances/],
-  ["limit", /^Find out why records break .*before you change anything/], ["weekend", /^Help me settle this open question/]]) {
+  ["limit", /^Find out why records break .*before you change anything/], ["least", /^Find out why the rule .*disagrees with its examples.*which is wrong/], ["weekend", /^Help me settle this open question/]]) {
   test(`the prompt for a coding agent fits the state: ${id}`, async ({ page, context }) => {
     await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin: "https://app.test" });
     await open(page);
     await card(page, id).getByRole("button").first().click();
-    await card(page, id).getByRole("button", { name: "Copy" }).click();
+    await card(page, id).getByRole("button", { name: "Copy" }).first().click();
     const copied = await page.evaluate(() => navigator.clipboard.readText());
     expect(copied).toMatch(says);
     expect(copied).toContain("build-a-requirement skill");
@@ -130,6 +130,25 @@ test("what carries a requirement out is shown with its code and where it is writ
   await expect(card(page, "balance").locator("summary")).toContainText("made for the earlier words");
 });
 
+test("the examples a requirement is tested on are shown with what each decides, and nobody's agreement is made up", async ({ page }) => {
+  const next = rows.map((r) => (r.id === "limit" ? { ...r, state: "tested", breaks: 0 } : r));
+  await open(page, { fixtures: { [STATUS]: env(STATUS, next) } });
+  await expect(card(page, "positive").locator(".chip")).toHaveText("Tested");
+  await expect(card(page, "limit").locator(".chip")).toHaveText("Tested, not agreed");
+  await expect(card(page, "limit")).toContainText("Every example passes. 2 examples nobody has agreed to yet");
+  await card(page, "limit").getByRole("button").first().click();
+  const shown = card(page, "limit").locator(".examples");
+  await expect(shown.locator("tr", { hasText: "just over" })).toContainText(/Account a1: balance 1000Payment p1: account a1, amount 201p1PassNobody yet/);
+  await expect(shown.locator("tr", { hasText: "exactly 20%" })).toContainText(/nonePass/);
+  await expect(card(page, "limit").locator(".prompt span").last()).toContainText(/I have read and agree with these examples .*"exactly 20%" \([0-9a-f]{8}\), "just over"/);
+  await card(page, "positive").getByRole("button").first().click();
+  await expect(card(page, "positive").locator(".examples")).toContainText("the finance lead2026-06-01");
+  await expect(card(page, "positive").locator(".prompt")).toHaveCount(0);
+  await card(page, "least").getByRole("button").first().click();
+  await expect(card(page, "least").locator(".examples")).toContainText("FailP1 should be found against it, and no rule finds that");
+  await expect(card(page, "least").locator(".prompt")).toHaveCount(1);
+});
+
 test("with no requirements it says so and how to bring some in", async ({ page }) => {
   await open(page, { fixtures: { [STATUS]: env(STATUS, []) } });
   await expect(page.locator("#list")).toContainText("No realm in this world has any requirements yet");
@@ -164,7 +183,7 @@ test("How it works and the badge are there", async ({ page }) => {
   await open(page);
   await expect(page.locator("#how-it-works")).toBeHidden();
   await page.getByRole("link", { name: "How it works" }).click();
-  await expect(page.locator("#how-it-works pre")).toHaveCount(6);
+  await expect(page.locator("#how-it-works pre")).toHaveCount(7);
   await expect(page.locator("#embabel-badge a")).toHaveAttribute("href", /worlds\.embabel\.com/);
   await expect(page.locator("#embabel-badge")).toBeInViewport();
 });

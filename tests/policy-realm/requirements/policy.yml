@@ -1,5 +1,6 @@
 - { id: limit, text: "No payment may be over 20% of the balance of the account it is from", kind: constraint, source: { document: requirements/source/policy.md, section: policy/limits } }
 - { id: positive, text: "A payment is for more than nothing", kind: constraint, source: { document: requirements/source/policy.md, section: policy/limits } }
+- { id: least, text: "The smallest payment is 1", kind: constraint, source: { document: requirements/source/policy.md, section: policy/limits } }
 - { id: listed, text: "A holder can see every payment made from their account", kind: statement, source: { document: requirements/source/policy.md, section: policy/seeing } }
 - { id: notice, text: "A holder is told of a payment on the day it is made, and can look it up", kind: statement, needs: [view, action], source: { document: requirements/source/policy.md, section: policy/seeing } }
 - { id: balance, text: "A holder sees the balance each payment left behind", kind: statement, source: { document: requirements/source/policy.md, section: policy/seeing } }

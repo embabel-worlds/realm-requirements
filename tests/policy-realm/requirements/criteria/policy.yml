@@ -1,1 +1,29 @@
 - { id: approval/new, requirement: approval, title: A new payee, text: "WHEN a payment goes to a payee not paid before THEN it waits for a second person" }
+- id: limit/over
+  requirement: limit
+  title: Over a fifth
+  text: "A payment of more than 20% of the balance breaks the limit, and one of exactly 20% does not"
+  examples:
+    - name: just over
+      records: { Account: [{ id: a1, balance: 1000 }], Payment: [{ id: p1, account: a1, amount: 201 }] }
+      breaks: [p1]
+    - name: exactly 20%
+      records: { Account: [{ id: a1, balance: 1000 }], Payment: [{ id: p1, account: a1, amount: 200 }] }
+      breaks: []
+- id: positive/nothing
+  requirement: positive
+  title: For nothing
+  text: "A payment of 0 is not for more than nothing"
+  examples:
+    - name: nothing and something
+      records: { Payment: [{ id: p1, amount: 0 }, { id: p2, amount: 5 }] }
+      breaks: [p1]
+      agreed: { by: the finance lead, date: 2026-06-01, of: d2b28887 }
+- id: least/half
+  requirement: least
+  title: Half
+  text: "A payment of 0.5 is too small, and one of 1 is not"
+  examples:
+    - name: half and one
+      records: { Payment: [{ id: p1, amount: 0.5 }, { id: p2, amount: 1 }] }
+      breaks: [p1]

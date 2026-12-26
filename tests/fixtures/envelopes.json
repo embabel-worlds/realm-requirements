@@ -1,6 +1,6 @@
 {
  "view:PolicyPayments:{\"holder\":\"over\"}": {
-  "executionId": "exec_ac181841-2f4e-43ff-b4f9-145bb1111692",
+  "executionId": "exec_8f83422e-49a1-4d20-873c-235823413a1a",
   "operationId": "PolicyPayments",
   "contractVersion": "1",
   "status": "SUCCEEDED",
@@ -31,14 +31,14 @@
    "balance": "a.balance"
   },
   "metrics": {
-   "durationMs": 522,
+   "durationMs": 181,
    "externalCalls": 0,
    "semanticCalls": 0,
    "cacheHit": true
   }
  },
  "view:RequirementStatus:{\"days\":7}": {
-  "executionId": "exec_49131ec6-6439-4c17-b2a5-3d8afb2c37ec",
+  "executionId": "exec_da32de49-0277-461e-a05c-66ded9082cb4",
   "operationId": "RequirementStatus",
   "contractVersion": "1",
   "status": "SUCCEEDED",
@@ -57,6 +57,8 @@
     "implementedBy": [],
     "missing": [],
     "outdated": [],
+    "tested": "untested",
+    "notAgreed": 0,
     "breaks": 0,
     "refused": 0,
     "lastBroken": null,
@@ -78,10 +80,33 @@
     "outdated": [
      "PolicyBalances"
     ],
+    "tested": "untested",
+    "notAgreed": 0,
     "breaks": 0,
     "refused": 0,
     "lastBroken": null,
     "state": "outdated"
+   },
+   {
+    "key": "payments-policy/least",
+    "id": "least",
+    "realm": "payments-policy",
+    "text": "The smallest payment is 1",
+    "kind": "constraint",
+    "document": "requirements/source/policy.md",
+    "title": "Payments policy",
+    "section": "payments-policy/policy/limits",
+    "implementedBy": [
+     "rule positive"
+    ],
+    "missing": [],
+    "outdated": [],
+    "tested": "failing",
+    "notAgreed": 1,
+    "breaks": 0,
+    "refused": 0,
+    "lastBroken": null,
+    "state": "failing"
    },
    {
     "key": "payments-policy/limit",
@@ -97,9 +122,11 @@
     ],
     "missing": [],
     "outdated": [],
-    "breaks": 8,
+    "tested": "tested",
+    "notAgreed": 2,
+    "breaks": 9,
     "refused": 0,
-    "lastBroken": "2026-12-26T12:59:43.526694Z",
+    "lastBroken": "2026-12-26T13:27:33.372391Z",
     "state": "broken"
    },
    {
@@ -116,6 +143,8 @@
     ],
     "missing": [],
     "outdated": [],
+    "tested": "untested",
+    "notAgreed": 0,
     "breaks": 0,
     "refused": 0,
     "lastBroken": null,
@@ -137,6 +166,8 @@
      "action"
     ],
     "outdated": [],
+    "tested": "untested",
+    "notAgreed": 0,
     "breaks": 0,
     "refused": 0,
     "lastBroken": null,
@@ -156,10 +187,12 @@
     ],
     "missing": [],
     "outdated": [],
+    "tested": "tested",
+    "notAgreed": 0,
     "breaks": 0,
     "refused": 0,
     "lastBroken": null,
-    "state": "built"
+    "state": "tested"
    },
    {
     "key": "payments-policy/weekend",
@@ -173,6 +206,8 @@
     "implementedBy": [],
     "missing": [],
     "outdated": [],
+    "tested": "untested",
+    "notAgreed": 0,
     "breaks": 0,
     "refused": 0,
     "lastBroken": null,
@@ -193,18 +228,20 @@
    "implementedBy": "q.implementedBy",
    "missing": "q.missing",
    "outdated": "outdated",
+   "tested": "q.tested",
+   "notAgreed": "q.notAgreed",
    "breaks": "size(breaks)",
    "refused": "size(refusals)"
   },
   "metrics": {
-   "durationMs": 333,
+   "durationMs": 274,
    "externalCalls": 0,
    "semanticCalls": 0,
    "cacheHit": true
   }
  },
  "view:RequirementStatus:{\"days\":0}": {
-  "executionId": "exec_be7b84e7-94e6-4c31-b6ca-495854403da3",
+  "executionId": "exec_e0863730-78b2-4cbc-81b0-ef77a395d3b2",
   "operationId": "RequirementStatus",
   "contractVersion": "1",
   "status": "SUCCEEDED",
@@ -223,6 +260,8 @@
     "implementedBy": [],
     "missing": [],
     "outdated": [],
+    "tested": "untested",
+    "notAgreed": 0,
     "breaks": 0,
     "refused": 0,
     "lastBroken": null,
@@ -244,10 +283,33 @@
     "outdated": [
      "PolicyBalances"
     ],
+    "tested": "untested",
+    "notAgreed": 0,
     "breaks": 0,
     "refused": 0,
     "lastBroken": null,
     "state": "outdated"
+   },
+   {
+    "key": "payments-policy/least",
+    "id": "least",
+    "realm": "payments-policy",
+    "text": "The smallest payment is 1",
+    "kind": "constraint",
+    "document": "requirements/source/policy.md",
+    "title": "Payments policy",
+    "section": "payments-policy/policy/limits",
+    "implementedBy": [
+     "rule positive"
+    ],
+    "missing": [],
+    "outdated": [],
+    "tested": "failing",
+    "notAgreed": 1,
+    "breaks": 0,
+    "refused": 0,
+    "lastBroken": null,
+    "state": "failing"
    },
    {
     "key": "payments-policy/limit",
@@ -263,10 +325,12 @@
     ],
     "missing": [],
     "outdated": [],
+    "tested": "tested",
+    "notAgreed": 2,
     "breaks": 0,
     "refused": 0,
     "lastBroken": null,
-    "state": "built"
+    "state": "tested"
    },
    {
     "key": "payments-policy/listed",
@@ -282,6 +346,8 @@
     ],
     "missing": [],
     "outdated": [],
+    "tested": "untested",
+    "notAgreed": 0,
     "breaks": 0,
     "refused": 0,
     "lastBroken": null,
@@ -303,6 +369,8 @@
      "action"
     ],
     "outdated": [],
+    "tested": "untested",
+    "notAgreed": 0,
     "breaks": 0,
     "refused": 0,
     "lastBroken": null,
@@ -322,10 +390,12 @@
     ],
     "missing": [],
     "outdated": [],
+    "tested": "tested",
+    "notAgreed": 0,
     "breaks": 0,
     "refused": 0,
     "lastBroken": null,
-    "state": "built"
+    "state": "tested"
    },
    {
     "key": "payments-policy/weekend",
@@ -339,6 +409,8 @@
     "implementedBy": [],
     "missing": [],
     "outdated": [],
+    "tested": "untested",
+    "notAgreed": 0,
     "breaks": 0,
     "refused": 0,
     "lastBroken": null,
@@ -359,18 +431,20 @@
    "implementedBy": "q.implementedBy",
    "missing": "q.missing",
    "outdated": "outdated",
+   "tested": "q.tested",
+   "notAgreed": "q.notAgreed",
    "breaks": "size(breaks)",
    "refused": "size(refusals)"
   },
   "metrics": {
-   "durationMs": 359,
+   "durationMs": 357,
    "externalCalls": 0,
    "semanticCalls": 0,
    "cacheHit": true
   }
  },
  "view:RequirementSource:{\"key\":\"payments-policy/limit\"}": {
-  "executionId": "exec_f62844d8-3c39-461a-ac26-b1299c190cce",
+  "executionId": "exec_58f7cf85-fc5c-4086-8b79-83049b29b9d5",
   "operationId": "RequirementSource",
   "contractVersion": "1",
   "status": "SUCCEEDED",
@@ -384,10 +458,17 @@
     "sections": [
      {
       "title": "Limits",
-      "text": "No payment may be over 20% of the balance of the account it is from. A payment is for more than nothing. Does the limit also hold for payments made at the weekend?"
+      "text": "No payment may be over 20% of the balance of the account it is from. A payment is for more than nothing. The smallest payment is 1. Does the limit also hold for payments made at the weekend?"
      }
     ],
-    "criteria": [],
+    "criteria": [
+     {
+      "id": "limit/over",
+      "title": "Over a fifth",
+      "text": "A payment of more than 20% of the balance breaks the limit, and one of exactly 20% does not",
+      "implementedBy": []
+     }
+    ],
     "decisions": [
      {
       "id": "adr/0001-share-of-balance",
@@ -411,14 +492,14 @@
    "issues": "q.issues"
   },
   "metrics": {
-   "durationMs": 402,
+   "durationMs": 316,
    "externalCalls": 0,
    "semanticCalls": 0,
    "cacheHit": true
   }
  },
  "view:RequirementSource:{\"key\":\"payments-policy/approval\"}": {
-  "executionId": "exec_7474906d-0b5d-4bee-8fef-1251555f1620",
+  "executionId": "exec_d9704a7e-51bc-41df-b831-259fc0246d0d",
   "operationId": "RequirementSource",
   "contractVersion": "1",
   "status": "SUCCEEDED",
@@ -458,14 +539,14 @@
    "issues": "q.issues"
   },
   "metrics": {
-   "durationMs": 451,
+   "durationMs": 328,
    "externalCalls": 0,
    "semanticCalls": 0,
    "cacheHit": true
   }
  },
  "view:RequirementSource:{\"key\":\"payments-policy/nothing\"}": {
-  "executionId": "exec_fa52e4d7-0783-471a-868d-560dc9f1ee1f",
+  "executionId": "exec_ecfe4b93-43b9-408e-96ea-3456b85f1793",
   "operationId": "RequirementSource",
   "contractVersion": "1",
   "status": "SUCCEEDED",
@@ -486,20 +567,33 @@
    "issues": "q.issues"
   },
   "metrics": {
-   "durationMs": 328,
+   "durationMs": 305,
    "externalCalls": 0,
    "semanticCalls": 0,
    "cacheHit": true
   }
  },
  "view:RequirementBreaks:{\"days\":7,\"key\":\"payments-policy/limit\"}": {
-  "executionId": "exec_6027b5f6-e8d6-45c7-947e-91f3c5ce1e6a",
+  "executionId": "exec_667f0cc1-59b3-4936-b631-7a23bb4da777",
   "operationId": "RequirementBreaks",
   "contractVersion": "1",
   "status": "SUCCEEDED",
   "outcome": "OK",
   "outputType": "rows",
   "data": [
+   {
+    "at": "2026-12-26T13:27:33.372391Z",
+    "rule": "too_large",
+    "type": "Payment",
+    "says": "A payment is over 20% of its account's balance",
+    "broken": 1,
+    "checked": 2,
+    "records": [
+     "p1"
+    ],
+    "because": "paid_from(p1, a1), amount(p1, 900), balance(a1, 1000)",
+    "action": "noted"
+   },
    {
     "at": "2026-12-26T12:59:43.526694Z",
     "rule": "too_large",
@@ -619,14 +713,14 @@
    "action": "c.action"
   },
   "metrics": {
-   "durationMs": 93,
+   "durationMs": 90,
    "externalCalls": 0,
    "semanticCalls": 0,
    "cacheHit": true
   }
  },
  "view:RequirementBreaks:{\"days\":7,\"key\":\"payments-policy/limit\",\"limit\":1}": {
-  "executionId": "exec_849a9e55-9375-4f8d-a909-0807f61e8511",
+  "executionId": "exec_0566d479-a5f0-402b-a0a5-516124323d74",
   "operationId": "RequirementBreaks",
   "contractVersion": "1",
   "status": "SUCCEEDED",
@@ -634,7 +728,7 @@
   "outputType": "rows",
   "data": [
    {
-    "at": "2026-12-26T12:59:43.526694Z",
+    "at": "2026-12-26T13:27:33.372391Z",
     "rule": "too_large",
     "type": "Payment",
     "says": "A payment is over 20% of its account's balance",
@@ -661,14 +755,14 @@
    "action": "c.action"
   },
   "metrics": {
-   "durationMs": 90,
+   "durationMs": 82,
    "externalCalls": 0,
    "semanticCalls": 0,
    "cacheHit": true
   }
  },
  "view:RequirementBreaks:{\"days\":0,\"key\":\"payments-policy/limit\"}": {
-  "executionId": "exec_97d53903-392c-4bb9-8948-384609bccc3c",
+  "executionId": "exec_c80ae901-9db3-4161-a395-dc67e38a2afb",
   "operationId": "RequirementBreaks",
   "contractVersion": "1",
   "status": "SUCCEEDED",
@@ -689,14 +783,14 @@
    "action": "c.action"
   },
   "metrics": {
-   "durationMs": 80,
+   "durationMs": 113,
    "externalCalls": 0,
    "semanticCalls": 0,
    "cacheHit": true
   }
  },
  "view:RequirementBreaks:{\"days\":7,\"key\":\"payments-policy/approval\"}": {
-  "executionId": "exec_8c480d6a-78b2-4a1b-a187-712d1b002ad8",
+  "executionId": "exec_8aa64bb9-a5c3-4f13-aa18-dd698fbeaec7",
   "operationId": "RequirementBreaks",
   "contractVersion": "1",
   "status": "SUCCEEDED",
@@ -717,14 +811,14 @@
    "action": "c.action"
   },
   "metrics": {
-   "durationMs": 81,
+   "durationMs": 84,
    "externalCalls": 0,
    "semanticCalls": 0,
    "cacheHit": true
   }
  },
- "view:RequirementSource:{\"key\":\"payments-policy/balance\"}": {
-  "executionId": "exec_0c85df8b-c9f5-413b-9c17-e2465ca237f6",
+ "view:RequirementSource:{\"key\":\"payments-policy/listed\"}": {
+  "executionId": "exec_55794b95-3ae1-45c9-9498-f64737e3e239",
   "operationId": "RequirementSource",
   "contractVersion": "1",
   "status": "SUCCEEDED",
@@ -732,8 +826,8 @@
   "outputType": "rows",
   "data": [
    {
-    "key": "payments-policy/balance",
-    "text": "A holder sees the balance each payment left behind",
+    "key": "payments-policy/listed",
+    "text": "A holder can see every payment made from their account",
     "document": "requirements/source/policy.md",
     "sections": [
      {
@@ -755,14 +849,14 @@
    "issues": "q.issues"
   },
   "metrics": {
-   "durationMs": 313,
+   "durationMs": 285,
    "externalCalls": 0,
    "semanticCalls": 0,
    "cacheHit": true
   }
  },
- "view:RequirementParts:{\"key\":\"payments-policy/balance\"}": {
-  "executionId": "exec_199c6a63-616d-422b-845c-bb168c585036",
+ "view:RequirementParts:{\"key\":\"payments-policy/listed\"}": {
+  "executionId": "exec_c30fdc26-4f91-47e2-84ae-b9fdec85b126",
   "operationId": "RequirementParts",
   "contractVersion": "1",
   "status": "SUCCEEDED",
@@ -771,14 +865,14 @@
   "data": [
    {
     "kind": "ConfigView",
-    "name": "PolicyBalances",
+    "name": "PolicyPayments",
     "language": null,
     "realm": "payments-policy",
     "file": "views/payments.yml",
-    "line": 8,
-    "code": "name: PolicyBalances\ndescription: The balance behind each payment of a holder.\nparams:\n  holder: { type: string, required: true, description: \"Whose payments.\" }\ncypher: |\n  MATCH (u:AssistantUser {id: $holder})-[:MADE_PAYMENT]->(p:Payment)-[:FROM]->(a:Account)\n  RETURN a.id AS account, a.balance AS balance",
+    "line": 1,
+    "code": "name: PolicyPayments\ndescription: The payments of one account holder, with the account each is from. SELECT THIS for \"what was paid\".\nparams:\n  holder: { type: string, required: true, description: \"Whose payments, such as 'over' or 'fine'.\" }\ncypher: |\n  MATCH (u:AssistantUser {id: $holder})-[:MADE_PAYMENT]->(p:Payment)-[:FROM]->(a:Account)\n  RETURN p.id AS payment, p.amount AS amount, a.balance AS balance",
     "url": null,
-    "outdated": true
+    "outdated": false
    }
   ],
   "warnings": [],
@@ -793,14 +887,54 @@
    "url": "p.url"
   },
   "metrics": {
-   "durationMs": 97,
+   "durationMs": 96,
    "externalCalls": 0,
    "semanticCalls": 0,
    "cacheHit": true
   }
  },
- "view:RequirementBreaks:{\"days\":7,\"key\":\"payments-policy/balance\"}": {
-  "executionId": "exec_c1c5cce4-5b10-432d-acf8-1891695872ca",
+ "view:RequirementExamples:{\"key\":\"payments-policy/listed\"}": {
+  "executionId": "exec_d54ec43a-e1c9-426f-9a09-5bbbf9d69722",
+  "operationId": "RequirementExamples",
+  "contractVersion": "1",
+  "status": "SUCCEEDED",
+  "outcome": "EMPTY",
+  "outputType": "rows",
+  "data": [],
+  "warnings": [
+   {
+    "code": "NOT_IN_READ",
+    "message": "No record this query reached is named exactly as given, but it reached only some, so this does not show that none exists. A record is the one asked about only if its name is the question's in full."
+   },
+   {
+    "code": "NOT_IN_READ",
+    "message": "No record this query reached is named exactly as given, but it reached only some, so this does not show that none exists. A record is the one asked about only if its name is the question's in full."
+   }
+  ],
+  "error": null,
+  "columnSources": {
+   "criterion": "c.id",
+   "text": "c.text",
+   "name": "e.name",
+   "records": "e.records",
+   "breaks": "e.breaks",
+   "broken": "e.broken",
+   "outcome": "e.outcome",
+   "problem": "e.problem",
+   "agreed": "e.agreed",
+   "agreedBy": "e.agreedBy",
+   "agreedOn": "e.agreedOn",
+   "wording": "e.wording"
+  },
+  "metrics": {
+   "durationMs": 145,
+   "externalCalls": 0,
+   "semanticCalls": 0,
+   "cacheHit": true
+  }
+ },
+ "view:RequirementBreaks:{\"days\":7,\"key\":\"payments-policy/listed\"}": {
+  "executionId": "exec_8d1e5116-0422-4922-a428-c7e4e4411620",
   "operationId": "RequirementBreaks",
   "contractVersion": "1",
   "status": "SUCCEEDED",
@@ -821,14 +955,14 @@
    "action": "c.action"
   },
   "metrics": {
-   "durationMs": 78,
+   "durationMs": 89,
    "externalCalls": 0,
    "semanticCalls": 0,
    "cacheHit": true
   }
  },
- "view:RequirementSource:{\"key\":\"payments-policy/positive\"}": {
-  "executionId": "exec_0e30e2ed-a2b9-43f8-931d-c9d5b5172c55",
+ "view:RequirementSource:{\"key\":\"payments-policy/least\"}": {
+  "executionId": "exec_75355b6a-02c5-4fc0-b60e-71a99cd320d5",
   "operationId": "RequirementSource",
   "contractVersion": "1",
   "status": "SUCCEEDED",
@@ -836,16 +970,23 @@
   "outputType": "rows",
   "data": [
    {
-    "key": "payments-policy/positive",
-    "text": "A payment is for more than nothing",
+    "key": "payments-policy/least",
+    "text": "The smallest payment is 1",
     "document": "requirements/source/policy.md",
     "sections": [
      {
       "title": "Limits",
-      "text": "No payment may be over 20% of the balance of the account it is from. A payment is for more than nothing. Does the limit also hold for payments made at the weekend?"
+      "text": "No payment may be over 20% of the balance of the account it is from. A payment is for more than nothing. The smallest payment is 1. Does the limit also hold for payments made at the weekend?"
      }
     ],
-    "criteria": [],
+    "criteria": [
+     {
+      "id": "least/half",
+      "title": "Half",
+      "text": "A payment of 0.5 is too small, and one of 1 is not",
+      "implementedBy": []
+     }
+    ],
     "decisions": [],
     "issues": []
    }
@@ -859,14 +1000,14 @@
    "issues": "q.issues"
   },
   "metrics": {
-   "durationMs": 317,
+   "durationMs": 278,
    "externalCalls": 0,
    "semanticCalls": 0,
    "cacheHit": true
   }
  },
- "view:RequirementParts:{\"key\":\"payments-policy/positive\"}": {
-  "executionId": "exec_cc231597-1dd7-4e15-a759-1231f5063fb2",
+ "view:RequirementParts:{\"key\":\"payments-policy/least\"}": {
+  "executionId": "exec_93c80bfe-3d27-4e64-971a-c51abb225cc3",
   "operationId": "RequirementParts",
   "contractVersion": "1",
   "status": "SUCCEEDED",
@@ -897,14 +1038,62 @@
    "url": "p.url"
   },
   "metrics": {
-   "durationMs": 99,
+   "durationMs": 98,
    "externalCalls": 0,
    "semanticCalls": 0,
    "cacheHit": true
   }
  },
- "view:RequirementBreaks:{\"days\":7,\"key\":\"payments-policy/positive\"}": {
-  "executionId": "exec_912f600a-2ab5-4fff-8237-7be3c6bfe9c5",
+ "view:RequirementExamples:{\"key\":\"payments-policy/least\"}": {
+  "executionId": "exec_d7967a35-c2aa-4650-8af8-28ff5a252784",
+  "operationId": "RequirementExamples",
+  "contractVersion": "1",
+  "status": "SUCCEEDED",
+  "outcome": "OK",
+  "outputType": "rows",
+  "data": [
+   {
+    "criterion": "least/half",
+    "text": "A payment of 0.5 is too small, and one of 1 is not",
+    "name": "half and one",
+    "records": "{\"Payment\":[{\"id\":\"p1\",\"amount\":0.5},{\"id\":\"p2\",\"amount\":1}]}",
+    "breaks": [
+     "p1"
+    ],
+    "broken": [],
+    "outcome": "failed",
+    "problem": "P1 should be found against it, and no rule finds that",
+    "agreed": false,
+    "agreedBy": null,
+    "agreedOn": null,
+    "wording": "0f2c65b5"
+   }
+  ],
+  "warnings": [],
+  "error": null,
+  "columnSources": {
+   "criterion": "c.id",
+   "text": "c.text",
+   "name": "e.name",
+   "records": "e.records",
+   "breaks": "e.breaks",
+   "broken": "e.broken",
+   "outcome": "e.outcome",
+   "problem": "e.problem",
+   "agreed": "e.agreed",
+   "agreedBy": "e.agreedBy",
+   "agreedOn": "e.agreedOn",
+   "wording": "e.wording"
+  },
+  "metrics": {
+   "durationMs": 127,
+   "externalCalls": 0,
+   "semanticCalls": 0,
+   "cacheHit": true
+  }
+ },
+ "view:RequirementBreaks:{\"days\":7,\"key\":\"payments-policy/least\"}": {
+  "executionId": "exec_930eff19-82ae-4908-a134-6dee322f3484",
   "operationId": "RequirementBreaks",
   "contractVersion": "1",
   "status": "SUCCEEDED",
@@ -925,14 +1114,319 @@
    "action": "c.action"
   },
   "metrics": {
-   "durationMs": 96,
+   "durationMs": 84,
+   "externalCalls": 0,
+   "semanticCalls": 0,
+   "cacheHit": true
+  }
+ },
+ "view:RequirementSource:{\"key\":\"payments-policy/balance\"}": {
+  "executionId": "exec_30b758af-88f9-4aa6-976a-6028d0191070",
+  "operationId": "RequirementSource",
+  "contractVersion": "1",
+  "status": "SUCCEEDED",
+  "outcome": "OK",
+  "outputType": "rows",
+  "data": [
+   {
+    "key": "payments-policy/balance",
+    "text": "A holder sees the balance each payment left behind",
+    "document": "requirements/source/policy.md",
+    "sections": [
+     {
+      "title": "What a holder sees",
+      "text": "A holder can see every payment made from their account, and the balance each left behind. They are told of a payment on the day it is made."
+     }
+    ],
+    "criteria": [],
+    "decisions": [],
+    "issues": []
+   }
+  ],
+  "warnings": [],
+  "error": null,
+  "columnSources": {
+   "key": "q.key",
+   "text": "q.text",
+   "document": "q.document",
+   "issues": "q.issues"
+  },
+  "metrics": {
+   "durationMs": 286,
+   "externalCalls": 0,
+   "semanticCalls": 0,
+   "cacheHit": true
+  }
+ },
+ "view:RequirementParts:{\"key\":\"payments-policy/balance\"}": {
+  "executionId": "exec_6aeb8d01-0ee2-41ac-8358-d925d2a5437c",
+  "operationId": "RequirementParts",
+  "contractVersion": "1",
+  "status": "SUCCEEDED",
+  "outcome": "OK",
+  "outputType": "rows",
+  "data": [
+   {
+    "kind": "ConfigView",
+    "name": "PolicyBalances",
+    "language": null,
+    "realm": "payments-policy",
+    "file": "views/payments.yml",
+    "line": 8,
+    "code": "name: PolicyBalances\ndescription: The balance behind each payment of a holder.\nparams:\n  holder: { type: string, required: true, description: \"Whose payments.\" }\ncypher: |\n  MATCH (u:AssistantUser {id: $holder})-[:MADE_PAYMENT]->(p:Payment)-[:FROM]->(a:Account)\n  RETURN a.id AS account, a.balance AS balance",
+    "url": null,
+    "outdated": true
+   }
+  ],
+  "warnings": [],
+  "error": null,
+  "columnSources": {
+   "name": "p.name",
+   "language": "p.language",
+   "realm": "p.realm",
+   "file": "p.file",
+   "line": "p.line",
+   "code": "p.code",
+   "url": "p.url"
+  },
+  "metrics": {
+   "durationMs": 124,
+   "externalCalls": 0,
+   "semanticCalls": 0,
+   "cacheHit": true
+  }
+ },
+ "view:RequirementExamples:{\"key\":\"payments-policy/balance\"}": {
+  "executionId": "exec_b2678b7d-6e24-44e4-8720-148c2f922198",
+  "operationId": "RequirementExamples",
+  "contractVersion": "1",
+  "status": "SUCCEEDED",
+  "outcome": "EMPTY",
+  "outputType": "rows",
+  "data": [],
+  "warnings": [
+   {
+    "code": "NOT_IN_READ",
+    "message": "No record this query reached is named exactly as given, but it reached only some, so this does not show that none exists. A record is the one asked about only if its name is the question's in full."
+   },
+   {
+    "code": "NOT_IN_READ",
+    "message": "No record this query reached is named exactly as given, but it reached only some, so this does not show that none exists. A record is the one asked about only if its name is the question's in full."
+   }
+  ],
+  "error": null,
+  "columnSources": {
+   "criterion": "c.id",
+   "text": "c.text",
+   "name": "e.name",
+   "records": "e.records",
+   "breaks": "e.breaks",
+   "broken": "e.broken",
+   "outcome": "e.outcome",
+   "problem": "e.problem",
+   "agreed": "e.agreed",
+   "agreedBy": "e.agreedBy",
+   "agreedOn": "e.agreedOn",
+   "wording": "e.wording"
+  },
+  "metrics": {
+   "durationMs": 121,
+   "externalCalls": 0,
+   "semanticCalls": 0,
+   "cacheHit": true
+  }
+ },
+ "view:RequirementBreaks:{\"days\":7,\"key\":\"payments-policy/balance\"}": {
+  "executionId": "exec_16b41c7d-8804-434c-9f22-1fb5db076f15",
+  "operationId": "RequirementBreaks",
+  "contractVersion": "1",
+  "status": "SUCCEEDED",
+  "outcome": "EMPTY",
+  "outputType": "rows",
+  "data": [],
+  "warnings": [],
+  "error": null,
+  "columnSources": {
+   "at": "c.at",
+   "rule": "c.rule",
+   "type": "c.type",
+   "says": "c.says",
+   "broken": "c.broken",
+   "checked": "c.records",
+   "records": "c.named",
+   "because": "c.because",
+   "action": "c.action"
+  },
+  "metrics": {
+   "durationMs": 78,
+   "externalCalls": 0,
+   "semanticCalls": 0,
+   "cacheHit": true
+  }
+ },
+ "view:RequirementSource:{\"key\":\"payments-policy/positive\"}": {
+  "executionId": "exec_3027c0d7-4eed-4562-8ffb-33d0676b20f2",
+  "operationId": "RequirementSource",
+  "contractVersion": "1",
+  "status": "SUCCEEDED",
+  "outcome": "OK",
+  "outputType": "rows",
+  "data": [
+   {
+    "key": "payments-policy/positive",
+    "text": "A payment is for more than nothing",
+    "document": "requirements/source/policy.md",
+    "sections": [
+     {
+      "title": "Limits",
+      "text": "No payment may be over 20% of the balance of the account it is from. A payment is for more than nothing. The smallest payment is 1. Does the limit also hold for payments made at the weekend?"
+     }
+    ],
+    "criteria": [
+     {
+      "id": "positive/nothing",
+      "title": "For nothing",
+      "text": "A payment of 0 is not for more than nothing",
+      "implementedBy": []
+     }
+    ],
+    "decisions": [],
+    "issues": []
+   }
+  ],
+  "warnings": [],
+  "error": null,
+  "columnSources": {
+   "key": "q.key",
+   "text": "q.text",
+   "document": "q.document",
+   "issues": "q.issues"
+  },
+  "metrics": {
+   "durationMs": 286,
+   "externalCalls": 0,
+   "semanticCalls": 0,
+   "cacheHit": true
+  }
+ },
+ "view:RequirementParts:{\"key\":\"payments-policy/positive\"}": {
+  "executionId": "exec_393827af-0b85-4a0d-b2b8-45bf9fe3b835",
+  "operationId": "RequirementParts",
+  "contractVersion": "1",
+  "status": "SUCCEEDED",
+  "outcome": "OK",
+  "outputType": "rows",
+  "data": [
+   {
+    "kind": "ConfigRule",
+    "name": "positive",
+    "language": "lisp",
+    "realm": "payments-policy",
+    "file": "functions/checks.clj",
+    "line": 1,
+    "code": "(defn positive \"A payment is more than nothing\" [p] (> (get-or (:amount p) 0) 0))",
+    "url": null,
+    "outdated": false
+   }
+  ],
+  "warnings": [],
+  "error": null,
+  "columnSources": {
+   "name": "p.name",
+   "language": "p.language",
+   "realm": "p.realm",
+   "file": "p.file",
+   "line": "p.line",
+   "code": "p.code",
+   "url": "p.url"
+  },
+  "metrics": {
+   "durationMs": 130,
+   "externalCalls": 0,
+   "semanticCalls": 0,
+   "cacheHit": true
+  }
+ },
+ "view:RequirementExamples:{\"key\":\"payments-policy/positive\"}": {
+  "executionId": "exec_9ddf20a6-e9f6-4e27-bec2-e5f0245825d7",
+  "operationId": "RequirementExamples",
+  "contractVersion": "1",
+  "status": "SUCCEEDED",
+  "outcome": "OK",
+  "outputType": "rows",
+  "data": [
+   {
+    "criterion": "positive/nothing",
+    "text": "A payment of 0 is not for more than nothing",
+    "name": "nothing and something",
+    "records": "{\"Payment\":[{\"id\":\"p1\",\"amount\":0},{\"id\":\"p2\",\"amount\":5}]}",
+    "breaks": [
+     "p1"
+    ],
+    "broken": [
+     "p1"
+    ],
+    "outcome": "passed",
+    "problem": null,
+    "agreed": true,
+    "agreedBy": "the finance lead",
+    "agreedOn": "2026-06-01",
+    "wording": "d2b28887"
+   }
+  ],
+  "warnings": [],
+  "error": null,
+  "columnSources": {
+   "criterion": "c.id",
+   "text": "c.text",
+   "name": "e.name",
+   "records": "e.records",
+   "breaks": "e.breaks",
+   "broken": "e.broken",
+   "outcome": "e.outcome",
+   "problem": "e.problem",
+   "agreed": "e.agreed",
+   "agreedBy": "e.agreedBy",
+   "agreedOn": "e.agreedOn",
+   "wording": "e.wording"
+  },
+  "metrics": {
+   "durationMs": 113,
+   "externalCalls": 0,
+   "semanticCalls": 0,
+   "cacheHit": true
+  }
+ },
+ "view:RequirementBreaks:{\"days\":7,\"key\":\"payments-policy/positive\"}": {
+  "executionId": "exec_23ff5af4-ad84-4d34-b652-78b360d33afe",
+  "operationId": "RequirementBreaks",
+  "contractVersion": "1",
+  "status": "SUCCEEDED",
+  "outcome": "EMPTY",
+  "outputType": "rows",
+  "data": [],
+  "warnings": [],
+  "error": null,
+  "columnSources": {
+   "at": "c.at",
+   "rule": "c.rule",
+   "type": "c.type",
+   "says": "c.says",
+   "broken": "c.broken",
+   "checked": "c.records",
+   "records": "c.named",
+   "because": "c.because",
+   "action": "c.action"
+  },
+  "metrics": {
+   "durationMs": 79,
    "externalCalls": 0,
    "semanticCalls": 0,
    "cacheHit": true
   }
  },
  "view:RequirementSource:{\"key\":\"payments-policy/notice\"}": {
-  "executionId": "exec_ba0ba7de-ffca-43d3-9528-e51823723e24",
+  "executionId": "exec_b50a5969-898f-42d6-8b0f-e3e9484d74f5",
   "operationId": "RequirementSource",
   "contractVersion": "1",
   "status": "SUCCEEDED",
@@ -963,14 +1457,14 @@
    "issues": "q.issues"
   },
   "metrics": {
-   "durationMs": 317,
+   "durationMs": 289,
    "externalCalls": 0,
    "semanticCalls": 0,
    "cacheHit": true
   }
  },
  "view:RequirementParts:{\"key\":\"payments-policy/notice\"}": {
-  "executionId": "exec_70b22abe-4825-476e-8496-d73110c6ecb7",
+  "executionId": "exec_508c2bfe-d4c6-4329-9181-c5e77f0a3945",
   "operationId": "RequirementParts",
   "contractVersion": "1",
   "status": "SUCCEEDED",
@@ -1007,8 +1501,48 @@
    "cacheHit": true
   }
  },
+ "view:RequirementExamples:{\"key\":\"payments-policy/notice\"}": {
+  "executionId": "exec_ebcbea19-a8a3-48d3-aaf6-83a599802835",
+  "operationId": "RequirementExamples",
+  "contractVersion": "1",
+  "status": "SUCCEEDED",
+  "outcome": "EMPTY",
+  "outputType": "rows",
+  "data": [],
+  "warnings": [
+   {
+    "code": "NOT_IN_READ",
+    "message": "No record this query reached is named exactly as given, but it reached only some, so this does not show that none exists. A record is the one asked about only if its name is the question's in full."
+   },
+   {
+    "code": "NOT_IN_READ",
+    "message": "No record this query reached is named exactly as given, but it reached only some, so this does not show that none exists. A record is the one asked about only if its name is the question's in full."
+   }
+  ],
+  "error": null,
+  "columnSources": {
+   "criterion": "c.id",
+   "text": "c.text",
+   "name": "e.name",
+   "records": "e.records",
+   "breaks": "e.breaks",
+   "broken": "e.broken",
+   "outcome": "e.outcome",
+   "problem": "e.problem",
+   "agreed": "e.agreed",
+   "agreedBy": "e.agreedBy",
+   "agreedOn": "e.agreedOn",
+   "wording": "e.wording"
+  },
+  "metrics": {
+   "durationMs": 122,
+   "externalCalls": 0,
+   "semanticCalls": 0,
+   "cacheHit": true
+  }
+ },
  "view:RequirementBreaks:{\"days\":7,\"key\":\"payments-policy/notice\"}": {
-  "executionId": "exec_d2425254-eb62-4a15-855e-a30bf0b96168",
+  "executionId": "exec_707645c0-1931-4c65-86c7-7d61319f6c1a",
   "operationId": "RequirementBreaks",
   "contractVersion": "1",
   "status": "SUCCEEDED",
@@ -1029,14 +1563,14 @@
    "action": "c.action"
   },
   "metrics": {
-   "durationMs": 81,
+   "durationMs": 78,
    "externalCalls": 0,
    "semanticCalls": 0,
    "cacheHit": true
   }
  },
  "view:RequirementSource:{\"key\":\"payments-policy/weekend\"}": {
-  "executionId": "exec_9e3ac5e0-b588-4cff-9b66-6a093105ef8d",
+  "executionId": "exec_672a01f2-b1e4-4eae-9e99-ed1c3cc06ad2",
   "operationId": "RequirementSource",
   "contractVersion": "1",
   "status": "SUCCEEDED",
@@ -1050,7 +1584,7 @@
     "sections": [
      {
       "title": "Limits",
-      "text": "No payment may be over 20% of the balance of the account it is from. A payment is for more than nothing. Does the limit also hold for payments made at the weekend?"
+      "text": "No payment may be over 20% of the balance of the account it is from. A payment is for more than nothing. The smallest payment is 1. Does the limit also hold for payments made at the weekend?"
      }
     ],
     "criteria": [],
@@ -1067,14 +1601,14 @@
    "issues": "q.issues"
   },
   "metrics": {
-   "durationMs": 274,
+   "durationMs": 283,
    "externalCalls": 0,
    "semanticCalls": 0,
    "cacheHit": true
   }
  },
  "view:RequirementParts:{\"key\":\"payments-policy/weekend\"}": {
-  "executionId": "exec_b9823916-683a-4a35-afa1-56f12b9efbc4",
+  "executionId": "exec_0dfe9e7c-8302-4b20-a179-dfdb5c51aa45",
   "operationId": "RequirementParts",
   "contractVersion": "1",
   "status": "SUCCEEDED",
@@ -1091,34 +1625,6 @@
    "line": "p.line",
    "code": "p.code",
    "url": "p.url"
-  },
-  "metrics": {
-   "durationMs": 89,
-   "externalCalls": 0,
-   "semanticCalls": 0,
-   "cacheHit": true
-  }
- },
- "view:RequirementBreaks:{\"days\":7,\"key\":\"payments-policy/weekend\"}": {
-  "executionId": "exec_fcd75064-6bf6-4f61-bc12-a7e631f80ee0",
-  "operationId": "RequirementBreaks",
-  "contractVersion": "1",
-  "status": "SUCCEEDED",
-  "outcome": "EMPTY",
-  "outputType": "rows",
-  "data": [],
-  "warnings": [],
-  "error": null,
-  "columnSources": {
-   "at": "c.at",
-   "rule": "c.rule",
-   "type": "c.type",
-   "says": "c.says",
-   "broken": "c.broken",
-   "checked": "c.records",
-   "records": "c.named",
-   "because": "c.because",
-   "action": "c.action"
   },
   "metrics": {
    "durationMs": 99,
@@ -1127,84 +1633,48 @@
    "cacheHit": true
   }
  },
- "view:RequirementSource:{\"key\":\"payments-policy/listed\"}": {
-  "executionId": "exec_17f10593-22d8-4e3b-971e-48ff86353f81",
-  "operationId": "RequirementSource",
+ "view:RequirementExamples:{\"key\":\"payments-policy/weekend\"}": {
+  "executionId": "exec_3d6ff89b-b468-4e43-bbbc-88eb9cf6b5b9",
+  "operationId": "RequirementExamples",
   "contractVersion": "1",
   "status": "SUCCEEDED",
-  "outcome": "OK",
+  "outcome": "EMPTY",
   "outputType": "rows",
-  "data": [
+  "data": [],
+  "warnings": [
    {
-    "key": "payments-policy/listed",
-    "text": "A holder can see every payment made from their account",
-    "document": "requirements/source/policy.md",
-    "sections": [
-     {
-      "title": "What a holder sees",
-      "text": "A holder can see every payment made from their account, and the balance each left behind. They are told of a payment on the day it is made."
-     }
-    ],
-    "criteria": [],
-    "decisions": [],
-    "issues": []
+    "code": "NOT_IN_READ",
+    "message": "No record this query reached is named exactly as given, but it reached only some, so this does not show that none exists. A record is the one asked about only if its name is the question's in full."
+   },
+   {
+    "code": "NOT_IN_READ",
+    "message": "No record this query reached is named exactly as given, but it reached only some, so this does not show that none exists. A record is the one asked about only if its name is the question's in full."
    }
   ],
-  "warnings": [],
   "error": null,
   "columnSources": {
-   "key": "q.key",
-   "text": "q.text",
-   "document": "q.document",
-   "issues": "q.issues"
+   "criterion": "c.id",
+   "text": "c.text",
+   "name": "e.name",
+   "records": "e.records",
+   "breaks": "e.breaks",
+   "broken": "e.broken",
+   "outcome": "e.outcome",
+   "problem": "e.problem",
+   "agreed": "e.agreed",
+   "agreedBy": "e.agreedBy",
+   "agreedOn": "e.agreedOn",
+   "wording": "e.wording"
   },
   "metrics": {
-   "durationMs": 263,
+   "durationMs": 117,
    "externalCalls": 0,
    "semanticCalls": 0,
    "cacheHit": true
   }
  },
- "view:RequirementParts:{\"key\":\"payments-policy/listed\"}": {
-  "executionId": "exec_bef6de36-84e5-42f2-817e-0d67f464623d",
-  "operationId": "RequirementParts",
-  "contractVersion": "1",
-  "status": "SUCCEEDED",
-  "outcome": "OK",
-  "outputType": "rows",
-  "data": [
-   {
-    "kind": "ConfigView",
-    "name": "PolicyPayments",
-    "language": null,
-    "realm": "payments-policy",
-    "file": "views/payments.yml",
-    "line": 1,
-    "code": "name: PolicyPayments\ndescription: The payments of one account holder, with the account each is from. SELECT THIS for \"what was paid\".\nparams:\n  holder: { type: string, required: true, description: \"Whose payments, such as 'over' or 'fine'.\" }\ncypher: |\n  MATCH (u:AssistantUser {id: $holder})-[:MADE_PAYMENT]->(p:Payment)-[:FROM]->(a:Account)\n  RETURN p.id AS payment, p.amount AS amount, a.balance AS balance",
-    "url": null,
-    "outdated": false
-   }
-  ],
-  "warnings": [],
-  "error": null,
-  "columnSources": {
-   "name": "p.name",
-   "language": "p.language",
-   "realm": "p.realm",
-   "file": "p.file",
-   "line": "p.line",
-   "code": "p.code",
-   "url": "p.url"
-  },
-  "metrics": {
-   "durationMs": 85,
-   "externalCalls": 0,
-   "semanticCalls": 0,
-   "cacheHit": true
-  }
- },
- "view:RequirementBreaks:{\"days\":7,\"key\":\"payments-policy/listed\"}": {
-  "executionId": "exec_59dd635a-1936-4cbf-b49a-83c73e955856",
+ "view:RequirementBreaks:{\"days\":7,\"key\":\"payments-policy/weekend\"}": {
+  "executionId": "exec_307077e6-4a2a-426e-b7e3-f7f84e270535",
   "operationId": "RequirementBreaks",
   "contractVersion": "1",
   "status": "SUCCEEDED",
@@ -1225,14 +1695,114 @@
    "action": "c.action"
   },
   "metrics": {
-   "durationMs": 84,
+   "durationMs": 79,
+   "externalCalls": 0,
+   "semanticCalls": 0,
+   "cacheHit": true
+  }
+ },
+ "view:RequirementExamples:{\"key\":\"payments-policy/limit\"}": {
+  "executionId": "exec_da6c4a7f-0c72-45ee-86db-8da819b36f00",
+  "operationId": "RequirementExamples",
+  "contractVersion": "1",
+  "status": "SUCCEEDED",
+  "outcome": "OK",
+  "outputType": "rows",
+  "data": [
+   {
+    "criterion": "limit/over",
+    "text": "A payment of more than 20% of the balance breaks the limit, and one of exactly 20% does not",
+    "name": "exactly 20%",
+    "records": "{\"Account\":[{\"id\":\"a1\",\"balance\":1000}],\"Payment\":[{\"id\":\"p1\",\"account\":\"a1\",\"amount\":200}]}",
+    "breaks": [],
+    "broken": [],
+    "outcome": "passed",
+    "problem": null,
+    "agreed": false,
+    "agreedBy": null,
+    "agreedOn": null,
+    "wording": "d2a97b58"
+   },
+   {
+    "criterion": "limit/over",
+    "text": "A payment of more than 20% of the balance breaks the limit, and one of exactly 20% does not",
+    "name": "just over",
+    "records": "{\"Account\":[{\"id\":\"a1\",\"balance\":1000}],\"Payment\":[{\"id\":\"p1\",\"account\":\"a1\",\"amount\":201}]}",
+    "breaks": [
+     "p1"
+    ],
+    "broken": [
+     "p1"
+    ],
+    "outcome": "passed",
+    "problem": null,
+    "agreed": false,
+    "agreedBy": null,
+    "agreedOn": null,
+    "wording": "648cf3e8"
+   }
+  ],
+  "warnings": [],
+  "error": null,
+  "columnSources": {
+   "criterion": "c.id",
+   "text": "c.text",
+   "name": "e.name",
+   "records": "e.records",
+   "breaks": "e.breaks",
+   "broken": "e.broken",
+   "outcome": "e.outcome",
+   "problem": "e.problem",
+   "agreed": "e.agreed",
+   "agreedBy": "e.agreedBy",
+   "agreedOn": "e.agreedOn",
+   "wording": "e.wording"
+  },
+  "metrics": {
+   "durationMs": 114,
+   "externalCalls": 0,
+   "semanticCalls": 0,
+   "cacheHit": true
+  }
+ },
+ "view:RequirementExamples:{\"key\":\"payments-policy/approval\"}": {
+  "executionId": "exec_db837636-b11a-4794-a8af-1af5e24b68e6",
+  "operationId": "RequirementExamples",
+  "contractVersion": "1",
+  "status": "SUCCEEDED",
+  "outcome": "EMPTY",
+  "outputType": "rows",
+  "data": [],
+  "warnings": [
+   {
+    "code": "NOT_IN_READ",
+    "message": "No record this query reached is named exactly as given, but it reached only some, so this does not show that none exists. A record is the one asked about only if its name is the question's in full."
+   }
+  ],
+  "error": null,
+  "columnSources": {
+   "criterion": "c.id",
+   "text": "c.text",
+   "name": "e.name",
+   "records": "e.records",
+   "breaks": "e.breaks",
+   "broken": "e.broken",
+   "outcome": "e.outcome",
+   "problem": "e.problem",
+   "agreed": "e.agreed",
+   "agreedBy": "e.agreedBy",
+   "agreedOn": "e.agreedOn",
+   "wording": "e.wording"
+  },
+  "metrics": {
+   "durationMs": 119,
    "externalCalls": 0,
    "semanticCalls": 0,
    "cacheHit": true
   }
  },
  "view:RequirementParts:{\"key\":\"payments-policy/limit\"}": {
-  "executionId": "exec_cd7c0384-a5fe-44e8-b2cf-0319cce7db63",
+  "executionId": "exec_60b5cd35-7e89-4641-9e7f-6866d40ccb8f",
   "operationId": "RequirementParts",
   "contractVersion": "1",
   "status": "SUCCEEDED",
@@ -1263,14 +1833,14 @@
    "url": "p.url"
   },
   "metrics": {
-   "durationMs": 129,
+   "durationMs": 98,
    "externalCalls": 0,
    "semanticCalls": 0,
    "cacheHit": true
   }
  },
  "view:RequirementParts:{\"key\":\"payments-policy/approval\"}": {
-  "executionId": "exec_00138928-74ef-4386-b59d-16619bbbc7a8",
+  "executionId": "exec_cf32fd89-4733-45f1-a604-e30ce9d9a8b1",
   "operationId": "RequirementParts",
   "contractVersion": "1",
   "status": "SUCCEEDED",
@@ -1289,14 +1859,14 @@
    "url": "p.url"
   },
   "metrics": {
-   "durationMs": 86,
+   "durationMs": 94,
    "externalCalls": 0,
    "semanticCalls": 0,
    "cacheHit": true
   }
  },
  "view:RequirementBuilders:{}": {
-  "executionId": "exec_54be5f21-c450-41cb-a278-be9c83aa7b76",
+  "executionId": "exec_e504358c-a559-4034-8ff6-aa322ccbcd60",
   "operationId": "RequirementBuilders",
   "contractVersion": "1",
   "status": "SUCCEEDED",
@@ -1324,7 +1894,7 @@
   }
  },
  "view:PartsNobodyAskedFor:{}": {
-  "executionId": "exec_238b3d85-7293-4f09-bacd-b704eaefc4d8",
+  "executionId": "exec_6c611a0c-3929-4cc8-b6bc-9d687fd49929",
   "operationId": "PartsNobodyAskedFor",
   "contractVersion": "1",
   "status": "SUCCEEDED",
@@ -1349,7 +1919,7 @@
    "name": "p.name"
   },
   "metrics": {
-   "durationMs": 201,
+   "durationMs": 233,
    "externalCalls": 0,
    "semanticCalls": 0,
    "cacheHit": true
