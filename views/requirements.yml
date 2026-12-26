@@ -4,9 +4,10 @@
     Every requirement of this world and what became of it. SELECT THIS for "which requirements are
     built", "what did we ask for that is not there", "requirements coverage", "which requirements are
     being broken". One row per requirement, with its words, its document (`title`) and section, and `state`:
-    'broken' (records broke one of its rules in the last `days` days), 'outdated' (reworded since
+    'failing' (a rule made for it gives another answer than an example of it says), 'broken' (records broke one of its rules in the last `days` days), 'outdated' (reworded since
     something was built for it), 'missing' (nothing carries it out), 'partial' (it needs a kind of
-    part it has not got), 'built', or 'question' (left open, so nothing to build). 'built' says
+    part it has not got), 'tested' (every criterion has examples and all pass, `notAgreed` of them not
+    yet agreed to by a person), 'built', or 'question' (left open, so nothing to build). 'built' says
     something was made for it, not that it is satisfied. A write a rule refused is not a break:
     it is in `refused`.
   params:
@@ -29,14 +30,16 @@
          [c IN checks WHERE c.key IN own AND c.action <> 'refused'] AS breaks,
          [c IN checks WHERE c.key IN own AND c.action = 'refused'] AS refusals
     RETURN q.key AS key, q.id AS id, q.realm AS realm, q.text AS text, q.kind AS kind,
-           q.document AS document, title, q.section AS section, q.implementedBy AS implementedBy, q.missing AS missing, outdated,
+           q.document AS document, title, q.section AS section, q.implementedBy AS implementedBy, q.missing AS missing, outdated, q.tested AS tested, q.notAgreed AS notAgreed,
            size(breaks) AS breaks, size(refusals) AS refused,
            reduce(last = null, c IN breaks | CASE WHEN last IS NULL OR c.at > last THEN c.at ELSE last END) AS lastBroken,
            CASE WHEN q.kind = 'question' THEN 'question'
+                WHEN q.tested = 'failing' THEN 'failing'
                 WHEN size(breaks) > 0 THEN 'broken'
                 WHEN size(outdated) > 0 THEN 'outdated'
                 WHEN size(q.implementedBy) = 0 THEN 'missing'
                 WHEN size(q.missing) > 0 THEN 'partial'
+                WHEN q.tested = 'tested' THEN 'tested'
                 ELSE 'built' END AS state
     ORDER BY realm, document, id
 
@@ -60,6 +63,23 @@
          link: CASE WHEN $key IN d.overrules THEN 'overrules' WHEN $key IN d.upholds THEN 'upholds' ELSE 'serves' END}) AS decisions
     RETURN q.key AS key, q.text AS text, q.document AS document, [s IN sections WHERE s.title IS NOT NULL] AS sections,
            [c IN criteria WHERE c.id IS NOT NULL] AS criteria, [d IN decisions WHERE d.id IS NOT NULL] AS decisions, q.issues AS issues
+
+- name: RequirementExamples
+  description: >-
+    The made-up records a requirement is tested on, and how each came out. SELECT THIS for "how is this
+    tested", "which example fails", "what have we not agreed to yet". One row per example: the
+    criterion's words, the `records` by type as JSON, which of them should break the requirement
+    (`breaks`), which the rules find (`broken`), its `outcome`, and who agreed that it is right.
+  params:
+    key: { type: string, required: true, description: "The requirement's key, `<realm>/<id>`, as RequirementStatus returns it." }
+  cypher: |
+    MATCH (me:AssistantUser)-[:HAS_CONFIG]->(e:SpecExample) WHERE e.requirement = $key
+    WITH collect(e) AS examples
+    MATCH (me:AssistantUser)-[:HAS_CONFIG]->(c:SpecCriterion) WHERE c.requirement = $key
+    UNWIND [e IN examples WHERE e.criterion = c.key] AS e
+    RETURN c.id AS criterion, c.text AS text, e.name AS name, e.records AS records, e.breaks AS breaks, e.broken AS broken,
+           e.outcome AS outcome, e.problem AS problem, e.agreed AS agreed, e.agreedBy AS agreedBy, e.agreedOn AS agreedOn, e.wording AS wording
+    ORDER BY criterion, name
 
 - name: RequirementParts
   description: >-

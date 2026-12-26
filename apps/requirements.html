@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="/api/v1/apps-runtime/v1/theme.css">
 <script src="/api/v1/apps-runtime/v1/embabel.js"></script>
 <script type="application/embabel-app+json">
-{"version": 1, "name": "requirements", "requires": {"lenses": [], "views": ["RequirementStatus", "RequirementSource", "RequirementParts", "RequirementBreaks", "RequirementBuilders", "PartsNobodyAskedFor"], "realms": ["requirements"], "namespaces": []}}
+{"version": 1, "name": "requirements", "requires": {"lenses": [], "views": ["RequirementStatus", "RequirementSource", "RequirementParts", "RequirementExamples", "RequirementBreaks", "RequirementBuilders", "PartsNobodyAskedFor"], "realms": ["requirements"], "namespaces": []}}
 </script>
 <style>
   :root { --good:#2e7d4f; --good-bg:#e7f5ec; --info:#4a5fc1; --info-bg:#eceffc; }
@@ -32,10 +32,11 @@
   .req > button { display:grid; grid-template-columns:120px 1fr; gap:14px; width:100%; text-align:left; background:none; border:0; padding:12px 16px; align-items:start; }
   .req .what { overflow-wrap:anywhere; } .req .by { display:block; font-size:13px; color:var(--embabel-text-muted); }
   .chip { display:inline-block; font-size:12.5px; font-weight:600; padding:2px 9px; border-radius:999px; white-space:nowrap; justify-self:start; }
-  .broken { color:var(--embabel-error); background:var(--embabel-error-bg); } .missing, .partial, .outdated { color:var(--embabel-warning); background:var(--embabel-warning-bg); }
-  .built { color:var(--good); background:var(--good-bg); } .question { color:var(--info); background:var(--info-bg); }
-  .bar .broken { background:var(--embabel-error); } .bar .missing { background:var(--embabel-warning); } .bar .partial, .bar .outdated { background:var(--embabel-warning); opacity:.6; }
-  .bar .built { background:var(--good); } .bar .question { background:var(--info); }
+  .broken, .failing { color:var(--embabel-error); background:var(--embabel-error-bg); } .missing, .partial, .outdated { color:var(--embabel-warning); background:var(--embabel-warning-bg); }
+  .built { color:var(--good); background:var(--good-bg); } .tested { color:var(--embabel-surface, #fff); background:var(--good); } .tested.unagreed { color:var(--good); background:none; box-shadow:inset 0 0 0 1.5px var(--good); }
+  .good { color:var(--good); } .bad { color:var(--embabel-error); } .question { color:var(--info); background:var(--info-bg); }
+  .bar .broken, .bar .failing { background:var(--embabel-error); } .bar .missing { background:var(--embabel-warning); } .bar .partial, .bar .outdated { background:var(--embabel-warning); opacity:.6; }
+  .bar .built { background:var(--good); opacity:.55; } .bar .tested { background:var(--good); } .bar .question { background:var(--info); }
   .detail { padding:2px 16px 16px; border-top:1px solid var(--embabel-border); }
   blockquote { margin:4px 0; padding:2px 0 2px 14px; border-left:3px solid var(--embabel-border); overflow-wrap:anywhere; }
   .detail ul { margin:4px 0; padding-left:20px; }
@@ -85,14 +86,16 @@ WITH q, head([d IN documents WHERE d.document = q.document AND d.key STARTS WITH
      [c IN checks WHERE c.key IN own AND c.action &lt;&gt; &#x27;refused&#x27;] AS breaks,
      [c IN checks WHERE c.key IN own AND c.action = &#x27;refused&#x27;] AS refusals
 RETURN q.key AS key, q.id AS id, q.realm AS realm, q.text AS text, q.kind AS kind,
-       q.document AS document, title, q.section AS section, q.implementedBy AS implementedBy, q.missing AS missing, outdated,
+       q.document AS document, title, q.section AS section, q.implementedBy AS implementedBy, q.missing AS missing, outdated, q.tested AS tested, q.notAgreed AS notAgreed,
        size(breaks) AS breaks, size(refusals) AS refused,
        reduce(last = null, c IN breaks | CASE WHEN last IS NULL OR c.at &gt; last THEN c.at ELSE last END) AS lastBroken,
        CASE WHEN q.kind = &#x27;question&#x27; THEN &#x27;question&#x27;
+            WHEN q.tested = &#x27;failing&#x27; THEN &#x27;failing&#x27;
             WHEN size(breaks) &gt; 0 THEN &#x27;broken&#x27;
             WHEN size(outdated) &gt; 0 THEN &#x27;outdated&#x27;
             WHEN size(q.implementedBy) = 0 THEN &#x27;missing&#x27;
             WHEN size(q.missing) &gt; 0 THEN &#x27;partial&#x27;
+            WHEN q.tested = &#x27;tested&#x27; THEN &#x27;tested&#x27;
             ELSE &#x27;built&#x27; END AS state
 ORDER BY realm, document, id</pre>
 <h4>RequirementSource: key (required)</h4>
@@ -108,6 +111,15 @@ WITH q, sections, criteria, collect({id: d.id, title: d.title, decided: d.decide
      link: CASE WHEN $key IN d.overrules THEN &#x27;overrules&#x27; WHEN $key IN d.upholds THEN &#x27;upholds&#x27; ELSE &#x27;serves&#x27; END}) AS decisions
 RETURN q.key AS key, q.text AS text, q.document AS document, [s IN sections WHERE s.title IS NOT NULL] AS sections,
        [c IN criteria WHERE c.id IS NOT NULL] AS criteria, [d IN decisions WHERE d.id IS NOT NULL] AS decisions, q.issues AS issues</pre>
+<h4>RequirementExamples: key (required)</h4>
+<p>The made-up records a requirement is tested on, and how each came out.</p>
+<pre>MATCH (me:AssistantUser)-[:HAS_CONFIG]-&gt;(e:SpecExample) WHERE e.requirement = $key
+WITH collect(e) AS examples
+MATCH (me:AssistantUser)-[:HAS_CONFIG]-&gt;(c:SpecCriterion) WHERE c.requirement = $key
+UNWIND [e IN examples WHERE e.criterion = c.key] AS e
+RETURN c.id AS criterion, c.text AS text, e.name AS name, e.records AS records, e.breaks AS breaks, e.broken AS broken,
+       e.outcome AS outcome, e.problem AS problem, e.agreed AS agreed, e.agreedBy AS agreedBy, e.agreedOn AS agreedOn, e.wording AS wording
+ORDER BY criterion, name</pre>
 <h4>RequirementParts: key (required)</h4>
 <p>What carries a requirement out, with its code.</p>
 <pre>MATCH (me:AssistantUser)-[:HAS_CONFIG]-&gt;(p:ConfigPart) WHERE $key IN p.implements
@@ -139,6 +151,7 @@ RETURN d.enabled AS enabled, d.everConnected AS everConnected, d.lastSeenAt AS l
     <h3>When it looks wrong</h3>
     <ul>
       <li><b>Built</b> means that something says it was made for the requirement. It does not prove that the requirement is satisfied.</li>
+      <li><b>Tested</b> means that the rules made for it find what they should in every example of every criterion. It says nothing of other records, and until a person has agreed to the examples they are somebody's reading of the words. Only rules are tried on examples yet: what a view, an action or an app carries out stays at built.</li>
       <li><b>Being broken</b> counts the last 7 days, and only records that somebody or something read or wrote. A rule is run on those, not on everything a source holds, so a requirement whose records nobody has looked at shows as built. A write that a rule refused is not counted: the rule did its job.</li>
       <li><b>Something was built and still shows as not built.</b> Nothing recorded the link. It belongs beside the rule, or in <code>requirements/traces/</code> of the realm that states the requirement.</li>
       <li><b>No requirements at all.</b> No realm in this world has any. A specification can be imported into one.</li>
@@ -151,7 +164,7 @@ RETURN d.enabled AS enabled, d.everConnected AS everConnected, d.lastSeenAt AS l
 (() => {
   const DAYS = 7, $ = (s) => document.querySelector(s), esc = embabel.html.escape;
   const STATES = [
-    ['broken', 'Being broken'], ['missing', 'Not built'], ['partial', 'Partly built'], ['outdated', 'Reworded since'], ['question', 'Open question'], ['built', 'Built'],
+    ['failing', 'Failing'], ['broken', 'Being broken'], ['missing', 'Not built'], ['partial', 'Partly built'], ['outdated', 'Reworded since'], ['question', 'Open question'], ['built', 'Built'], ['tested', 'Tested'],
   ];
   const NAME = Object.fromEntries(STATES), GAPS = ['missing', 'partial', 'outdated'];
   const KINDS = { ConfigView: 'view', ConfigRule: 'rule', ConfigAction: 'action', ConfigApp: 'app', ConfigType: 'type', ConfigVerb: 'verb', ConfigSkill: 'skill' };
@@ -172,6 +185,7 @@ RETURN d.enabled AS enabled, d.everConnected AS everConnected, d.lastSeenAt AS l
       missing: `Build ${named}`,
       partial: `Finish ${named}. It still needs: ${list(q.missing)}`,
       outdated: `Check ${named}. It was reworded after ${list(q.outdated)} was built`,
+      failing: `Find out why the rule made for ${named} disagrees with its examples, and tell me which is wrong before you change either`,
       broken: `Find out why records break ${named}, and tell me before you change anything`,
       question: `Help me settle this open question, ${q.key} in my Embabel world: "${q.text}"`,
     }[q.state];
@@ -179,12 +193,29 @@ RETURN d.enabled AS enabled, d.everConnected AS everConnected, d.lastSeenAt AS l
   }
   const promptBox = (text) => `<div class="prompt"><span>${esc(text)}</span><button class="copy" type="button" data-copy="${esc(text)}">Copy</button></div>`;
 
+  const unagreed = (q) => q.state === 'tested' && q.notAgreed > 0;
   function under(q) {
     const by = q.implementedBy.length ? `By ${list(q.implementedBy.map(esc))}` : '';
     if (q.state === 'broken') return `${by}. Broken in ${many(q.breaks, 'check')} in the last ${DAYS} days, last on ${when(q.lastBroken)}`;
     if (q.state === 'outdated') return `${by}. The words changed after ${list(q.outdated.map(esc))} was built`;
     if (q.state === 'partial') return `${by}. Still needs: ${list(q.missing.map(esc))}`;
-    return by + (q.refused ? `. Refused ${many(q.refused, 'write')} in the last ${DAYS} days` : '');
+    if (q.state === 'failing') return `${by}. It gives another answer than an example of the requirement`;
+    return by + (q.state === 'tested' ? `. Every example passes${q.notAgreed ? `. ${many(q.notAgreed, 'example')} nobody has agreed to yet` : ''}` : '') + (q.refused ? `. Refused ${many(q.refused, 'write')} in the last ${DAYS} days` : '');
+  }
+
+  /* The records of an example in words: `Payment p1: account a1, amount 201`. */
+  function records(e) {
+    const said = (r) => Object.entries(r).filter(([k]) => k !== 'id').map(([k, v]) => `${k} ${typeof v === 'object' ? JSON.stringify(v) : v}`).join(', ');
+    return Object.entries(JSON.parse(e.records)).flatMap(([type, all]) => all.map((r) => esc(`${type} ${r.id ?? ''}${said(r) ? ': ' + said(r) : ''}`))).join('<br>');
+  }
+  function examples(q, all) {
+    const ids = (xs) => xs.length ? xs.map(esc).join(', ') : 'none';
+    const result = (e) => ({ passed: '<b class="good">Pass</b>', failed: `<b class="bad">Fail</b><br><span class="muted">${esc(e.problem)}</span>` }[e.outcome] || `Not tried<br><span class="muted">${esc(e.problem)}</span>`);
+    const word = (e) => e.agreed ? `${esc(e.agreedBy)}<br><span class="muted">${esc(e.agreedOn)}</span>` : e.agreedBy ? 'Changed since it was agreed' : 'Nobody yet';
+    const left = all.filter((e) => !e.agreed);
+    return `<h4>Examples it is tested on</h4><div class="scroll"><table class="examples"><tr><th>Example</th><th>Made-up records</th><th>Should break it</th><th>Result</th><th>Agreed by</th></tr>${all.map((e) =>
+      `<tr><td>${esc(e.name)}</td><td>${records(e)}</td><td>${ids(e.breaks)}</td><td>${result(e)}</td><td>${word(e)}</td></tr>`).join('')}</table></div>
+      ${left.length && left.every((e) => e.outcome === 'passed') ? `<p class="muted">Read each: is that what the requirement means? If so, tell your coding agent:</p>${promptBox(`I have read and agree with ${left.length === 1 ? 'this example' : 'these examples'} of requirement ${q.key} in my Embabel world: ${left.map((e) => `"${e.name}" (${e.wording})`).join(', ')}. Record that I did. Use the build-a-requirement skill.`)}` : ''}`;
   }
 
   const LANGUAGE = { lisp: 'Lisp', prolog: 'Prolog', cypher: 'Cypher' };
@@ -205,6 +236,7 @@ RETURN d.enabled AS enabled, d.everConnected AS everConnected, d.lastSeenAt AS l
     if (prompt) out.push(`<h4>For your coding agent</h4>${promptBox(prompt)}`);
     if (got.breaks.length) out.push(`<h4>What broke it</h4><div class="scroll"><table><tr><th>When</th><th>Records</th><th>Why</th><th>What was done</th></tr>${got.breaks.map((b) =>
       `<tr><td>${when(b.at)}</td><td>${esc((b.records || []).join(', '))}${b.broken > (b.records || []).length ? ` and ${embabel.format.number(b.broken - (b.records || []).length)} more` : ''}</td><td>${esc(b.says)}${b.because ? `<br><span class="muted">${esc([].concat(b.because).join('; '))}</span>` : ''}</td><td>${{ refused: 'The write was refused', observed: 'The write was sent', noted: 'Reported with the answer' }[b.action] || esc(b.action)}</td></tr>`).join('')}</table></div>`);
+    if (got.examples.length) out.push(examples(q, got.examples));
     if (got.parts.length) out.push(`<h4>What carries it out</h4>${got.parts.map(part).join('')}`);
     for (const x of (s && s.sections) || []) if (x.text) out.push(`<h4>In the document, under “${esc(x.title)}”</h4><blockquote>${esc(x.text)}</blockquote>`);
     if (s && s.criteria.length) out.push(`<h4>How it is to be seen to be met</h4><ul>${s.criteria.map((c) => `<li>${esc(c.text)}${c.implementedBy.length ? ` <span class="muted">(${c.implementedBy.map(esc).join(', ')})</span>` : ''}</li>`).join('')}</ul>`);
@@ -230,15 +262,15 @@ RETURN d.enabled AS enabled, d.everConnected AS everConnected, d.lastSeenAt AS l
     for (const q of rows) if (!filter || q.state === filter) { const k = q.realm + '|' + (q.document || ''); groups.set(k, [...(groups.get(k) || []), q]); }
     const order = STATES.map(([s]) => s);
     $('#list').innerHTML = [...groups.values()].map((g) => `<h2>${esc(g[0].title || docName(g[0].document))}<small>${esc(g[0].realm)}</small></h2>${g.sort((a, b) => order.indexOf(a.state) - order.indexOf(b.state)).map((q) =>
-      `<div class="req" data-key="${esc(q.key)}"><button type="button" aria-expanded="${open.has(q.key)}"><span class="chip ${q.state}">${NAME[q.state]}</span><span class="what">${esc(q.text)}<span class="by">${under(q)}</span></span></button>${open.has(q.key) ? `<div class="detail">${detail(q)}</div>` : ''}</div>`).join('')}`).join('');
+      `<div class="req" data-key="${esc(q.key)}"><button type="button" aria-expanded="${open.has(q.key)}"><span class="chip ${q.state}${unagreed(q) ? ' unagreed' : ''}">${NAME[q.state]}${unagreed(q) ? ', not agreed' : ''}</span><span class="what">${esc(q.text)}<span class="by">${under(q)}</span></span></button>${open.has(q.key) ? `<div class="detail">${detail(q)}</div>` : ''}</div>`).join('')}`).join('');
   }
 
-  const forget = (key) => [['RequirementSource', { key }], ['RequirementParts', { key }], ['RequirementBreaks', { key, days: DAYS }]].forEach(([v, args]) => embabel.cache.invalidate('view', v, args));
+  const forget = (key) => [['RequirementSource', { key }], ['RequirementParts', { key }], ['RequirementExamples', { key }], ['RequirementBreaks', { key, days: DAYS }]].forEach(([v, args]) => embabel.cache.invalidate('view', v, args));
 
   async function load(key) {
     try {
-      const [source, parts, breaks] = await Promise.all([view('RequirementSource', { key }), view('RequirementParts', { key }), view('RequirementBreaks', { key, days: DAYS })]);
-      details.set(key, { source: source[0], parts, breaks });
+      const [source, parts, examples, breaks] = await Promise.all([view('RequirementSource', { key }), view('RequirementParts', { key }), view('RequirementExamples', { key }), view('RequirementBreaks', { key, days: DAYS })]);
+      details.set(key, { source: source[0], parts, examples, breaks });
     } catch (e) { details.set(key, { error: e.message }); }
     draw();
   }

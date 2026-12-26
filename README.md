@@ -7,12 +7,15 @@ from, with what was built for it and what is wrong. The realm holds no requireme
 
 | The page says | It means |
 |---|---|
+| Failing | a rule made for it gives another answer than an example of it says |
 | Being broken | records broke one of its rules in the last 7 days |
 | Not built | nothing in the world says it was made for this |
 | Partly built | the requirement needs a kind of part it has not got |
 | Reworded since | its words changed after something was built for it |
 | Open question | the document left it open |
 | Built | something says it was made for this. It does not say that the requirement is satisfied |
+| Tested | every criterion has examples and the rules made for it get each right. Only rules can be tested so |
+| Tested, not agreed | the same, and nobody has yet said that some of the examples are what the requirement means |
 
 ## Building from it
 
@@ -27,6 +30,7 @@ again every 20 seconds while it is in view, so the result appears by itself.
 |---|---|
 | `RequirementStatus(days?)` | every requirement and its state |
 | `RequirementSource(key)` | the document's words, the criteria, the decisions and the issues |
+| `RequirementExamples(key)` | the made-up records it is tested on, how each came out and who agreed to it |
 | `RequirementParts(key)` | what carries it out, with its code, file and line |
 | `RequirementBreaks(key, days?, limit?)` | the records that broke it, and why |
 | `PartsNobodyAskedFor()` | what was built that names no requirement, in realms that state some |
@@ -37,7 +41,7 @@ again every 20 seconds while it is in view, so the result appears by itself.
 - **A rule is run on records that are read or written,** not on everything a source holds. A requirement whose records
   nobody has looked at shows as built.
 - **A write a rule refused is no break.** It is counted apart, as `refused`.
-- **It needs a server with `issues` on requirements** (embabel/worlds#6058) and `code` on what is built.
+- **It needs a server with `issues` on requirements** (embabel/worlds#6058) `code` on what is built, and `examples` on criteria.
 
 ## Tests
 
