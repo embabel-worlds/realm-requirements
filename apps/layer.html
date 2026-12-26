@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How this AI layer works</title>
+<meta name="description" content="A map of this world: its entities and how they connect, the rules, views, actions and apps that read them, and the requirement each was made for.">
+<link rel="stylesheet" href="/api/v1/apps-runtime/v1/theme.css">
+<script src="/api/v1/apps-runtime/v1/embabel.js"></script>
+<script type="application/embabel-app+json">
+{"version": 1, "name": "layer", "requires": {"lenses": [], "views": ["LayerEntities", "LayerRelationships", "LayerParts", "LayerEntity", "LayerPart", "RequirementStatus"], "realms": ["requirements"], "namespaces": []}}
+</script>
+<style>
+  :root { --good:#2e7d4f; } @media (prefers-color-scheme: dark) { :root { --good:#6fd394; } }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:0 0 72px; background:var(--embabel-bg); color:var(--embabel-text); font:15px/1.5 var(--embabel-font); }
+  .wrap { max-width:1240px; margin:0 auto; padding:0 20px; }
+  .tabs { display:flex; gap:20px; margin:18px 0 0; border-bottom:1px solid var(--embabel-border); }
+  .tabs a { padding:6px 0; color:var(--embabel-text-muted); text-decoration:none; } .tabs a[aria-current] { color:var(--embabel-text); font-weight:600; box-shadow:inset 0 -2px 0 var(--embabel-accent); }
+  h1 { font-size:26px; letter-spacing:-.02em; margin:20px 0 4px; } h2 { font-size:18px; margin:4px 0; overflow-wrap:anywhere; } h2 small { font-size:13px; font-weight:400; color:var(--embabel-text-muted); margin-left:6px; }
+  h4 { font-size:12.5px; margin:18px 0 4px; color:var(--embabel-text-muted); font-weight:600; }
+  .lede, .muted { color:var(--embabel-text-muted); } .lede { margin:0 0 14px; }
+  button, input { font:inherit; color:inherit; } button { cursor:pointer; }
+  button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visible { outline:2px solid var(--embabel-accent); outline-offset:2px; }
+  .tools { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; margin:0 0 10px; }
+  .find { position:relative; flex:1 1 260px; max-width:420px; } .find input { width:100%; padding:7px 12px; background:var(--embabel-surface); border:1px solid var(--embabel-border); border-radius:var(--embabel-radius-sm); }
+  #found { position:absolute; z-index:5; left:0; right:0; top:100%; margin-top:4px; background:var(--embabel-surface); border:1px solid var(--embabel-border); border-radius:var(--embabel-radius-sm); box-shadow:0 8px 24px rgba(0,0,0,.18); } #found:empty { display:none; }
+  #found button { display:block; width:100%; text-align:left; background:none; border:0; padding:6px 12px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } #found button:hover, #found button:focus { background:var(--embabel-surface-subtle); } #found p { margin:0; padding:8px 12px; }
+  .crumbs { font-size:14px; margin:0 0 8px; } .crumbs button { background:none; border:0; padding:0; color:var(--embabel-accent); text-decoration:underline; }
+  .legend { display:flex; flex-wrap:wrap; gap:4px 16px; font-size:12.5px; color:var(--embabel-text-muted); margin:8px 0; }
+  .dot { display:inline-block; flex:none; width:9px; height:9px; border-radius:50%; margin-right:6px; background:var(--embabel-text-muted); }
+  .dot.bad { background:var(--embabel-error); } .dot.warn { background:var(--embabel-warning); } .dot.built { background:var(--good); opacity:.5; } .dot.tested { background:var(--good); } .dot.none { background:none; box-shadow:inset 0 0 0 1.5px var(--embabel-text-muted); }
+  .canvas { position:relative; overflow:auto; background:var(--embabel-surface); border:1px solid var(--embabel-border); border-radius:var(--embabel-radius-sm); }
+  .plane { position:relative; } .plane svg, .lanes svg { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+  line, path { stroke:var(--embabel-text-muted); stroke-opacity:.55; stroke-width:1.4; fill:none; } marker path { fill:var(--embabel-text-muted); stroke:none; fill-opacity:.8; }
+  svg text { fill:var(--embabel-text-muted); font-size:11px; text-anchor:middle; paint-order:stroke; stroke:var(--embabel-surface); stroke-width:4px; }
+  .dim { opacity:.18; } .busy text { display:none; } .busy g.lit text { display:inline; }
+  .box { background:var(--embabel-surface); border:1px solid var(--embabel-border); border-radius:var(--embabel-radius-sm); padding:6px 10px; text-align:left; font-size:13.5px; line-height:1.35; overflow:hidden; }
+  .box:hover { border-color:var(--embabel-accent); } .box b { display:block; overflow:hidden; text-overflow:ellipsis; } .box span { display:block; font-size:12px; color:var(--embabel-text-muted); overflow:hidden; text-overflow:ellipsis; }
+  .plane .box { position:absolute; white-space:nowrap; background:var(--embabel-bg); } .box.else { border-style:dashed; } .box.focus { border-color:var(--embabel-accent); box-shadow:inset 0 0 0 1px var(--embabel-accent); }
+  .stack { display:flex; height:5px; gap:1px; margin-top:5px; border-radius:3px; overflow:hidden; } .stack i { display:block; border-radius:0; width:auto; height:5px; margin:0; } .stack i.none { background:var(--embabel-border); box-shadow:none; }
+  .lanes { position:relative; display:grid; grid-template-columns:repeat(5,minmax(180px,1fr)); gap:0 44px; min-width:1080px; padding:12px 14px 18px; }
+  .lane { position:relative; display:flex; flex-direction:column; gap:8px; } .lane h3 { font-size:12.5px; font-weight:600; color:var(--embabel-text-muted); margin:0; }
+  .lane .box { width:100%; } .lane .box b { overflow-wrap:anywhere; } .lane > .muted { position:relative; background:var(--embabel-surface); } .lane .more { background:none; border:0; color:var(--embabel-accent); text-align:left; padding:0 10px; font-size:13px; }
+  .kinds { margin:14px 0; } .chips { display:flex; flex-wrap:wrap; gap:6px; } .chips button { background:var(--embabel-surface); border:1px solid var(--embabel-border); border-radius:999px; padding:2px 11px; font-size:13px; max-width:100%; overflow-wrap:anywhere; text-align:left; }
+  #detail { margin:16px 0; } .scroll { overflow-x:auto; } table { border-collapse:collapse; width:100%; font-size:13.5px; } th { text-align:left; font-weight:500; color:var(--embabel-text-muted); } th, td { padding:5px 14px 5px 0; vertical-align:top; border-bottom:1px solid var(--embabel-border); }
+  pre { overflow-x:auto; margin:6px 0 10px; padding:10px 12px; font-size:12.5px; line-height:1.5; background:var(--embabel-surface-subtle); border-radius:var(--embabel-radius-sm); } summary { cursor:pointer; }
+  .state { padding:32px; text-align:center; color:var(--embabel-text-muted); } .state.err { color:var(--embabel-error); }
+  a { color:var(--embabel-accent); } footer { margin:36px 0 0; font-size:13px; } #how-it-works { display:none; } #how-it-works:target { display:block; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <nav class="tabs" aria-label="Pages"><a href="layer.html" aria-current="page">Map</a><a href="requirements.html">Requirements</a></nav>
+  <h1>How this AI layer works</h1>
+  <p class="lede" id="lede">What it knows about, what acts on that, and why each part is there.</p>
+  <div class="tools">
+    <div class="find"><input id="find" type="search" placeholder="Find an entity, rule, view or requirement" aria-label="Find an entity, rule, view or requirement" autocomplete="off"><div id="found"></div></div>
+    <label><input type="checkbox" id="system"> Show everything the system has built in</label>
+  </div>
+  <nav class="crumbs" id="crumbs" aria-label="Where you are"></nav>
+  <div id="map" aria-live="polite"><div class="canvas"><div class="state">Reading the layer…</div></div></div>
+  <div id="detail"></div>
+  <footer><a href="#how-it-works">How it works</a></footer>
+  <section id="how-it-works">
+    <h2>How it works</h2>
+    <h3>The data</h3>
+    <p>This world describes itself. Its entities, their properties, relationships and methods, and its rules, views, actions, apps and skills are records in the same graph as everything else it knows, made from the files its realms are written in at the moment they are asked for. This map is six saved views over them, and those views and this page are on the map too: open the requirements realm to see what they read.</p>
+    <h3>The questions</h3>
+    <!-- views:start -->
+<h4>LayerEntities: system (default False)</h4>
+<p>The entities of this world and the realm each is of.</p>
+<pre>MATCH (me:AssistantUser)-[:HAS_CONFIG]-&gt;(t:ConfigType) WHERE $system OR NOT t.system
+RETURN t.name AS name, t.realm AS realm, t.description AS description, t.parents AS parents, t.system AS system,
+       t.implements AS implements, t.outdated AS outdated
+ORDER BY realm, name</pre>
+<h4>LayerRelationships: system (default False)</h4>
+<p>How the entities of this world connect.</p>
+<pre>MATCH (me:AssistantUser)-[:HAS_CONFIG]-&gt;(t:ConfigType) WHERE $system OR NOT t.system
+WITH collect(t.name) AS listed
+MATCH (me:AssistantUser)-[:HAS_CONFIG]-&gt;(r:ConfigRelationship) WHERE r.to IN listed
+RETURN r.key AS key, r.from AS from, r.name AS name, r.to AS to, r.description AS description, r.realm AS realm, r.producers AS producers
+ORDER BY key</pre>
+<h4>LayerParts</h4>
+<p>Everything in this world that does something, what it reads and what it was made for.</p>
+<pre>MATCH (me:AssistantUser)-[:HAS_CONFIG]-&gt;(p:ConfigPart)
+WITH p, head([l IN labels(p) WHERE l STARTS WITH &#x27;Config&#x27; AND l &lt;&gt; &#x27;ConfigPart&#x27;]) AS kind WHERE kind &lt;&gt; &#x27;ConfigType&#x27;
+RETURN kind, coalesce(p.url, p.key, p.name) AS id, p.name AS name, p.namespace AS of, p.realm AS realm, p.language AS language, p.url AS url,
+       coalesce(p.says, p.description) AS description, p.touches AS reads, p.views AS uses, p.implements AS implements, p.outdated AS outdated, p.because AS because
+ORDER BY realm, kind, name</pre>
+<h4>LayerEntity: name (required)</h4>
+<p>One entity: its properties, what can be called on it and where it is declared.</p>
+<pre>MATCH (me:AssistantUser)-[:HAS_CONFIG]-&gt;(t:ConfigType {name: $name})
+OPTIONAL MATCH (me:AssistantUser)-[:HAS_CONFIG]-&gt;(p:ConfigProperty) WHERE p.type = $name OR p.type IN t.ancestors
+WITH t, collect({name: p.name, type: p.type, valueType: p.valueType, many: p.many, description: p.description, identity: p.identity, required: p.required, values: p.values}) AS properties
+OPTIONAL MATCH (me:AssistantUser)-[:HAS_CONFIG]-&gt;(v:ConfigVerb) WHERE v.namespace = $name OR v.namespace IN t.ancestors
+RETURN t.name AS name, t.realm AS realm, t.description AS description, t.ancestors AS ancestors, t.file AS file, t.line AS line, t.code AS code,
+       [p IN properties WHERE p.name IS NOT NULL] AS properties,
+       [v IN collect({name: v.name, type: v.namespace, description: v.description, returns: v.returns, key: v.key}) WHERE v.name IS NOT NULL] AS methods</pre>
+<h4>LayerPart: kind (required), id (required)</h4>
+<p>One view, rule, action, app, method or skill, as it is written.</p>
+<pre>MATCH (me:AssistantUser)-[:HAS_CONFIG]-&gt;(p:ConfigPart) WHERE $kind IN labels(p) AND coalesce(p.url, p.key, p.name) = $id
+WITH p LIMIT 1
+OPTIONAL MATCH (me:AssistantUser)-[:HAS_CONFIG]-&gt;(a:ConfigParameter) WHERE a.method = $id AND $kind = &#x27;ConfigVerb&#x27;
+WITH p, a ORDER BY a.position
+RETURN p.name AS name, p.file AS file, p.line AS line, p.code AS code, p.returns AS returns,
+       [a IN collect({name: a.name, valueType: a.valueType, optional: a.optional}) WHERE a.name IS NOT NULL] AS parameters</pre>
+<!-- views:end -->
+    <h3>When it looks wrong</h3>
+    <ul>
+      <li><b>An app or action with no line to any entity.</b> What it reads is found in its source: the queries and view calls written out there, and the views an app says it requires. A query that is put together as the program runs cannot be found that way, so no line means that nothing could be told.</li>
+      <li><b>"Built in"</b> is what the system brings to every world: people, organisations, and the records that describe the world itself. Only those that something here uses are drawn, until you ask for them all. The user, where nearly every query starts, is left out in the same way.</li>
+      <li><b>An entity that nothing reads</b> can still be asked about by anybody, and by a language model writing its own query.</li>
+      <li><b>The colours</b> are the states of the requirements a part was made for, the worst first. A part with an empty circle names no requirement. "Built" says that something was made for the requirement and not that the requirement is satisfied.</li>
+      <li><b>Why a model answered as it did is not here.</b> The map shows what it had to go on: the entities, the rules and the queries. It does not explain a model.</li>
+    </ul>
+    <h3>What made this possible</h3>
+    <p>The page has no database and no server of its own, and calls nothing that you cannot. A rule is joined to the property it reads and to the sentence it was written for, so one query goes from a column to the policy that depends on it.</p>
+  </section>
+</main>
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s), esc = embabel.html.escape;
+  const KIND = { ConfigRule: ['rule', 'rules'], ConfigView: ['view', 'views'], ConfigVerb: ['method', 'methods'], ConfigAction: ['action', 'actions'], ConfigApp: ['app', 'apps'], ConfigSkill: ['skill', 'skills'] };
+  const STATE = { failing: ['bad', 'Failing its examples'], broken: ['bad', 'Being broken'], missing: ['warn', 'Not built'], outdated: ['warn', 'Reworded since'], partial: ['warn', 'Partly built'], question: ['none', 'Open question'], built: ['built', 'Built'], tested: ['tested', 'Tested'] };
+  const WORST = Object.keys(STATE), CAP = 9, SYSTEM = '*';
+  const USER = 'AssistantUser'; /* where nearly every query starts: a line to it from everything would say nothing */
+  let every = [], entities = [], relationships = [], ways = [], parts = [], asked = [], whole = false, turn = 0;
+  const byName = new Map(), byKey = new Map(), byId = new Map(), opened = new Set();
+
+  const view = async (name, args = {}) => (await embabel.views.invoke(name, args)).data || [];
+  const many = (n, one, more) => `${embabel.format.number(n)} ${n === 1 ? one : more || one + 's'}`;
+  const uniq = (xs) => [...new Set(xs)];
+  const realmName = (r) => r === 'world' ? 'This world' : r === SYSTEM ? 'Built in' : r;
+  const kind = (p) => KIND[p.kind] ? KIND[p.kind][0] : 'part';
+  const title = (p) => p.kind === 'ConfigVerb' ? `${p.of}.${p.name}` : p.name;
+  const go = (...way) => '#/' + way.map(encodeURIComponent).join('/');
+
+  /* What a part was made for, and how that stands: the worst of them. */
+  const reqs = (p) => uniq(p.implements).map((k) => byKey.get(k)).filter(Boolean);
+  const stateOf = (p) => WORST.find((s) => reqs(p).some((q) => q.state === s));
+  const dot = (state) => { const [c, words] = STATE[state] || ['none', 'Names no requirement']; return `<i class="dot ${c}" title="${words}"></i>`; };
+  /* The entities a part reads, itself or through the views it is written over. */
+  function reads(p, seen = new Set()) {
+    if (seen.has(p)) return []; seen.add(p);
+    return uniq([...p.reads.filter((n) => byName.has(n)), ...p.uses.flatMap((v) => { const u = byId.get('ConfigView ' + v); return u ? reads(u, seen) : []; })]);
+  }
+  const directly = (p) => p.reads.filter((n) => byName.has(n));
+
+  /* ---- a drawing of boxes and arrows: `nodes` {id,w,h,html}, `edges` {from,to,label} ---- */
+  function placed(nodes, edges, width) {
+    const at = new Map(nodes.map((n) => [n.id, n])), tied = edges.filter((e) => e.from !== e.to && at.has(e.from) && at.has(e.to)), near = new Map(nodes.map((n) => [n.id, []]));
+    tied.forEach((e) => { near.get(e.from).push(e.to); near.get(e.to).push(e.from); });
+    const seen = new Set(), groups = nodes.filter((n) => !seen.has(n.id)).map((n) => { if (seen.has(n.id)) return []; const all = [n.id]; seen.add(n.id); for (const id of all) near.get(id).forEach((x) => { if (!seen.has(x)) { seen.add(x); all.push(x); } }); return all.map((id) => at.get(id)); }).filter((g) => g.length).sort((a, b) => b.length - a.length);
+    let x = 14, y = 16, row = 0, lone = false;
+    for (const g of groups) {
+      const ids = new Set(g.map((n) => n.id)), size = settle(g, tied.filter((e) => ids.has(e.from)), at, width - 28), gap = g.length > 1 ? 44 : 10;
+      if (x > 14 && (x + size.w > width - 14 || (g.length === 1 && !lone))) { x = 14; y += row + (lone ? 10 : 34); row = 0; }
+      lone = g.length === 1; g.forEach((n) => { n.x += x; n.y += y; }); x += size.w + gap; row = Math.max(row, size.h);
+    }
+    return { height: y + row + 16, tied };
+  }
+  /* Boxes push each other apart and arrows pull them together. A box is wide, so distance across counts for less than distance down. */
+  function settle(g, tied, at, most) {
+    const n = g.length, GAP = 40, WIDE = 2.1, width = Math.min(most, 330 * Math.sqrt(n) + 120), tall = Math.max(200, Math.ceil(n / Math.max(1, Math.floor(width / 260))) * 150);
+    g.forEach((b, i) => { const a = i * 2.39996, r = Math.sqrt((i + .5) / n); b.x = width / 2 + Math.cos(a) * r * (width / 2 - b.w / 2); b.y = tall / 2 + Math.sin(a) * r * (tall / 2 - b.h / 2); });
+    const keep = (b) => { b.x = Math.min(width - b.w / 2, Math.max(b.w / 2, b.x)); b.y = Math.min(tall - b.h / 2, Math.max(b.h / 2, b.y)); };
+    for (let step = 0; n > 1 && step < 420; step++) {
+      const heat = 3 * (1 - step / 420);
+      for (const b of g) { b.dx = (width / 2 - b.x) * .003; b.dy = (tall / 2 - b.y) * .006; }
+      for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+        const a = g[i], b = g[j], x = (a.x - b.x) / WIDE || .1, y = a.y - b.y || .1, f = 150 / (x * x + y * y + 60);
+        a.dx += x * f * WIDE; b.dx -= x * f * WIDE; a.dy += y * f; b.dy -= y * f;
+      }
+      for (const e of tied) { const a = at.get(e.from), b = at.get(e.to), x = (b.x - a.x) / WIDE, y = b.y - a.y, d = Math.hypot(x, y) || 1, f = (d - 130) * .03 / d; a.dx += x * f * WIDE; b.dx -= x * f * WIDE; a.dy += y * f; b.dy -= y * f; }
+      for (const b of g) { b.x += b.dx * heat; b.y += b.dy * heat; }
+      for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+        const a = g[i], b = g[j], ox = (a.w + b.w) / 2 + GAP - Math.abs(a.x - b.x), oy = (a.h + b.h) / 2 + GAP - Math.abs(a.y - b.y);
+        if (ox > 0 && oy > 0) { if (oy < ox) { const s = a.y < b.y ? -1 : 1; a.y += s * oy / 2; b.y -= s * oy / 2; } else { const s = a.x < b.x ? -1 : 1; a.x += s * ox / 2; b.x -= s * ox / 2; } }
+      }
+      g.forEach(keep);
+    }
+    const left = Math.min(...g.map((b) => b.x - b.w / 2)), top = Math.min(...g.map((b) => b.y - b.h / 2));
+    g.forEach((b) => { b.x -= left; b.y -= top; });
+    return { w: Math.max(...g.map((b) => b.x + b.w / 2)), h: Math.max(...g.map((b) => b.y + b.h / 2)) };
+  }
+  const MARK = (id) => `<defs><marker id="${id}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker></defs>`;
+  /* Where the line from the middle of a box to a point leaves the box. */
+  const edgeOf = (n, x, y) => { const dx = x - n.x, dy = y - n.y, k = Math.min((n.w / 2 + 3) / (Math.abs(dx) || .01), (n.h / 2 + 3) / (Math.abs(dy) || .01)); return [n.x + dx * k, n.y + dy * k]; };
+  function drawing(nodes, edges) {
+    const width = Math.max(560, ($('#map').clientWidth || 1000) - 2), { height, tied } = placed(nodes, edges, width), at = new Map(nodes.map((n) => [n.id, n])), pairs = new Map();
+    for (const e of tied) { const k = [e.from, e.to].sort().join('|'); pairs.set(k, [...(pairs.get(k) || []), e]); }
+    const lines = [...pairs.values()].flatMap((es) => es.map((e, i) => {
+      const a = at.get(e.from), b = at.get(e.to), bend = (i - (es.length - 1) / 2) * 34 * (e.from < e.to ? 1 : -1), d = Math.hypot(b.x - a.x, b.y - a.y) || 1;
+      const mx = (a.x + b.x) / 2 - (b.y - a.y) / d * bend, my = (a.y + b.y) / 2 + (b.x - a.x) / d * bend, [x1, y1] = edgeOf(a, mx, my), [x2, y2] = edgeOf(b, mx, my);
+      return `<g data-ends="${esc(e.from)}|${esc(e.to)}"><path d="M${x1.toFixed(1)} ${y1.toFixed(1)}Q${mx.toFixed(1)} ${my.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" marker-end="url(#tip)"/>${e.label ? `<text x="${((x1 + x2) / 4 + mx / 2).toFixed(1)}" y="${((y1 + y2) / 4 + my / 2 + 4).toFixed(1)}">${esc(e.label)}</text>` : ''}</g>`;
+    }));
+    return `<div class="canvas"><div class="plane${tied.length > 12 ? ' busy' : ''}" style="height:${Math.round(height)}px;min-width:${width}px"><svg aria-hidden="true">${MARK('tip')}${lines.join('')}</svg>${nodes.map((n) =>
+      `<button type="button" class="box ${n.cls || ''}" data-go="${esc(n.go)}" data-node="${esc(n.id)}" title="${esc(n.tip || '')}" style="left:${Math.round(n.x - n.w / 2)}px;top:${Math.round(n.y - n.h / 2)}px;width:${n.w}px;height:${n.h}px">${n.html}</button>`).join('')}</div></div>`;
+  }
+
+  /* ---- the three pictures ---- */
+  const tally = (ps) => Object.keys(KIND).map((k) => [k, ps.filter((p) => p.kind === k).length]).filter(([, n]) => n).map(([k, n]) => many(n, ...KIND[k]));
+  const stack = (ps) => { const of = ps.map((p) => (STATE[stateOf(p)] || ['none'])[0]); return ps.length ? `<div class="stack">${['bad', 'warn', 'built', 'tested', 'none'].map((c) => [c, of.filter((x) => x === c).length]).filter(([, n]) => n).map(([c, n]) => `<i class="dot ${c}" style="flex:${n}"></i>`).join('')}</div>` : ''; };
+  const legend = () => `<div class="legend">${[['failing', 'its requirement is failing or being broken'], ['partial', 'reworded since, or partly built'], ['built', 'built'], ['tested', 'tested'], ['', 'names no requirement']].map(([s, words]) => `<span>${dot(s)}${words}</span>`).join('')}</div>`;
+
+  function wholeWorld() {
+    const realms = uniq([...entities, ...parts].map((x) => x.realm)), links = new Map();
+    const tie = (a, b) => { if (a !== b) links.set(a + '|' + b, (links.get(a + '|' + b) || 0) + 1); };
+    for (const p of parts) for (const n of directly(p)) tie(p.realm, byName.get(n).realm);
+    for (const r of relationships) tie(byName.get(r.from).realm, byName.get(r.to).realm);
+    const nodes = realms.map((r) => {
+      const es = entities.filter((e) => e.realm === r), ps = parts.filter((p) => p.realm === r), said = tally(ps);
+      const lines = [[es.length ? many(es.length, 'entity', 'entities') : '', ...said.slice(0, 1)].filter(Boolean).join(', '), said.slice(1, 3).join(', '), said.slice(3).join(', ')].filter(Boolean);
+      return { id: r, go: go('realm', r), w: Math.min(250, Math.max(150, 8.2 * Math.max(realmName(r).length, ...lines.map((l) => l.length * .86)) + 24)), h: 42 + 17 * lines.length, tip: `Open ${realmName(r)}`, html: `<b>${esc(realmName(r))}</b>${lines.map((l) => `<span>${esc(l)}</span>`).join('')}${stack(ps)}` };
+    });
+    if (!nodes.length) return '<div class="canvas"><div class="state">Nothing is installed in this world yet. Install a realm, and what it brings is drawn here.</div></div>';
+    return `${drawing(nodes, [...links].map(([k, n]) => { const [from, to] = k.split('|'); return { from, to, label: many(n, 'use') }; }))}<p class="muted">Each box is a realm: a part of this layer that somebody can install, change or remove. An arrow leads to the realm whose entities it uses, and says how many of its parts and relationships do.</p>${legend()}`;
+  }
+
+  function oneRealm(realm) {
+    const own = entities.filter((e) => e.realm === realm), mine = new Set(own.map((e) => e.name)), ps = parts.filter((p) => p.realm === realm);
+    const rels = relationships.filter((r) => mine.has(r.from) || mine.has(r.to)), kindOf = own.flatMap((e) => e.parents.filter((p) => byName.has(p)).map((p) => ({ from: e.name, to: p, label: 'is a' })));
+    const around = uniq([...rels.flatMap((r) => [r.from, r.to]), ...kindOf.map((k) => k.to), ...ps.flatMap(directly)]).filter((n) => !mine.has(n)).map((n) => byName.get(n));
+    const nodes = [...own, ...around].map((e) => {
+      const by = parts.filter((p) => reads(p).includes(e.name)), under = mine.has(e.name) ? (tally(by).slice(0, 2).join(', ') || 'nothing reads it') : realmName(e.realm);
+      return { id: e.name, go: go('entity', e.name), cls: mine.has(e.name) ? '' : 'else', w: Math.min(240, Math.max(120, 8.4 * Math.max(e.name.length, under.length * .82) + 24)), h: 50, tip: e.description, html: `<b>${esc(e.name)}</b><span>${esc(under)}</span>${mine.has(e.name) ? stack(by) : ''}` };
+    });
+    const groups = Object.keys(KIND).map((k) => [k, ps.filter((p) => p.kind === k)]).filter(([, xs]) => xs.length);
+    return `${nodes.length ? drawing(nodes, [...(own.length ? rels : relationships.filter((r) => around.some((e) => e.name === r.from) && around.some((e) => e.name === r.to))).map((r) => ({ from: r.from, to: r.to, label: r.name })), ...kindOf]) + `<p class="muted">${own.length ? 'Its entities' : 'The entities it uses'} and how they connect${around.length ? '. A dashed box is another realm\'s' : ''}. Point at one to see only what it is tied to.</p>` : '<div class="canvas"><div class="state">This realm declares no entities of its own and reads none that can be told.</div></div>'}
+      ${groups.map(([k, xs]) => `<div class="kinds"><h4>${many(xs.length, ...KIND[k])}</h4><div class="chips">${xs.map((p) => `<button type="button" data-go="${esc(go('part', p.kind, p.id))}" title="${esc(p.description || '')}">${dot(stateOf(p))}${esc(title(p))}</button>`).join('')}</div></div>`).join('')}${legend()}`;
+  }
+
+  /* One thing and all it is tied to, from what was asked for on the left to where the records come from on the right. */
+  function traced(focus) {
+    const uses = (p) => p.uses.map((v) => byId.get('ConfigView ' + v)).filter(Boolean), usedBy = (p) => p.kind === 'ConfigView' ? parts.filter((x) => x.uses.includes(p.name)) : [];
+    let ps, es, qs;
+    if (focus.q) { qs = [focus.q]; ps = parts.filter((p) => p.implements.includes(focus.q.key)); ps = uniq([...ps, ...ps.flatMap(uses)]); es = uniq([...ps.flatMap(directly), ...entities.filter((e) => e.implements.includes(focus.q.key)).map((e) => e.name)]); }
+    else if (focus.p) { ps = uniq([focus.p, ...uses(focus.p), ...usedBy(focus.p)]); es = reads(focus.p); qs = reqs(focus.p); }
+    else { ps = parts.filter((p) => directly(p).includes(focus.e.name)); ps = uniq([...ps, ...ps.flatMap(usedBy)]); es = [focus.e.name]; qs = uniq([...ps.flatMap(reqs), ...reqs(focus.e)]); }
+    const near = focus.e ? relationships.filter((r) => r.from === focus.e.name || r.to === focus.e.name) : relationships.filter((r) => es.includes(r.from) && es.includes(r.to));
+    if (focus.e) es = uniq([...es, ...near.flatMap((r) => [r.from, r.to]), ...focus.e.parents.filter((n) => byName.has(n)), ...entities.filter((x) => x.parents.includes(focus.e.name)).map((x) => x.name)]);
+    const fetched = uniq(ways.filter((r) => focus.e ? r.from === focus.e.name || r.to === focus.e.name : es.includes(r.to)).flatMap((r) => r.producers));
+    const box = (id, to, html, on, tip) => ({ id, html: `<button type="button" class="box${on ? ' focus' : ''}" data-node="${esc(id)}" ${to ? `data-go="${esc(to)}"` : 'disabled'} title="${esc(tip || '')}">${html}</button>` });
+    const partBox = (p) => box('p ' + p.kind + ' ' + p.id, go('part', p.kind, p.id), `<b>${dot(stateOf(p))}${esc(title(p))}</b><span>${kind(p)} · ${esc(realmName(p.realm))}</span>`, p === focus.p, p.description);
+    const lanes = [
+      ['Asked for', qs.map((q) => box('q ' + q.key, go('requirement', q.key), `<b>${dot(q.state)}${esc(q.text)}</b><span>${esc(STATE[q.state][1])} · ${esc(q.title || q.realm)}</span>`, q === focus.q))],
+      ['Apps, actions and skills', ps.filter((p) => ['ConfigApp', 'ConfigAction', 'ConfigSkill'].includes(p.kind)).map(partBox)],
+      ['Rules, views and methods', ps.filter((p) => ['ConfigRule', 'ConfigView', 'ConfigVerb'].includes(p.kind)).map(partBox)],
+      ['Entities', es.map((n) => { const e = byName.get(n), tie = focus.e && near.find((r) => r.from === n || r.to === n); return box('e ' + n, go('entity', n), `<b>${esc(n)}</b><span>${tie && n !== focus.e.name ? `${esc(tie.key)}` : esc(realmName(e.realm))}</span>`, e === focus.e, e.description); })],
+      ['Fetched by', fetched.map((n) => box('f ' + n, null, `<b>${esc(n)}</b><span>${esc(uniq(ways.filter((r) => r.producers.includes(n)).map((r) => realmName(r.realm))).join(', '))}</span>`))],
+    ];
+    const ties = [
+      ...ps.flatMap((p) => [...reqs(p).map((q) => ['q ' + q.key, 'p ' + p.kind + ' ' + p.id]), ...uses(p).map((u) => ['p ' + p.kind + ' ' + p.id, 'p ' + u.kind + ' ' + u.id]), ...directly(p).map((n) => ['p ' + p.kind + ' ' + p.id, 'e ' + n])]),
+      ...es.flatMap((n) => reqs(byName.get(n)).map((q) => ['q ' + q.key, 'e ' + n])), ...ways.filter((r) => es.includes(r.to)).flatMap((r) => r.producers.map((f) => ['e ' + r.to, 'f ' + f])),
+    ];
+    const none = ['No requirement named', 'None that can be told', 'None', 'None that can be told', 'Stored in this world'];
+    return { ties, html: `<div class="canvas"><div class="lanes" id="lanes">${lanes.map(([name, all], i) => { const more = !opened.has(i) && all.length > CAP, first = more ? [...all].sort((a, b) => b.html.includes('box focus') - a.html.includes('box focus')).slice(0, CAP) : all; return `<div class="lane"><h3>${name}</h3>${first.map((b) => b.html).join('') || `<span class="muted">${none[i]}</span>`}${more ? `<button type="button" class="more" data-lane="${i}">and ${embabel.format.number(all.length - CAP)} more</button>` : ''}</div>`; }).join('')}</div></div>${legend()}` };
+  }
+  function tieUp(ties) {
+    const lanes = $('#lanes'), o = lanes.getBoundingClientRect(), at = new Map([...lanes.querySelectorAll('[data-node]')].map((b) => [b.dataset.node, b.getBoundingClientRect()]));
+    const paths = uniq(ties.map((t) => t.join('\n'))).map((t) => t.split('\n')).filter(([a, b]) => at.has(a) && at.has(b)).map(([a, b]) => {
+      let p = at.get(a), q = at.get(b), y1 = p.top + p.height / 2 - o.top, y2 = q.top + q.height / 2 - o.top;
+      if (Math.abs(p.left - q.left) < 5) { const x = p.right - o.left; return `<g data-ends="${esc(a)}|${esc(b)}"><path d="M${x} ${y1}C${x + 26} ${y1} ${x + 26} ${y2} ${x + 2} ${y2}" marker-end="url(#end)"/></g>`; }
+      const x1 = p.right - o.left, x2 = q.left - o.left - 2, m = Math.max(22, (x2 - x1) / 2);
+      return `<g data-ends="${esc(a)}|${esc(b)}"><path d="M${x1} ${y1}C${x1 + m} ${y1} ${x2 - m} ${y2} ${x2} ${y2}" marker-end="url(#end)"/></g>`;
+    });
+    lanes.insertAdjacentHTML('afterbegin', `<svg aria-hidden="true">${MARK('end')}${paths.join('')}</svg>`);
+  }
+
+  /* ---- what is said of the one thing, read when it is opened ---- */
+  const where = (r) => r.file ? `<p class="muted">${esc(r.file)}, line ${embabel.format.number(r.line)}</p>` : '';
+  const code = (r, open) => r.code ? `<details${open ? ' open' : ''}><summary>As it is written</summary><pre>${esc(r.code)}</pre></details>` : '';
+  async function describe(focus, mine) {
+    const put = (html) => { if (mine === turn) $('#detail').innerHTML = html; };
+    if (focus.q) {
+      const q = focus.q;
+      return put(`<h2>${esc(q.text)}</h2><p>${esc(STATE[q.state][1])}${q.missing.length ? `. Still needs: ${q.missing.map(esc).join(', ')}` : ''}. From ${esc(q.title || q.document || q.realm)}.</p><p><a href="requirements.html?open=${encodeURIComponent(q.key)}">Its words, examples, decisions and what broke it</a></p>`);
+    }
+    const x = focus.p || focus.e, head = `<h2>${esc(focus.p ? title(x) : x.name)}<small>${focus.p ? kind(x) : 'entity'} of ${esc(realmName(x.realm))}</small></h2>${x.description ? `<p>${esc(x.description)}</p>` : ''}${x.because ? `<p>Nobody asked for it. Why it is there: ${esc(x.because)}</p>` : ''}`;
+    put(`${head}<p class="muted">Reading…</p>`);
+    try {
+      if (focus.p) {
+        const r = (await view('LayerPart', { id: x.id, kind: x.kind }))[0] || {}, seen = directly(x), finer = x.reads.filter((n) => !seen.includes(n));
+        const given = (r.parameters || []).map((a) => `${a.name}${a.optional ? '?' : ''}: ${a.valueType}`).join(', ');
+        return put(`${head}${x.url ? `<p><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">Open it</a></p>` : ''}${x.kind === 'ConfigVerb' ? `<p><code>${esc(`${title(x)}(${given}): ${r.returns}`)}</code></p>` : ''}${finer.length ? `<h4>It reads</h4><p>${finer.map((n) => `<code>${esc(n)}</code>`).join(', ')}</p>` : ''}
+          ${['ConfigApp', 'ConfigAction', 'ConfigVerb'].includes(x.kind) && !x.reads.length && !x.uses.length ? '<p class="muted">What it reads cannot be told from its source.</p>' : ''}${where(r)}${code(r, true)}`);
+      }
+      const r = (await view('LayerEntity', { name: x.name }))[0] || { properties: [], methods: [] }, from = (p) => p.type === x.name ? '' : ` <span class="muted">from ${esc(p.type)}</span>`;
+      const tied = ways.filter((l) => l.from === x.name || l.to === x.name), touching = (p) => parts.filter((k) => k.reads.includes(`${p.type}.${p.name}`));
+      put(`${head}${r.properties.length ? `<h4>What it has</h4><div class="scroll"><table class="has"><tr><th>Property</th><th>Value</th><th>Meaning</th><th>Read by</th></tr>${r.properties.map((p) => { const by = touching(p); return `<tr><td><b>${esc(p.name)}</b>${p.identity ? ' <span class="muted">identifies it</span>' : p.required ? ' <span class="muted">required</span>' : ''}${from(p)}</td><td>${esc(p.valueType)}${p.many ? ' list' : ''}${p.values.length ? `<br><span class="muted">${p.values.map(esc).join(', ')}</span>` : ''}</td><td>${esc(p.description === p.name ? '' : p.description)}</td><td>${by.slice(0, 4).map((k) => esc(title(k))).join(', ')}${by.length > 4 ? ` and ${by.length - 4} more` : ''}</td></tr>`; }).join('')}</table></div>` : ''}
+        ${tied.length ? `<h4>How it connects</h4><div class="scroll"><table><tr><th>Relationship</th><th>Meaning</th><th>Realm</th><th>Fetched by</th></tr>${tied.map((l) => `<tr><td><code>${esc(l.key)}</code></td><td>${esc(l.description)}</td><td>${esc(realmName(l.realm))}</td><td>${l.producers.map(esc).join(', ') || 'stored here'}</td></tr>`).join('')}</table></div>` : ''}
+        ${r.methods.length ? `<h4>What can be done with it</h4><ul>${r.methods.map((m) => `<li><code>${esc(m.name)}</code>${from(m)} ${esc(m.description)}</li>`).join('')}</ul>` : ''}${where(r)}${code(r)}`);
+    } catch (e) { put(`${head}<p class="state err">The rest could not be read: ${esc(e.message)}</p>`); }
+  }
+
+  /* ---- where the reader is, kept in the address so that Back works and a place can be sent to somebody ---- */
+  let ties = null;
+  function draw() {
+    if (!location.hash.startsWith('#/') && location.hash) return;
+    const [what, a, b] = location.hash.slice(2).split('/').map((s) => { try { return decodeURIComponent(s); } catch (e) { return ''; } }), mine = ++turn;
+    const focus = { e: what === 'entity' && byName.get(a), p: what === 'part' && byId.get(a + ' ' + b), q: what === 'requirement' && byKey.get(a) };
+    const crumb = (to, words) => to ? `<button type="button" data-go="${esc(to)}">${esc(words)}</button>` : `<span aria-current="page">${esc(words)}</span>`, at = focus.e || focus.p || focus.q;
+    const realm = what === 'realm' ? [...entities, ...parts].some((x) => x.realm === a) && a : at && at.realm;
+    ties = null; $('#detail').innerHTML = '';
+    if (what && !at && !realm) $('#map').innerHTML = `<div class="canvas"><div class="state">Nothing of that name is on the map. It may have been removed, or be one of the system's own.</div></div>`;
+    else if (at) { const t = traced(focus); ties = t.ties; $('#map').innerHTML = t.html; tieUp(ties); describe(focus, mine); }
+    else $('#map').innerHTML = realm ? oneRealm(realm) : wholeWorld();
+    $('#crumbs').innerHTML = what ? [crumb('#/', 'Whole world'), realm && crumb(at ? go('realm', realm) : null, realmName(realm)), at && crumb(null, focus.q ? 'Requirement' : focus.p ? title(at) : at.name)].filter(Boolean).join(' › ') : '';
+  }
+
+  function find(text) {
+    const t = text.trim().toLowerCase(); if (!t) return '';
+    const all = [...entities.map((e) => [e.name, 'entity', go('entity', e.name)]), ...parts.map((p) => [title(p), kind(p), go('part', p.kind, p.id)]), ...asked.map((q) => [q.text, 'requirement', go('requirement', q.key)]), ...uniq([...entities, ...parts].map((x) => x.realm)).map((r) => [realmName(r), 'realm', go('realm', r)])];
+    const hits = all.filter(([n]) => n.toLowerCase().includes(t)).sort((x, y) => y[0].toLowerCase().startsWith(t) - x[0].toLowerCase().startsWith(t) || x[0].length - y[0].length);
+    return hits.slice(0, 10).map(([n, k, to]) => `<button type="button" data-go="${esc(to)}">${esc(n)} <span class="muted">${k}</span></button>`).join('') || '<p class="muted">Nothing of that name.</p>';
+  }
+
+  /* The system's own entities are many and are the same in every world: only those that something here reads or leads to are drawn, until all are asked for. */
+  function pick() {
+    const own = new Set(every.filter((e) => !e.system).map((e) => e.name)), used = new Set([...parts.flatMap((p) => p.reads), ...ways.filter((w) => own.has(w.from)).map((w) => w.to)]);
+    entities = every.filter((e) => whole || !e.system || (used.has(e.name) && e.name !== USER)); byName.clear(); entities.forEach((e) => byName.set(e.name, e));
+    relationships = ways.filter((w) => byName.has(w.from) && byName.has(w.to));
+  }
+
+  async function read() {
+    try {
+      const [e, r, p, q] = await Promise.all([view('LayerEntities', { system: true }), view('LayerRelationships', { system: true }), view('LayerParts'), view('RequirementStatus', { days: 7 })]);
+      every = e.map((x) => x.system ? { ...x, realm: SYSTEM } : x); const system = new Set(e.filter((x) => x.system).map((x) => x.name));
+      ways = r.map((w) => w.realm === 'world' && system.has(w.to) ? { ...w, realm: SYSTEM, producers: w.producers.length ? ['The system itself'] : [] } : w); parts = p; asked = q; [byKey, byId].forEach((m) => m.clear());
+      q.forEach((x) => byKey.set(x.key, x)); p.forEach((x) => byId.set(x.kind + ' ' + x.id, x));
+      pick();
+      const done = q.filter((x) => ['built', 'tested', 'broken', 'failing', 'outdated'].includes(x.state)).length;
+      const own = every.filter((x) => !x.system);
+      $('#lede').textContent = `${many(own.length, 'entity', 'entities')} joined by ${many(r.filter((x) => own.some((o) => o.name === x.to)).length, 'relationship')}, and ${many(p.length, 'part')} that act on them. ${q.length ? `${embabel.format.number(done)} of ${many(q.length, 'requirement')} built.` : 'No requirements yet.'}`;
+      draw();
+    } catch (x) {
+      $('#map').innerHTML = `<div class="canvas"><div class="state err"><p><b>The layer could not be read.</b></p><p>${esc(x.message)}</p><button type="button" id="again">Try again</button></div></div>`;
+    }
+  }
+
+  document.addEventListener('click', (ev) => {
+    const t = ev.target.closest('button'); if (!t) { $('#found').innerHTML = ''; return; }
+    if (t.id === 'again') return read();
+    if (t.dataset.lane) { opened.add(Number(t.dataset.lane)); return draw(); }
+    if (!t.dataset.go) return;
+    opened.clear(); $('#found').innerHTML = ''; $('#find').value = '';
+    if (location.hash === t.dataset.go) draw(); else location.hash = t.dataset.go;
+  });
+  /* Pointing at a box leaves only what it is tied to. */
+  const light = (ev) => {
+    const b = ev.target.closest && ev.target.closest('[data-node]'), id = b && b.dataset.node, map = $('#map'), near = new Set([id]);
+    map.querySelectorAll('g[data-ends]').forEach((g) => { const ends = g.dataset.ends.split('|'), on = !id || ends.includes(id); g.classList.toggle('dim', !on); g.classList.toggle('lit', Boolean(id) && on); if (id && on) ends.forEach((x) => near.add(x)); });
+    map.querySelectorAll('[data-node]').forEach((n) => n.classList.toggle('dim', Boolean(id) && !near.has(n.dataset.node)));
+  };
+  ['mouseover', 'focusin'].forEach((e) => $('#map').addEventListener(e, light)); $('#map').addEventListener('mouseleave', light);
+  $('#find').addEventListener('input', (ev) => { $('#found').innerHTML = find(ev.target.value); });
+  $('#find').addEventListener('keydown', (ev) => { const first = $('#found button'); if (ev.key === 'Enter' && first) first.click(); if (ev.key === 'Escape') { ev.target.value = ''; $('#found').innerHTML = ''; } });
+  $('#system').addEventListener('change', (ev) => { whole = ev.target.checked; pick(); draw(); });
+  addEventListener('hashchange', draw);
+  let wait; addEventListener('resize', () => { clearTimeout(wait); wait = setTimeout(() => { if (entities.length || parts.length) draw(); }, 150); });
+  read();
+})();
+</script>
+<div id="embabel-badge" style="position:fixed;bottom:0;left:0;right:0;text-align:center;padding:6px 0;background:rgba(10,10,15,0.9);border-top:1px solid rgba(99,192,245,0.2);font-size:0.75rem;color:#9ca3af;z-index:9999;pointer-events:none;">
+  Created with <a href="https://worlds.embabel.com" target="_blank" rel="noopener noreferrer" style="color:#63c0f5;text-decoration:none;pointer-events:auto;">Embabel Worlds</a>
+</div>
+</body>
+</html>

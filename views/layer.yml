@@ -1,0 +1,74 @@
+# What the map reads: the world's own schema, the parts that read it, and nothing else. Each is an ordinary query over the graph.
+- name: LayerEntities
+  description: >-
+    The entities of this world and the realm each is of. SELECT THIS for "what entities are there", "what does this world
+    know about", "which realm does this type come from". One row per type: its `realm`, what it means, the types it is
+    a kind of (`parents`), and the requirements it was made for. The types the host brings to every world are left out
+    unless `system` is true.
+  params:
+    system: { type: boolean, default: false, description: "Whether to give the host's own types too, this map's among them." }
+  cypher: |
+    MATCH (me:AssistantUser)-[:HAS_CONFIG]->(t:ConfigType) WHERE $system OR NOT t.system
+    RETURN t.name AS name, t.realm AS realm, t.description AS description, t.parents AS parents, t.system AS system,
+           t.implements AS implements, t.outdated AS outdated
+    ORDER BY realm, name
+
+- name: LayerRelationships
+  description: >-
+    How the entities of this world connect. SELECT THIS for "what leads from a payment to an account", "how do these realms
+    join up", "where do these records come from". One row per relationship: the types at its ends, what it means, the realm
+    that declares it, and the `producers` that fetch it, none where its records are only stored. One that starts at the user is how
+    a world comes by those records in the first place.
+  params:
+    system: { type: boolean, default: false, description: "Whether to give those that lead to the host's own types too." }
+  cypher: |
+    MATCH (me:AssistantUser)-[:HAS_CONFIG]->(t:ConfigType) WHERE $system OR NOT t.system
+    WITH collect(t.name) AS listed
+    MATCH (me:AssistantUser)-[:HAS_CONFIG]->(r:ConfigRelationship) WHERE r.to IN listed
+    RETURN r.key AS key, r.from AS from, r.name AS name, r.to AS to, r.description AS description, r.realm AS realm, r.producers AS producers
+    ORDER BY key
+
+- name: LayerParts
+  description: >-
+    Everything in this world that does something, what it reads and what it was made for. SELECT THIS for "which rules read
+    an account's balance", "what does this app depend on", "what would a change to this type affect". One row per view,
+    rule, action, app, method or skill: its `realm`, the types, properties and relationships it `reads`, the views it `uses`,
+    and the keys of the requirements it `implements`. Empty `reads` on an app, action or method says that its source does not show any.
+  cypher: |
+    MATCH (me:AssistantUser)-[:HAS_CONFIG]->(p:ConfigPart)
+    WITH p, head([l IN labels(p) WHERE l STARTS WITH 'Config' AND l <> 'ConfigPart']) AS kind WHERE kind <> 'ConfigType'
+    RETURN kind, coalesce(p.url, p.key, p.name) AS id, p.name AS name, p.namespace AS of, p.realm AS realm, p.language AS language, p.url AS url,
+           coalesce(p.says, p.description) AS description, p.touches AS reads, p.views AS uses, p.implements AS implements, p.outdated AS outdated, p.because AS because
+    ORDER BY realm, kind, name
+
+- name: LayerEntity
+  description: >-
+    One entity: its properties, what can be called on it and where it is declared. SELECT THIS for "what does a payment
+    have", "what can I do with an account", "where is this type written". One row: `properties` and `methods` include those
+    it has from the types above it, each with the type that declares it.
+  params:
+    name: { type: string, required: true, description: "The entity's name, as LayerEntities returns it." }
+  cypher: |
+    MATCH (me:AssistantUser)-[:HAS_CONFIG]->(t:ConfigType {name: $name})
+    OPTIONAL MATCH (me:AssistantUser)-[:HAS_CONFIG]->(p:ConfigProperty) WHERE p.type = $name OR p.type IN t.ancestors
+    WITH t, collect({name: p.name, type: p.type, valueType: p.valueType, many: p.many, description: p.description, identity: p.identity, required: p.required, values: p.values}) AS properties
+    OPTIONAL MATCH (me:AssistantUser)-[:HAS_CONFIG]->(v:ConfigVerb) WHERE v.namespace = $name OR v.namespace IN t.ancestors
+    RETURN t.name AS name, t.realm AS realm, t.description AS description, t.ancestors AS ancestors, t.file AS file, t.line AS line, t.code AS code,
+           [p IN properties WHERE p.name IS NOT NULL] AS properties,
+           [v IN collect({name: v.name, type: v.namespace, description: v.description, returns: v.returns, key: v.key}) WHERE v.name IS NOT NULL] AS methods
+
+- name: LayerPart
+  description: >-
+    One view, rule, action, app, method or skill, as it is written. SELECT THIS for "show me the code of this rule",
+    "where is this view declared". One row: its `code`, `file` and `line`, and for a method its `parameters`. An app has
+    no code here, and is open at its `url`.
+  params:
+    kind: { type: string, required: true, description: "Its kind, as LayerParts returns it: 'ConfigRule'." }
+    id: { type: string, required: true, description: "Its `id`, as LayerParts returns it." }
+  cypher: |
+    MATCH (me:AssistantUser)-[:HAS_CONFIG]->(p:ConfigPart) WHERE $kind IN labels(p) AND coalesce(p.url, p.key, p.name) = $id
+    WITH p LIMIT 1
+    OPTIONAL MATCH (me:AssistantUser)-[:HAS_CONFIG]->(a:ConfigParameter) WHERE a.method = $id AND $kind = 'ConfigVerb'
+    WITH p, a ORDER BY a.position
+    RETURN p.name AS name, p.file AS file, p.line AS line, p.code AS code, p.returns AS returns,
+           [a IN collect({name: a.name, valueType: a.valueType, optional: a.optional}) WHERE a.name IS NOT NULL] AS parameters
