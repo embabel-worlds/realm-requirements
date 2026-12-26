@@ -1,8 +1,8 @@
 # realm-requirements
 
-What was asked for, and what became of it.
+How a world's AI layer works, what was asked for, and what became of it.
 
-Two pages. **Map** (`layer.html`) draws the whole world: its realms, the entities each knows about and how they connect,
+Two pages. **Map** (`layer.html`), the one to open first, draws the whole world: its realms, the entities each knows about and how they connect,
 and for any entity, rule, view, method, action or app a line from the requirement it was made for, through what reads it, to
 what fetches its records. It can be entered from either end, and every place on it has an address. It reads the world's own
 schema with ordinary queries, so the map and its views are on it as well.

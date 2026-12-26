@@ -139,7 +139,8 @@ RETURN p.name AS name, p.file AS file, p.line AS line, p.code AS code, p.returns
   /* What a part was made for, and how that stands: the worst of them. */
   const reqs = (p) => uniq(p.implements).map((k) => byKey.get(k)).filter(Boolean);
   const stateOf = (p) => WORST.find((s) => reqs(p).some((q) => q.state === s));
-  const dot = (state) => { const [c, words] = STATE[state] || ['none', 'Names no requirement']; return `<i class="dot ${c}" title="${words}"></i>`; };
+  /* Where nothing is asked for yet, no part has a requirement to be coloured by. */
+  const dot = (state) => { if (!asked.length) return ''; const [c, words] = STATE[state] || ['none', 'Names no requirement']; return `<i class="dot ${c}" title="${words}"></i>`; };
   /* The entities a part reads, itself or through the views it is written over. */
   function reads(p, seen = new Set()) {
     if (seen.has(p)) return []; seen.add(p);
@@ -201,8 +202,8 @@ RETURN p.name AS name, p.file AS file, p.line AS line, p.code AS code, p.returns
 
   /* ---- the three pictures ---- */
   const tally = (ps) => Object.keys(KIND).map((k) => [k, ps.filter((p) => p.kind === k).length]).filter(([, n]) => n).map(([k, n]) => many(n, ...KIND[k]));
-  const stack = (ps) => { const of = ps.map((p) => (STATE[stateOf(p)] || ['none'])[0]); return ps.length ? `<div class="stack">${['bad', 'warn', 'built', 'tested', 'none'].map((c) => [c, of.filter((x) => x === c).length]).filter(([, n]) => n).map(([c, n]) => `<i class="dot ${c}" style="flex:${n}"></i>`).join('')}</div>` : ''; };
-  const legend = () => `<div class="legend">${[['failing', 'its requirement is failing or being broken'], ['partial', 'reworded since, or partly built'], ['built', 'built'], ['tested', 'tested'], ['', 'names no requirement']].map(([s, words]) => `<span>${dot(s)}${words}</span>`).join('')}</div>`;
+  const stack = (ps) => { if (!asked.length) return ''; const of = ps.map((p) => (STATE[stateOf(p)] || ['none'])[0]); return ps.length ? `<div class="stack">${['bad', 'warn', 'built', 'tested', 'none'].map((c) => [c, of.filter((x) => x === c).length]).filter(([, n]) => n).map(([c, n]) => `<i class="dot ${c}" style="flex:${n}"></i>`).join('')}</div>` : ''; };
+  const legend = () => !asked.length ? '' : `<div class="legend">${[['failing', 'its requirement is failing or being broken'], ['partial', 'reworded since, or partly built'], ['built', 'built'], ['tested', 'tested'], ['', 'names no requirement']].map(([s, words]) => `<span>${dot(s)}${words}</span>`).join('')}</div>`;
 
   function wholeWorld() {
     const realms = uniq([...entities, ...parts].map((x) => x.realm)), links = new Map();
@@ -332,7 +333,7 @@ RETURN p.name AS name, p.file AS file, p.line AS line, p.code AS code, p.returns
       pick();
       const done = q.filter((x) => ['built', 'tested', 'broken', 'failing', 'outdated'].includes(x.state)).length;
       const own = every.filter((x) => !x.system);
-      $('#lede').textContent = `${many(own.length, 'entity', 'entities')} joined by ${many(r.filter((x) => own.some((o) => o.name === x.to)).length, 'relationship')}, and ${many(p.length, 'part')} that act on them. ${q.length ? `${embabel.format.number(done)} of ${many(q.length, 'requirement')} built.` : 'No requirements yet.'}`;
+      $('#lede').innerHTML = `${many(own.length, 'entity', 'entities')} joined by ${many(r.filter((x) => own.some((o) => o.name === x.to)).length, 'relationship')}, and ${many(p.length, 'part')} that act on them. ${q.length ? `${embabel.format.number(done)} of ${many(q.length, 'requirement')} built.` : 'No requirements yet: <a href="requirements.html">bring some in</a>.'}`;
       draw();
     } catch (x) {
       $('#map').innerHTML = `<div class="canvas"><div class="state err"><p><b>The layer could not be read.</b></p><p>${esc(x.message)}</p><button type="button" id="again">Try again</button></div></div>`;
