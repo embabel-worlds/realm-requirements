@@ -169,7 +169,7 @@ RETURN d.enabled AS enabled, d.everConnected AS everConnected, d.lastSeenAt AS l
   const STATES = [
     ['failing', 'Failing'], ['broken', 'Being broken'], ['missing', 'Not built'], ['partial', 'Partly built'], ['outdated', 'Reworded since'], ['question', 'Open question'], ['built', 'Built'], ['tested', 'Tested'],
   ];
-  const NAME = Object.fromEntries(STATES), GAPS = ['missing', 'partial', 'outdated'];
+  const NAME = Object.fromEntries(STATES);
   const KINDS = { ConfigView: 'view', ConfigRule: 'rule', ConfigAction: 'action', ConfigApp: 'app', ConfigType: 'type', ConfigVerb: 'verb', ConfigSkill: 'skill' };
   let rows = [], drawn = '', filter = null;
   const wanted = new URLSearchParams(location.search).get('open');
@@ -193,7 +193,7 @@ RETURN d.enabled AS enabled, d.everConnected AS everConnected, d.lastSeenAt AS l
       broken: `Find out why records break ${named}, and tell me before you change anything`,
       question: `Help me settle this open question, ${q.key} in my Embabel world: "${q.text}"`,
     }[q.state];
-    return ask && `${ask}. Use the build-a-requirement skill.`;
+    return ask && `${ask}. Work on this requirement only. Use the build-a-requirement skill.`;
   }
   const promptBox = (text) => `<div class="prompt"><span>${esc(text)}</span><button class="copy" type="button" data-copy="${esc(text)}">Copy</button></div>`;
 
@@ -281,10 +281,9 @@ RETURN d.enabled AS enabled, d.everConnected AS everConnected, d.lastSeenAt AS l
 
   async function agent() {
     try {
-      const door = (await view('RequirementBuilders'))[0], gaps = rows.filter((q) => GAPS.includes(q.state));
-      const all = `Look at the requirements of my Embabel world that are not built, partly built or reworded. Tell me which you can build with what this world holds, then build the ones I pick. Use the build-a-requirement skill.`;
+      const door = (await view('RequirementBuilders'))[0];
       const said = door && door.everConnected ? `A coding agent last connected ${when(door.lastSeenAt)}.` : `No coding agent has connected to this world yet. Building is done by one, such as Claude Code or Codex.`;
-      $('#agent').innerHTML = rows.length ? `<div class="agent"><span>${said}</span>${gaps.length ? `<button class="copy" type="button" data-copy="${esc(all)}">Copy a prompt for all ${gaps.length} gaps</button>` : ''}</div>` : '';
+      $('#agent').innerHTML = rows.length ? `<div class="agent"><span>${said} Open a requirement to see what to ask it.</span></div>` : '';
     } catch (e) { $('#agent').innerHTML = ''; console.warn('the coding agent door could not be read', e); }
   }
 
