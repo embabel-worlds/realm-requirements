@@ -1,0 +1,1 @@
+- { id: approval/new, requirement: approval, title: A new payee, text: "WHEN a payment goes to a payee not paid before THEN it waits for a second person" }

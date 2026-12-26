@@ -1,0 +1,21 @@
+- name: Account
+  description: An account.
+  properties:
+    id: { identity: true, description: "The account's number." }
+    balance: { type: number, description: "What it holds." }
+  virtualJoins:
+    - { anchorLabel: Payment, relationship: FROM, keyField: account, recordKeyField: id, producer: accounts }
+- name: Payment
+  description: A payment.
+  properties:
+    id: { identity: true, description: "The payment's number." }
+    account: { description: "The account it is paid from." }
+    amount: { type: number, description: "How much." }
+  virtualJoins:
+    - { anchorLabel: AssistantUser, relationship: MADE_PAYMENT, keyField: id, recordKeyField: holder, producer: payments }
+  invariants:
+    - { holds: positive, message: "A payment is for nothing or less", implements: [positive] }
+    - breaks: too_large
+      message: "A payment is over 20% of its account's balance"
+      reads: ["(Payment)-[:FROM]->(Account)", "Payment.amount", "Account.balance"]
+      implements: [limit]

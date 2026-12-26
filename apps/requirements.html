@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Requirements</title>
+<meta name="description" content="What was asked for, and what became of it: every requirement of this world, what was built for it, what is missing and what is being broken.">
+<link rel="stylesheet" href="/api/v1/apps-runtime/v1/theme.css">
+<script src="/api/v1/apps-runtime/v1/embabel.js"></script>
+<script type="application/embabel-app+json">
+{"version": 1, "name": "requirements", "requires": {"lenses": [], "views": ["RequirementStatus", "RequirementSource", "RequirementBreaks", "RequirementBuilders", "PartsNobodyAskedFor"], "realms": ["requirements"], "namespaces": []}}
+</script>
+<style>
+  :root { --good:#2e7d4f; --good-bg:#e7f5ec; --info:#4a5fc1; --info-bg:#eceffc; }
+  @media (prefers-color-scheme: dark) { :root { --good:#6fd394; --good-bg:#17301f; --info:#a3b1ff; --info-bg:#20264a; } }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:0 0 72px; background:var(--embabel-bg); color:var(--embabel-text); font:15px/1.5 var(--embabel-font); }
+  .wrap { max-width:980px; margin:0 auto; padding:0 20px; }
+  h1 { font-size:26px; letter-spacing:-.02em; margin:32px 0 4px; }
+  h2 { font-size:16px; margin:28px 0 8px; } h2 small { font-weight:400; color:var(--embabel-text-muted); margin-left:8px; }
+  h4 { font-size:12.5px; margin:16px 0 4px; color:var(--embabel-text-muted); font-weight:600; }
+  .lede, .muted { color:var(--embabel-text-muted); } .lede { margin:0 0 18px; }
+  button { font:inherit; color:inherit; cursor:pointer; }
+  button:focus-visible, a:focus-visible, summary:focus-visible { outline:2px solid var(--embabel-accent); outline-offset:2px; }
+  .bar { display:flex; height:10px; border-radius:5px; overflow:hidden; gap:2px; margin:0 0 12px; } .bar i { display:block; }
+  .filters { display:flex; flex-wrap:wrap; gap:8px; }
+  .filters button { background:var(--embabel-surface); border:1px solid var(--embabel-border); border-radius:var(--embabel-radius-sm); padding:6px 12px; font-size:14px; }
+  .filters button[aria-pressed=true] { border-color:var(--embabel-accent); box-shadow:inset 0 0 0 1px var(--embabel-accent); }
+  .filters b { font-size:16px; margin-right:4px; }
+  .agent { display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; justify-content:space-between; margin:16px 0 0; padding:12px 16px; background:var(--embabel-surface); border:1px solid var(--embabel-border); border-radius:var(--embabel-radius-sm); font-size:14px; }
+  .req { background:var(--embabel-surface); border:1px solid var(--embabel-border); border-radius:var(--embabel-radius-sm); margin:8px 0; }
+  .req > button { display:grid; grid-template-columns:120px 1fr; gap:14px; width:100%; text-align:left; background:none; border:0; padding:12px 16px; align-items:start; }
+  .req .what { overflow-wrap:anywhere; } .req .by { display:block; font-size:13px; color:var(--embabel-text-muted); }
+  .chip { display:inline-block; font-size:12.5px; font-weight:600; padding:2px 9px; border-radius:999px; white-space:nowrap; justify-self:start; }
+  .broken { color:var(--embabel-error); background:var(--embabel-error-bg); } .missing, .partial, .outdated { color:var(--embabel-warning); background:var(--embabel-warning-bg); }
+  .built { color:var(--good); background:var(--good-bg); } .question { color:var(--info); background:var(--info-bg); }
+  .bar .broken { background:var(--embabel-error); } .bar .missing { background:var(--embabel-warning); } .bar .partial, .bar .outdated { background:var(--embabel-warning); opacity:.6; }
+  .bar .built { background:var(--good); } .bar .question { background:var(--info); }
+  .detail { padding:2px 16px 16px; border-top:1px solid var(--embabel-border); }
+  blockquote { margin:4px 0; padding:2px 0 2px 14px; border-left:3px solid var(--embabel-border); overflow-wrap:anywhere; }
+  .detail ul { margin:4px 0; padding-left:20px; }
+  .prompt { display:grid; grid-template-columns:1fr auto; gap:12px; align-items:start; background:var(--embabel-surface-subtle); border-radius:var(--embabel-radius-sm); padding:10px 12px; margin:6px 0; font-size:14px; overflow-wrap:anywhere; }
+  .copy { background:var(--embabel-accent-strong); color:var(--embabel-bg); border:0; border-radius:6px; padding:6px 12px; font-size:13.5px; white-space:nowrap; }
+  .scroll { overflow-x:auto; } table { border-collapse:collapse; width:100%; font-size:13.5px; } th { text-align:left; font-weight:500; color:var(--embabel-text-muted); } th, td { padding:5px 10px 5px 0; vertical-align:top; border-bottom:1px solid var(--embabel-border); }
+  .state { padding:24px; text-align:center; color:var(--embabel-text-muted); background:var(--embabel-surface); border:1px solid var(--embabel-border); border-radius:var(--embabel-radius-sm); }
+  .state.err { color:var(--embabel-error); }
+  a { color:var(--embabel-accent); }
+  footer { margin:36px 0 0; font-size:13px; } #how-it-works { display:none; } #how-it-works:target { display:block; }
+  #how-it-works pre { overflow-x:auto; font-size:12.5px; line-height:1.45; background:var(--embabel-surface-subtle); padding:12px; border-radius:var(--embabel-radius-sm); }
+  @media (max-width:640px) { .req > button { grid-template-columns:1fr; gap:6px; } .prompt { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Requirements</h1>
+  <p class="lede" id="lede">What was asked for, and what became of it.</p>
+  <div id="summary"></div>
+  <div id="agent"></div>
+  <div id="list" aria-live="polite"><div class="state">Reading the requirements…</div></div>
+  <div id="unasked"></div>
+  <footer><a href="#how-it-works">How it works</a></footer>
+  <section id="how-it-works">
+    <h2>How it works</h2>
+    <h3>The data</h3>
+    <p>Requirements, sections, criteria and decisions come from the <code>requirements/</code> folders of the realms in this world. They were written there by hand or imported from a specification. What was built is the world's own list of its views, rules, actions, apps, types, verbs and skills, and each says which requirement it was made for. All of it is read as it is now. Broken rules come from the record this world keeps each time a rule is run.</p>
+    <h3>The questions</h3>
+    <!-- views:start -->
+<h4>RequirementStatus: days (default 7)</h4>
+<p>Every requirement of this world and what became of it.</p>
+<pre>MATCH (me:AssistantUser)-[:HAS_CONFIG]-&gt;(q:SpecRequirement)
+WITH collect(q) AS asked
+OPTIONAL MATCH (me:AssistantUser)-[:HAS_CONFIG]-&gt;(s:SpecSection) WHERE s.level = 0
+WITH asked, collect({key: s.key, title: s.title, document: s.document}) AS documents
+OPTIONAL MATCH (me:AssistantUser)-[:HAS_CONFIG]-&gt;(r:ConfigRule) WHERE size(r.implements) &gt; 0
+WITH asked, documents, collect({key: r.key, name: r.name, implements: r.implements, outdated: r.outdated}) AS rules
+OPTIONAL MATCH (me:AssistantUser)-[:HAS_CONFIG]-&gt;(p:ConfigPart) WHERE size(p.outdated) &gt; 0
+WITH asked, documents, rules, collect({name: p.name, outdated: p.outdated}) AS stale
+OPTIONAL MATCH (c:RuleCheck)
+WHERE c.outcome = &#x27;broken&#x27; AND c.at &gt;= datetime() - duration({days: $days})
+WITH asked, documents, rules, stale, collect({key: c.key, action: c.action, at: c.at, broken: c.broken}) AS checks
+UNWIND asked AS q
+WITH q, documents, stale, checks, [r IN rules WHERE q.key IN r.implements | r.key] AS own
+WITH q, head([d IN documents WHERE d.document = q.document AND d.key STARTS WITH q.realm + &#x27;/&#x27; | d.title]) AS title, [s IN stale WHERE q.key IN s.outdated | s.name] AS outdated,
+     [c IN checks WHERE c.key IN own AND c.action &lt;&gt; &#x27;refused&#x27;] AS breaks,
+     [c IN checks WHERE c.key IN own AND c.action = &#x27;refused&#x27;] AS refusals
+RETURN q.key AS key, q.id AS id, q.realm AS realm, q.text AS text, q.kind AS kind,
+       q.document AS document, title, q.section AS section, q.implementedBy AS implementedBy, q.missing AS missing, outdated,
+       size(breaks) AS breaks, size(refusals) AS refused,
+       reduce(last = null, c IN breaks | CASE WHEN last IS NULL OR c.at &gt; last THEN c.at ELSE last END) AS lastBroken,
+       CASE WHEN q.kind = &#x27;question&#x27; THEN &#x27;question&#x27;
+            WHEN size(breaks) &gt; 0 THEN &#x27;broken&#x27;
+            WHEN size(outdated) &gt; 0 THEN &#x27;outdated&#x27;
+            WHEN size(q.implementedBy) = 0 THEN &#x27;missing&#x27;
+            WHEN size(q.missing) &gt; 0 THEN &#x27;partial&#x27;
+            ELSE &#x27;built&#x27; END AS state
+ORDER BY realm, document, id</pre>
+<h4>RequirementSource: key (required)</h4>
+<p>Where a requirement was stated, how it is to be seen to be met, and what was decided about it.</p>
+<pre>MATCH (me:AssistantUser)-[:HAS_CONFIG]-&gt;(q:SpecRequirement {key: $key})
+OPTIONAL MATCH (me:AssistantUser)-[:HAS_CONFIG]-&gt;(s:SpecSection) WHERE $key IN s.states
+WITH q, collect({title: s.title, text: s.text}) AS sections
+OPTIONAL MATCH (me:AssistantUser)-[:HAS_CONFIG]-&gt;(c:SpecCriterion) WHERE c.requirement = $key
+WITH q, sections, collect({id: c.id, title: c.title, text: c.text, implementedBy: c.implementedBy}) AS criteria
+OPTIONAL MATCH (me:AssistantUser)-[:HAS_CONFIG]-&gt;(d:SpecDecision)
+WHERE $key IN d.serves OR $key IN d.upholds OR $key IN d.overrules
+WITH q, sections, criteria, collect({id: d.id, title: d.title, decided: d.decided, rejected: d.rejected, status: d.status, date: d.date,
+     link: CASE WHEN $key IN d.overrules THEN &#x27;overrules&#x27; WHEN $key IN d.upholds THEN &#x27;upholds&#x27; ELSE &#x27;serves&#x27; END}) AS decisions
+RETURN q.key AS key, q.text AS text, q.document AS document, [s IN sections WHERE s.title IS NOT NULL] AS sections,
+       [c IN criteria WHERE c.id IS NOT NULL] AS criteria, [d IN decisions WHERE d.id IS NOT NULL] AS decisions, q.issues AS issues</pre>
+<h4>RequirementBreaks: key (required), days (default 7), limit (default 20)</h4>
+<p>The records that broke a requirement&#x27;s rules, newest first.</p>
+<pre>MATCH (me:AssistantUser)-[:HAS_CONFIG]-&gt;(r:ConfigRule) WHERE $key IN r.implements
+WITH collect(r.key) AS own
+MATCH (c:RuleCheck)
+WHERE c.outcome = &#x27;broken&#x27; AND c.key IN own AND c.at &gt;= datetime() - duration({days: $days})
+RETURN c.at AS at, c.rule AS rule, c.type AS type, c.says AS says, c.broken AS broken, c.records AS checked, c.named AS records,
+       c.because AS because, c.action AS action
+ORDER BY at DESC LIMIT $limit</pre>
+<h4>PartsNobodyAskedFor</h4>
+<p>What was built that names no requirement and gives no reason, in the realms that state requirements.</p>
+<pre>MATCH (me:AssistantUser)-[:HAS_CONFIG]-&gt;(q:SpecRequirement)
+WITH collect(DISTINCT q.realm) AS realms
+MATCH (me:AssistantUser)-[:HAS_CONFIG]-&gt;(p:ConfigPart)
+WHERE p.realm IN realms AND size(p.implements) = 0 AND p.because IS NULL
+RETURN p.realm AS realm, head([l IN labels(p) WHERE l STARTS WITH &#x27;Config&#x27; AND l &lt;&gt; &#x27;ConfigPart&#x27;]) AS kind, p.name AS name
+ORDER BY realm, kind, name</pre>
+<h4>RequirementBuilders</h4>
+<p>Whether a coding agent has ever connected to this world, and when one last did.</p>
+<pre>MATCH (me:AssistantUser)-[:HAS_CONFIG]-&gt;(d:ConfigMcpDoor {name: &#x27;code&#x27;})
+RETURN d.enabled AS enabled, d.everConnected AS everConnected, d.lastSeenAt AS lastSeenAt</pre>
+<!-- views:end -->
+    <h3>When it looks wrong</h3>
+    <ul>
+      <li><b>Built</b> means that something says it was made for the requirement. It does not prove that the requirement is satisfied.</li>
+      <li><b>Being broken</b> counts the last 7 days, and only records that somebody or something read or wrote. A rule is run on those, not on everything a source holds, so a requirement whose records nobody has looked at shows as built. A write that a rule refused is not counted: the rule did its job.</li>
+      <li><b>Something was built and still shows as not built.</b> Nothing recorded the link. It belongs beside the rule, or in <code>requirements/traces/</code> of the realm that states the requirement.</li>
+      <li><b>No requirements at all.</b> No realm in this world has any. A specification can be imported into one.</li>
+    </ul>
+    <h3>What made this possible</h3>
+    <p>The page has no database and no server of its own. The requirement, the rule made for it and each run of that rule are records in one graph, so one query goes from a sentence in a policy to the payment that broke it.</p>
+  </section>
+</main>
+<script>
+(() => {
+  const DAYS = 7, $ = (s) => document.querySelector(s), esc = embabel.html.escape;
+  const STATES = [
+    ['broken', 'Being broken'], ['missing', 'Not built'], ['partial', 'Partly built'], ['outdated', 'Reworded since'], ['question', 'Open question'], ['built', 'Built'],
+  ];
+  const NAME = Object.fromEntries(STATES), GAPS = ['missing', 'partial', 'outdated'];
+  const KINDS = { ConfigView: 'view', ConfigRule: 'rule', ConfigAction: 'action', ConfigApp: 'app', ConfigType: 'type', ConfigVerb: 'verb', ConfigSkill: 'skill' };
+  let rows = [], drawn = '', filter = null;
+  const open = new Set(), details = new Map();
+
+  const view = async (name, args = {}) => (await embabel.views.invoke(name, args)).data || [];
+  const fresh = (name, args = {}) => { embabel.cache.invalidate('view', name, args); return view(name, args); };
+  const many = (n, one, more) => `${embabel.format.number(n)} ${n === 1 ? one : more || one + 's'}`;
+  const list = (xs) => xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`;
+  const when = (t) => embabel.format.date(t, { dateStyle: 'medium', timeStyle: 'short' });
+  const docName = (d) => d ? d.split('/').pop() : 'Not from a document';
+
+  /* The prompt a coding agent is given. The skill it names holds the instructions. */
+  function promptFor(q) {
+    const named = `requirement ${q.key} in my Embabel world: "${q.text}"`;
+    const ask = {
+      missing: `Build ${named}`,
+      partial: `Finish ${named}. It still needs: ${list(q.missing)}`,
+      outdated: `Check ${named}. It was reworded after ${list(q.outdated)} was built`,
+      broken: `Find out why records break ${named}, and tell me before you change anything`,
+      question: `Help me settle this open question, ${q.key} in my Embabel world: "${q.text}"`,
+    }[q.state];
+    return ask && `${ask}. Use the build-a-requirement skill.`;
+  }
+  const promptBox = (text) => `<div class="prompt"><span>${esc(text)}</span><button class="copy" type="button" data-copy="${esc(text)}">Copy</button></div>`;
+
+  function under(q) {
+    const by = q.implementedBy.length ? `By ${list(q.implementedBy.map(esc))}` : '';
+    if (q.state === 'broken') return `${by}. Broken in ${many(q.breaks, 'check')} in the last ${DAYS} days, last on ${when(q.lastBroken)}`;
+    if (q.state === 'outdated') return `${by}. The words changed after ${list(q.outdated.map(esc))} was built`;
+    if (q.state === 'partial') return `${by}. Still needs: ${list(q.missing.map(esc))}`;
+    return by + (q.refused ? `. Refused ${many(q.refused, 'write')} in the last ${DAYS} days` : '');
+  }
+
+  function detail(q) {
+    const got = details.get(q.key);
+    if (!got) return '<p class="muted">Reading…</p>';
+    if (got.error) return `<p class="broken chip">Could not be read</p> <span class="muted">${esc(got.error)}</span>`;
+    const s = got.source, out = [];
+    const prompt = promptFor(q);
+    if (prompt) out.push(`<h4>For your coding agent</h4>${promptBox(prompt)}`);
+    if (got.breaks.length) out.push(`<h4>What broke it</h4><div class="scroll"><table><tr><th>When</th><th>Records</th><th>Why</th><th>What was done</th></tr>${got.breaks.map((b) =>
+      `<tr><td>${when(b.at)}</td><td>${esc((b.records || []).join(', '))}${b.broken > (b.records || []).length ? ` and ${embabel.format.number(b.broken - (b.records || []).length)} more` : ''}</td><td>${esc(b.says)}${b.because ? `<br><span class="muted">${esc([].concat(b.because).join('; '))}</span>` : ''}</td><td>${{ refused: 'The write was refused', observed: 'The write was sent', noted: 'Reported with the answer' }[b.action] || esc(b.action)}</td></tr>`).join('')}</table></div>`);
+    for (const x of (s && s.sections) || []) if (x.text) out.push(`<h4>In the document, under “${esc(x.title)}”</h4><blockquote>${esc(x.text)}</blockquote>`);
+    if (s && s.criteria.length) out.push(`<h4>How it is to be seen to be met</h4><ul>${s.criteria.map((c) => `<li>${esc(c.text)}${c.implementedBy.length ? ` <span class="muted">(${c.implementedBy.map(esc).join(', ')})</span>` : ''}</li>`).join('')}</ul>`);
+    if (s && s.decisions.length) out.push(`<h4>What was decided</h4><ul>${s.decisions.map((d) => `<li><b>${esc(d.title)}</b>${d.date ? ` <span class="muted">${esc(d.date)}, ${esc(d.status)}</span>` : ''}${d.link === 'overrules' ? '. <b>This requirement gives way.</b>' : ''}<br>${esc(d.decided)}${d.rejected ? `<br><span class="muted">Rejected: ${esc(d.rejected)}</span>` : ''}</li>`).join('')}</ul>`);
+    if (s && s.issues.length) out.push(`<h4>Worked on in</h4><p>${s.issues.map((i) => { const m = /^(github\.com\/[^#]+)#(\d+)$/.exec(i); return m ? `<a href="https://${esc(m[1])}/issues/${m[2]}" target="_blank" rel="noopener noreferrer">${esc(m[1].slice(11))}#${m[2]}</a>` : esc(i); }).join(', ')}</p>`);
+    out.push(`<p class="muted">${esc(q.key)}</p>`);
+    return out.join('');
+  }
+
+  function draw() {
+    const counts = Object.fromEntries(STATES.map(([s]) => [s, rows.filter((q) => q.state === s).length]));
+    if (!rows.length) {
+      $('#summary').innerHTML = '';
+      $('#list').innerHTML = `<div class="state"><p><b>No realm in this world has any requirements yet.</b></p><p>Give your coding agent a specification:</p></div>${promptBox('Import the specification at <path to the file or folder> into a realm of my Embabel world as requirements, and show me what was and was not taken from it.')}`;
+      return;
+    }
+    if (filter && !counts[filter]) filter = null;
+    $('#lede').textContent = `${many(rows.length, 'requirement')} from ${many(new Set(rows.map((q) => q.realm + '|' + q.document)).size, 'document')}, and what became of ${rows.length === 1 ? 'it' : 'them'}.`;
+    const seen = STATES.filter(([s]) => counts[s]);
+    $('#summary').innerHTML = `<div class="bar" aria-hidden="true">${seen.map(([s]) => `<i class="${s}" style="flex:${counts[s]}"></i>`).join('')}</div>
+      <div class="filters">${seen.map(([s, n]) => `<button type="button" data-filter="${s}" aria-pressed="${filter === s}"><b>${counts[s]}</b>${n}</button>`).join('')}</div>`;
+    const groups = new Map();
+    for (const q of rows) if (!filter || q.state === filter) { const k = q.realm + '|' + (q.document || ''); groups.set(k, [...(groups.get(k) || []), q]); }
+    const order = STATES.map(([s]) => s);
+    $('#list').innerHTML = [...groups.values()].map((g) => `<h2>${esc(g[0].title || docName(g[0].document))}<small>${esc(g[0].realm)}</small></h2>${g.sort((a, b) => order.indexOf(a.state) - order.indexOf(b.state)).map((q) =>
+      `<div class="req" data-key="${esc(q.key)}"><button type="button" aria-expanded="${open.has(q.key)}"><span class="chip ${q.state}">${NAME[q.state]}</span><span class="what">${esc(q.text)}<span class="by">${under(q)}</span></span></button>${open.has(q.key) ? `<div class="detail">${detail(q)}</div>` : ''}</div>`).join('')}`).join('');
+  }
+
+  async function load(key) {
+    try {
+      const [source, breaks] = await Promise.all([view('RequirementSource', { key }), view('RequirementBreaks', { key, days: DAYS })]);
+      details.set(key, { source: source[0], breaks });
+    } catch (e) { details.set(key, { error: e.message }); }
+    draw();
+  }
+
+  async function agent() {
+    try {
+      const door = (await view('RequirementBuilders'))[0], gaps = rows.filter((q) => GAPS.includes(q.state));
+      const all = `Look at the requirements of my Embabel world that are not built, partly built or reworded. Tell me which you can build with what this world holds, then build the ones I pick. Use the build-a-requirement skill.`;
+      const said = door && door.everConnected ? `A coding agent last connected ${when(door.lastSeenAt)}.` : `No coding agent has connected to this world yet. Building is done by one, such as Claude Code or Codex.`;
+      $('#agent').innerHTML = rows.length ? `<div class="agent"><span>${said}</span>${gaps.length ? `<button class="copy" type="button" data-copy="${esc(all)}">Copy a prompt for all ${gaps.length} gaps</button>` : ''}</div>` : '';
+    } catch (e) { $('#agent').innerHTML = ''; console.warn('the coding agent door could not be read', e); }
+  }
+
+  async function unasked() {
+    try {
+      const parts = await view('PartsNobodyAskedFor');
+      $('#unasked').innerHTML = parts.length ? `<h2>Built, and naming no requirement<small>${many(parts.length, 'part')}</small></h2><details><summary>Show them</summary><ul>${parts.map((p) => `<li>${KINDS[p.kind] || esc(p.kind)} <b>${esc(p.name)}</b> <span class="muted">${esc(p.realm)}</span></li>`).join('')}</ul></details>` : '';
+    } catch (e) { $('#unasked').innerHTML = `<p class="muted">What was built without a requirement could not be read: ${esc(e.message)}</p>`; }
+  }
+
+  /* Read again without disturbing the page when nothing changed. */
+  let reading = false, failed = false;
+  async function refresh(first) {
+    if (reading || (failed && !first)) return;
+    reading = true;
+    try {
+      const next = await fresh('RequirementStatus', { days: DAYS }), seen = JSON.stringify(next);
+      if (seen !== drawn) {
+        drawn = seen; rows = next; draw(); agent(); unasked();
+        for (const key of open) { embabel.cache.invalidate('view', 'RequirementSource', { key }); embabel.cache.invalidate('view', 'RequirementBreaks', { key, days: DAYS }); load(key); }
+      }
+    } catch (e) {
+      failed = true;
+      if (first) $('#list').innerHTML = `<div class="state err"><p><b>The requirements could not be read.</b></p><p>${esc(e.message)}</p><button class="copy" type="button" id="again">Try again</button></div>`;
+    } finally { reading = false; }
+  }
+
+  document.addEventListener('click', async (ev) => {
+    const t = ev.target.closest('button'); if (!t) return;
+    if (t.id === 'again') { failed = false; return refresh(true); }
+    if (t.dataset.filter) { filter = filter === t.dataset.filter ? null : t.dataset.filter; return draw(); }
+    if (t.dataset.copy) {
+      try { await navigator.clipboard.writeText(t.dataset.copy); t.textContent = 'Copied'; } catch (e) { t.textContent = 'Select and copy it'; }
+      return;
+    }
+    const key = t.closest('.req') && t.closest('.req').dataset.key;
+    if (!key) return;
+    if (open.delete(key)) return draw();
+    open.add(key); draw();
+    if (!details.has(key) || details.get(key).error) { embabel.cache.invalidate('view', 'RequirementSource', { key }); load(key); }
+  });
+  /* What a coding agent builds appears here by itself. */
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+  setInterval(() => { if (!document.hidden) refresh(); }, 20000);
+  refresh(true);
+})();
+</script>
+<div id="embabel-badge" style="position:fixed;bottom:0;left:0;right:0;text-align:center;padding:6px 0;background:rgba(10,10,15,0.9);border-top:1px solid rgba(99,192,245,0.2);font-size:0.75rem;color:#9ca3af;z-index:9999;pointer-events:none;">
+  Created with <a href="https://worlds.embabel.com" target="_blank" rel="noopener noreferrer" style="color:#63c0f5;text-decoration:none;pointer-events:auto;">Embabel Worlds</a>
+</div>
+</body>
+</html>

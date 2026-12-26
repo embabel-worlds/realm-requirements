@@ -1,0 +1,8 @@
+- id: adr/0001-share-of-balance
+  title: The limit is a share of the balance
+  status: accepted
+  date: 2026-05-31
+  context: Accounts differ a thousandfold in size.
+  decided: The limit is 20% of the balance.
+  rejected: "One fixed amount: too small for the large accounts and too large for the small."
+  serves: [limit]

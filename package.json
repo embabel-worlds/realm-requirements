@@ -1,0 +1,14 @@
+{
+  "name": "realm-requirements",
+  "version": "0.1.0",
+  "private": true,
+  "description": "What was asked for, and what became of it",
+  "license": "Apache-2.0",
+  "scripts": {
+    "test:app": "playwright test",
+    "verify": "python3 tests/verify.py"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.63.0"
+  }
+}

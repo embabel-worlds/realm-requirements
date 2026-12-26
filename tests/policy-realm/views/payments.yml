@@ -1,0 +1,14 @@
+- name: PolicyPayments
+  description: The payments of one account holder, with the account each is from. SELECT THIS for "what was paid".
+  params:
+    holder: { type: string, required: true, description: "Whose payments, such as 'over' or 'fine'." }
+  cypher: |
+    MATCH (u:AssistantUser {id: $holder})-[:MADE_PAYMENT]->(p:Payment)-[:FROM]->(a:Account)
+    RETURN p.id AS payment, p.amount AS amount, a.balance AS balance
+- name: PolicyBalances
+  description: The balance behind each payment of a holder.
+  params:
+    holder: { type: string, required: true, description: "Whose payments." }
+  cypher: |
+    MATCH (u:AssistantUser {id: $holder})-[:MADE_PAYMENT]->(p:Payment)-[:FROM]->(a:Account)
+    RETURN a.id AS account, a.balance AS balance

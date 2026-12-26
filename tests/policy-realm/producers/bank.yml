@@ -1,0 +1,2 @@
+- { name: accounts, kind: tabular, url: "http://127.0.0.1:18931/accounts.csv", format: csv, keyColumn: id, keyAs: id, project: { balance: balance } }
+- { name: payments, kind: tabular, url: "http://127.0.0.1:18931/payments.csv", format: csv, keyColumn: holder, keyAs: holder, project: { id: id, account: account, amount: amount } }

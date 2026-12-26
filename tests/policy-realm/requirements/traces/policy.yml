@@ -1,0 +1,2 @@
+- { view: PolicyPayments, implements: [listed, notice] }
+- { view: PolicyBalances, implements: [balance@00000000] }

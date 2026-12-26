@@ -1,0 +1,19 @@
+name: requirements
+version: 0.1.0
+maturity: experimental
+category: productivity
+realmLabel: RequirementsRealm
+url: https://github.com/embabel-worlds/realm-requirements
+author: Embabel
+tags: [requirements, governance, audit, apps]
+description: |
+  What was asked for, and what became of it. One page lists every requirement this world's realms
+  state, in the words of the document it came from, with what was built for it: the views, rules,
+  actions, apps, verbs and skills. It says which requirements nothing carries out yet, which were
+  reworded after something was built for them, and which are being broken by real records.
+
+  From a requirement with nothing behind it, the page writes the request to build it and hands it
+  to the assistant, or to a coding agent.
+
+  It reads the world's own records and writes nothing. It holds no requirements itself: import a
+  specification into a realm, or write them in the realm's `requirements/`.

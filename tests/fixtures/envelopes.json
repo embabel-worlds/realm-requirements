@@ -1,0 +1,1027 @@
+{
+ "view:PolicyPayments:{\"holder\":\"over\"}": {
+  "executionId": "exec_78440e18-61be-4735-9d3e-d25aca8898ac",
+  "operationId": "PolicyPayments",
+  "contractVersion": "1",
+  "status": "SUCCEEDED",
+  "outcome": "OK",
+  "outputType": "rows",
+  "data": [
+   {
+    "payment": "p1",
+    "amount": 900.0,
+    "balance": 1000.0
+   },
+   {
+    "payment": "p2",
+    "amount": 100.0,
+    "balance": 5000.0
+   }
+  ],
+  "warnings": [
+   {
+    "code": "RULE_VIOLATED",
+    "message": "Some records break a rule their type declares. They are included as the source sent them, so a figure over them counts them too."
+   }
+  ],
+  "error": null,
+  "columnSources": {
+   "payment": "p.id",
+   "amount": "p.amount",
+   "balance": "a.balance"
+  },
+  "metrics": {
+   "durationMs": 93,
+   "externalCalls": 0,
+   "semanticCalls": 0,
+   "cacheHit": true
+  }
+ },
+ "view:RequirementStatus:{\"days\":7}": {
+  "executionId": "exec_62a16ec0-db78-4cfc-95d5-64b6871e0b74",
+  "operationId": "RequirementStatus",
+  "contractVersion": "1",
+  "status": "SUCCEEDED",
+  "outcome": "OK",
+  "outputType": "rows",
+  "data": [
+   {
+    "key": "payments-policy/approval",
+    "id": "approval",
+    "realm": "payments-policy",
+    "text": "A payment to a new payee waits until a second person approves it",
+    "kind": "statement",
+    "document": "requirements/source/policy.md",
+    "title": "Payments policy",
+    "section": "payments-policy/policy/approval",
+    "implementedBy": [],
+    "missing": [],
+    "outdated": [],
+    "breaks": 0,
+    "refused": 0,
+    "lastBroken": null,
+    "state": "missing"
+   },
+   {
+    "key": "payments-policy/balance",
+    "id": "balance",
+    "realm": "payments-policy",
+    "text": "A holder sees the balance each payment left behind",
+    "kind": "statement",
+    "document": "requirements/source/policy.md",
+    "title": "Payments policy",
+    "section": "payments-policy/policy/seeing",
+    "implementedBy": [
+     "view PolicyBalances"
+    ],
+    "missing": [],
+    "outdated": [
+     "PolicyBalances"
+    ],
+    "breaks": 0,
+    "refused": 0,
+    "lastBroken": null,
+    "state": "outdated"
+   },
+   {
+    "key": "payments-policy/limit",
+    "id": "limit",
+    "realm": "payments-policy",
+    "text": "No payment may be over 20% of the balance of the account it is from",
+    "kind": "constraint",
+    "document": "requirements/source/policy.md",
+    "title": "Payments policy",
+    "section": "payments-policy/policy/limits",
+    "implementedBy": [
+     "rule too_large"
+    ],
+    "missing": [],
+    "outdated": [],
+    "breaks": 2,
+    "refused": 0,
+    "lastBroken": "2026-12-26T12:00:04.723489Z",
+    "state": "broken"
+   },
+   {
+    "key": "payments-policy/listed",
+    "id": "listed",
+    "realm": "payments-policy",
+    "text": "A holder can see every payment made from their account",
+    "kind": "statement",
+    "document": "requirements/source/policy.md",
+    "title": "Payments policy",
+    "section": "payments-policy/policy/seeing",
+    "implementedBy": [
+     "view PolicyPayments"
+    ],
+    "missing": [],
+    "outdated": [],
+    "breaks": 0,
+    "refused": 0,
+    "lastBroken": null,
+    "state": "built"
+   },
+   {
+    "key": "payments-policy/notice",
+    "id": "notice",
+    "realm": "payments-policy",
+    "text": "A holder is told of a payment on the day it is made, and can look it up",
+    "kind": "statement",
+    "document": "requirements/source/policy.md",
+    "title": "Payments policy",
+    "section": "payments-policy/policy/seeing",
+    "implementedBy": [
+     "view PolicyPayments"
+    ],
+    "missing": [
+     "action"
+    ],
+    "outdated": [],
+    "breaks": 0,
+    "refused": 0,
+    "lastBroken": null,
+    "state": "partial"
+   },
+   {
+    "key": "payments-policy/positive",
+    "id": "positive",
+    "realm": "payments-policy",
+    "text": "A payment is for more than nothing",
+    "kind": "constraint",
+    "document": "requirements/source/policy.md",
+    "title": "Payments policy",
+    "section": "payments-policy/policy/limits",
+    "implementedBy": [
+     "rule positive"
+    ],
+    "missing": [],
+    "outdated": [],
+    "breaks": 0,
+    "refused": 0,
+    "lastBroken": null,
+    "state": "built"
+   },
+   {
+    "key": "payments-policy/weekend",
+    "id": "weekend",
+    "realm": "payments-policy",
+    "text": "Does the limit also hold for payments made at the weekend?",
+    "kind": "question",
+    "document": "requirements/source/policy.md",
+    "title": "Payments policy",
+    "section": "payments-policy/policy/limits",
+    "implementedBy": [],
+    "missing": [],
+    "outdated": [],
+    "breaks": 0,
+    "refused": 0,
+    "lastBroken": null,
+    "state": "question"
+   }
+  ],
+  "warnings": [],
+  "error": null,
+  "columnSources": {
+   "key": "q.key",
+   "id": "q.id",
+   "realm": "q.realm",
+   "text": "q.text",
+   "kind": "q.kind",
+   "document": "q.document",
+   "title": "title",
+   "section": "q.section",
+   "implementedBy": "q.implementedBy",
+   "missing": "q.missing",
+   "outdated": "outdated",
+   "breaks": "size(breaks)",
+   "refused": "size(refusals)"
+  },
+  "metrics": {
+   "durationMs": 296,
+   "externalCalls": 0,
+   "semanticCalls": 0,
+   "cacheHit": true
+  }
+ },
+ "view:RequirementStatus:{\"days\":0}": {
+  "executionId": "exec_210ccbbd-5cbd-4acc-9b1e-2887b711cf5b",
+  "operationId": "RequirementStatus",
+  "contractVersion": "1",
+  "status": "SUCCEEDED",
+  "outcome": "OK",
+  "outputType": "rows",
+  "data": [
+   {
+    "key": "payments-policy/approval",
+    "id": "approval",
+    "realm": "payments-policy",
+    "text": "A payment to a new payee waits until a second person approves it",
+    "kind": "statement",
+    "document": "requirements/source/policy.md",
+    "title": "Payments policy",
+    "section": "payments-policy/policy/approval",
+    "implementedBy": [],
+    "missing": [],
+    "outdated": [],
+    "breaks": 0,
+    "refused": 0,
+    "lastBroken": null,
+    "state": "missing"
+   },
+   {
+    "key": "payments-policy/balance",
+    "id": "balance",
+    "realm": "payments-policy",
+    "text": "A holder sees the balance each payment left behind",
+    "kind": "statement",
+    "document": "requirements/source/policy.md",
+    "title": "Payments policy",
+    "section": "payments-policy/policy/seeing",
+    "implementedBy": [
+     "view PolicyBalances"
+    ],
+    "missing": [],
+    "outdated": [
+     "PolicyBalances"
+    ],
+    "breaks": 0,
+    "refused": 0,
+    "lastBroken": null,
+    "state": "outdated"
+   },
+   {
+    "key": "payments-policy/limit",
+    "id": "limit",
+    "realm": "payments-policy",
+    "text": "No payment may be over 20% of the balance of the account it is from",
+    "kind": "constraint",
+    "document": "requirements/source/policy.md",
+    "title": "Payments policy",
+    "section": "payments-policy/policy/limits",
+    "implementedBy": [
+     "rule too_large"
+    ],
+    "missing": [],
+    "outdated": [],
+    "breaks": 0,
+    "refused": 0,
+    "lastBroken": null,
+    "state": "built"
+   },
+   {
+    "key": "payments-policy/listed",
+    "id": "listed",
+    "realm": "payments-policy",
+    "text": "A holder can see every payment made from their account",
+    "kind": "statement",
+    "document": "requirements/source/policy.md",
+    "title": "Payments policy",
+    "section": "payments-policy/policy/seeing",
+    "implementedBy": [
+     "view PolicyPayments"
+    ],
+    "missing": [],
+    "outdated": [],
+    "breaks": 0,
+    "refused": 0,
+    "lastBroken": null,
+    "state": "built"
+   },
+   {
+    "key": "payments-policy/notice",
+    "id": "notice",
+    "realm": "payments-policy",
+    "text": "A holder is told of a payment on the day it is made, and can look it up",
+    "kind": "statement",
+    "document": "requirements/source/policy.md",
+    "title": "Payments policy",
+    "section": "payments-policy/policy/seeing",
+    "implementedBy": [
+     "view PolicyPayments"
+    ],
+    "missing": [
+     "action"
+    ],
+    "outdated": [],
+    "breaks": 0,
+    "refused": 0,
+    "lastBroken": null,
+    "state": "partial"
+   },
+   {
+    "key": "payments-policy/positive",
+    "id": "positive",
+    "realm": "payments-policy",
+    "text": "A payment is for more than nothing",
+    "kind": "constraint",
+    "document": "requirements/source/policy.md",
+    "title": "Payments policy",
+    "section": "payments-policy/policy/limits",
+    "implementedBy": [
+     "rule positive"
+    ],
+    "missing": [],
+    "outdated": [],
+    "breaks": 0,
+    "refused": 0,
+    "lastBroken": null,
+    "state": "built"
+   },
+   {
+    "key": "payments-policy/weekend",
+    "id": "weekend",
+    "realm": "payments-policy",
+    "text": "Does the limit also hold for payments made at the weekend?",
+    "kind": "question",
+    "document": "requirements/source/policy.md",
+    "title": "Payments policy",
+    "section": "payments-policy/policy/limits",
+    "implementedBy": [],
+    "missing": [],
+    "outdated": [],
+    "breaks": 0,
+    "refused": 0,
+    "lastBroken": null,
+    "state": "question"
+   }
+  ],
+  "warnings": [],
+  "error": null,
+  "columnSources": {
+   "key": "q.key",
+   "id": "q.id",
+   "realm": "q.realm",
+   "text": "q.text",
+   "kind": "q.kind",
+   "document": "q.document",
+   "title": "title",
+   "section": "q.section",
+   "implementedBy": "q.implementedBy",
+   "missing": "q.missing",
+   "outdated": "outdated",
+   "breaks": "size(breaks)",
+   "refused": "size(refusals)"
+  },
+  "metrics": {
+   "durationMs": 318,
+   "externalCalls": 0,
+   "semanticCalls": 0,
+   "cacheHit": true
+  }
+ },
+ "view:RequirementSource:{\"key\":\"payments-policy/limit\"}": {
+  "executionId": "exec_6966b13a-442b-4ef3-826b-e3c8f4715fb8",
+  "operationId": "RequirementSource",
+  "contractVersion": "1",
+  "status": "SUCCEEDED",
+  "outcome": "OK",
+  "outputType": "rows",
+  "data": [
+   {
+    "key": "payments-policy/limit",
+    "text": "No payment may be over 20% of the balance of the account it is from",
+    "document": "requirements/source/policy.md",
+    "sections": [
+     {
+      "title": "Limits",
+      "text": "No payment may be over 20% of the balance of the account it is from. A payment is for more than nothing. Does the limit also hold for payments made at the weekend?"
+     }
+    ],
+    "criteria": [],
+    "decisions": [
+     {
+      "id": "adr/0001-share-of-balance",
+      "title": "The limit is a share of the balance",
+      "decided": "The limit is 20% of the balance.",
+      "rejected": "One fixed amount: too small for the large accounts and too large for the small.",
+      "status": "accepted",
+      "date": "2026-05-31",
+      "link": "serves"
+     }
+    ],
+    "issues": []
+   }
+  ],
+  "warnings": [],
+  "error": null,
+  "columnSources": {
+   "key": "q.key",
+   "text": "q.text",
+   "document": "q.document",
+   "issues": "q.issues"
+  },
+  "metrics": {
+   "durationMs": 266,
+   "externalCalls": 0,
+   "semanticCalls": 0,
+   "cacheHit": true
+  }
+ },
+ "view:RequirementSource:{\"key\":\"payments-policy/approval\"}": {
+  "executionId": "exec_2067cc8a-b6ec-4ea5-94b8-ac9e17cd397f",
+  "operationId": "RequirementSource",
+  "contractVersion": "1",
+  "status": "SUCCEEDED",
+  "outcome": "OK",
+  "outputType": "rows",
+  "data": [
+   {
+    "key": "payments-policy/approval",
+    "text": "A payment to a new payee waits until a second person approves it",
+    "document": "requirements/source/policy.md",
+    "sections": [
+     {
+      "title": "Approval",
+      "text": "A payment to a new payee waits until a second person approves it."
+     }
+    ],
+    "criteria": [
+     {
+      "id": "approval/new",
+      "title": "A new payee",
+      "text": "WHEN a payment goes to a payee not paid before THEN it waits for a second person",
+      "implementedBy": []
+     }
+    ],
+    "decisions": [],
+    "issues": [
+     "github.com/acme/bank#12"
+    ]
+   }
+  ],
+  "warnings": [],
+  "error": null,
+  "columnSources": {
+   "key": "q.key",
+   "text": "q.text",
+   "document": "q.document",
+   "issues": "q.issues"
+  },
+  "metrics": {
+   "durationMs": 274,
+   "externalCalls": 0,
+   "semanticCalls": 0,
+   "cacheHit": true
+  }
+ },
+ "view:RequirementSource:{\"key\":\"payments-policy/nothing\"}": {
+  "executionId": "exec_a11f8762-0c47-42d2-9ae3-3155aef1407e",
+  "operationId": "RequirementSource",
+  "contractVersion": "1",
+  "status": "SUCCEEDED",
+  "outcome": "EMPTY",
+  "outputType": "rows",
+  "data": [],
+  "warnings": [
+   {
+    "code": "NOT_IN_READ",
+    "message": "No record this query reached is named exactly as given, but it reached only some, so this does not show that none exists. A record is the one asked about only if its name is the question's in full."
+   }
+  ],
+  "error": null,
+  "columnSources": {
+   "key": "q.key",
+   "text": "q.text",
+   "document": "q.document",
+   "issues": "q.issues"
+  },
+  "metrics": {
+   "durationMs": 295,
+   "externalCalls": 0,
+   "semanticCalls": 0,
+   "cacheHit": true
+  }
+ },
+ "view:RequirementBreaks:{\"days\":7,\"key\":\"payments-policy/limit\"}": {
+  "executionId": "exec_7fe5bd97-719a-4cc0-ab48-f84a32735f82",
+  "operationId": "RequirementBreaks",
+  "contractVersion": "1",
+  "status": "SUCCEEDED",
+  "outcome": "OK",
+  "outputType": "rows",
+  "data": [
+   {
+    "at": "2026-12-26T12:00:04.723489Z",
+    "rule": "too_large",
+    "type": "Payment",
+    "says": "A payment is over 20% of its account's balance",
+    "broken": 1,
+    "checked": 2,
+    "records": [
+     "p1"
+    ],
+    "because": "paid_from(p1, a1), amount(p1, 900), balance(a1, 1000)",
+    "action": "noted"
+   },
+   {
+    "at": "2026-12-26T11:54:14.780672Z",
+    "rule": "too_large",
+    "type": "Payment",
+    "says": "A payment is over 20% of its account's balance",
+    "broken": 1,
+    "checked": 2,
+    "records": [
+     "p1"
+    ],
+    "because": "paid_from(p1, a1), amount(p1, 900), balance(a1, 1000)",
+    "action": "noted"
+   }
+  ],
+  "warnings": [],
+  "error": null,
+  "columnSources": {
+   "at": "c.at",
+   "rule": "c.rule",
+   "type": "c.type",
+   "says": "c.says",
+   "broken": "c.broken",
+   "checked": "c.records",
+   "records": "c.named",
+   "because": "c.because",
+   "action": "c.action"
+  },
+  "metrics": {
+   "durationMs": 76,
+   "externalCalls": 0,
+   "semanticCalls": 0,
+   "cacheHit": true
+  }
+ },
+ "view:RequirementBreaks:{\"days\":7,\"key\":\"payments-policy/limit\",\"limit\":1}": {
+  "executionId": "exec_12af18d8-f648-4058-a891-79dfd558ca5b",
+  "operationId": "RequirementBreaks",
+  "contractVersion": "1",
+  "status": "SUCCEEDED",
+  "outcome": "OK",
+  "outputType": "rows",
+  "data": [
+   {
+    "at": "2026-12-26T12:00:04.723489Z",
+    "rule": "too_large",
+    "type": "Payment",
+    "says": "A payment is over 20% of its account's balance",
+    "broken": 1,
+    "checked": 2,
+    "records": [
+     "p1"
+    ],
+    "because": "paid_from(p1, a1), amount(p1, 900), balance(a1, 1000)",
+    "action": "noted"
+   }
+  ],
+  "warnings": [],
+  "error": null,
+  "columnSources": {
+   "at": "c.at",
+   "rule": "c.rule",
+   "type": "c.type",
+   "says": "c.says",
+   "broken": "c.broken",
+   "checked": "c.records",
+   "records": "c.named",
+   "because": "c.because",
+   "action": "c.action"
+  },
+  "metrics": {
+   "durationMs": 78,
+   "externalCalls": 0,
+   "semanticCalls": 0,
+   "cacheHit": true
+  }
+ },
+ "view:RequirementBreaks:{\"days\":0,\"key\":\"payments-policy/limit\"}": {
+  "executionId": "exec_352e8561-5010-489e-87c6-b34367c9c686",
+  "operationId": "RequirementBreaks",
+  "contractVersion": "1",
+  "status": "SUCCEEDED",
+  "outcome": "EMPTY",
+  "outputType": "rows",
+  "data": [],
+  "warnings": [],
+  "error": null,
+  "columnSources": {
+   "at": "c.at",
+   "rule": "c.rule",
+   "type": "c.type",
+   "says": "c.says",
+   "broken": "c.broken",
+   "checked": "c.records",
+   "records": "c.named",
+   "because": "c.because",
+   "action": "c.action"
+  },
+  "metrics": {
+   "durationMs": 80,
+   "externalCalls": 0,
+   "semanticCalls": 0,
+   "cacheHit": true
+  }
+ },
+ "view:RequirementBreaks:{\"days\":7,\"key\":\"payments-policy/approval\"}": {
+  "executionId": "exec_063b9efc-8fb7-4310-8937-f0c6a421db3a",
+  "operationId": "RequirementBreaks",
+  "contractVersion": "1",
+  "status": "SUCCEEDED",
+  "outcome": "EMPTY",
+  "outputType": "rows",
+  "data": [],
+  "warnings": [],
+  "error": null,
+  "columnSources": {
+   "at": "c.at",
+   "rule": "c.rule",
+   "type": "c.type",
+   "says": "c.says",
+   "broken": "c.broken",
+   "checked": "c.records",
+   "records": "c.named",
+   "because": "c.because",
+   "action": "c.action"
+  },
+  "metrics": {
+   "durationMs": 92,
+   "externalCalls": 0,
+   "semanticCalls": 0,
+   "cacheHit": true
+  }
+ },
+ "view:RequirementSource:{\"key\":\"payments-policy/balance\"}": {
+  "executionId": "exec_e32a4ce1-178a-434c-b07b-b6c61665fb55",
+  "operationId": "RequirementSource",
+  "contractVersion": "1",
+  "status": "SUCCEEDED",
+  "outcome": "OK",
+  "outputType": "rows",
+  "data": [
+   {
+    "key": "payments-policy/balance",
+    "text": "A holder sees the balance each payment left behind",
+    "document": "requirements/source/policy.md",
+    "sections": [
+     {
+      "title": "What a holder sees",
+      "text": "A holder can see every payment made from their account, and the balance each left behind. They are told of a payment on the day it is made."
+     }
+    ],
+    "criteria": [],
+    "decisions": [],
+    "issues": []
+   }
+  ],
+  "warnings": [],
+  "error": null,
+  "columnSources": {
+   "key": "q.key",
+   "text": "q.text",
+   "document": "q.document",
+   "issues": "q.issues"
+  },
+  "metrics": {
+   "durationMs": 330,
+   "externalCalls": 0,
+   "semanticCalls": 0,
+   "cacheHit": true
+  }
+ },
+ "view:RequirementBreaks:{\"days\":7,\"key\":\"payments-policy/balance\"}": {
+  "executionId": "exec_198bfa38-6913-4050-aba7-b41d23a9aa80",
+  "operationId": "RequirementBreaks",
+  "contractVersion": "1",
+  "status": "SUCCEEDED",
+  "outcome": "EMPTY",
+  "outputType": "rows",
+  "data": [],
+  "warnings": [],
+  "error": null,
+  "columnSources": {
+   "at": "c.at",
+   "rule": "c.rule",
+   "type": "c.type",
+   "says": "c.says",
+   "broken": "c.broken",
+   "checked": "c.records",
+   "records": "c.named",
+   "because": "c.because",
+   "action": "c.action"
+  },
+  "metrics": {
+   "durationMs": 77,
+   "externalCalls": 0,
+   "semanticCalls": 0,
+   "cacheHit": true
+  }
+ },
+ "view:RequirementSource:{\"key\":\"payments-policy/listed\"}": {
+  "executionId": "exec_02ef5859-6433-4d43-8f10-757dec56594b",
+  "operationId": "RequirementSource",
+  "contractVersion": "1",
+  "status": "SUCCEEDED",
+  "outcome": "OK",
+  "outputType": "rows",
+  "data": [
+   {
+    "key": "payments-policy/listed",
+    "text": "A holder can see every payment made from their account",
+    "document": "requirements/source/policy.md",
+    "sections": [
+     {
+      "title": "What a holder sees",
+      "text": "A holder can see every payment made from their account, and the balance each left behind. They are told of a payment on the day it is made."
+     }
+    ],
+    "criteria": [],
+    "decisions": [],
+    "issues": []
+   }
+  ],
+  "warnings": [],
+  "error": null,
+  "columnSources": {
+   "key": "q.key",
+   "text": "q.text",
+   "document": "q.document",
+   "issues": "q.issues"
+  },
+  "metrics": {
+   "durationMs": 296,
+   "externalCalls": 0,
+   "semanticCalls": 0,
+   "cacheHit": true
+  }
+ },
+ "view:RequirementBreaks:{\"days\":7,\"key\":\"payments-policy/listed\"}": {
+  "executionId": "exec_83a3fb92-5da1-4168-96e9-75f58d9a3aa0",
+  "operationId": "RequirementBreaks",
+  "contractVersion": "1",
+  "status": "SUCCEEDED",
+  "outcome": "EMPTY",
+  "outputType": "rows",
+  "data": [],
+  "warnings": [],
+  "error": null,
+  "columnSources": {
+   "at": "c.at",
+   "rule": "c.rule",
+   "type": "c.type",
+   "says": "c.says",
+   "broken": "c.broken",
+   "checked": "c.records",
+   "records": "c.named",
+   "because": "c.because",
+   "action": "c.action"
+  },
+  "metrics": {
+   "durationMs": 77,
+   "externalCalls": 0,
+   "semanticCalls": 0,
+   "cacheHit": true
+  }
+ },
+ "view:RequirementSource:{\"key\":\"payments-policy/positive\"}": {
+  "executionId": "exec_2be6ebf3-905a-41fc-831d-39cf54915bcf",
+  "operationId": "RequirementSource",
+  "contractVersion": "1",
+  "status": "SUCCEEDED",
+  "outcome": "OK",
+  "outputType": "rows",
+  "data": [
+   {
+    "key": "payments-policy/positive",
+    "text": "A payment is for more than nothing",
+    "document": "requirements/source/policy.md",
+    "sections": [
+     {
+      "title": "Limits",
+      "text": "No payment may be over 20% of the balance of the account it is from. A payment is for more than nothing. Does the limit also hold for payments made at the weekend?"
+     }
+    ],
+    "criteria": [],
+    "decisions": [],
+    "issues": []
+   }
+  ],
+  "warnings": [],
+  "error": null,
+  "columnSources": {
+   "key": "q.key",
+   "text": "q.text",
+   "document": "q.document",
+   "issues": "q.issues"
+  },
+  "metrics": {
+   "durationMs": 319,
+   "externalCalls": 0,
+   "semanticCalls": 0,
+   "cacheHit": true
+  }
+ },
+ "view:RequirementBreaks:{\"days\":7,\"key\":\"payments-policy/positive\"}": {
+  "executionId": "exec_59d7d1bc-b195-48fb-b6df-23e9afca0c4a",
+  "operationId": "RequirementBreaks",
+  "contractVersion": "1",
+  "status": "SUCCEEDED",
+  "outcome": "EMPTY",
+  "outputType": "rows",
+  "data": [],
+  "warnings": [],
+  "error": null,
+  "columnSources": {
+   "at": "c.at",
+   "rule": "c.rule",
+   "type": "c.type",
+   "says": "c.says",
+   "broken": "c.broken",
+   "checked": "c.records",
+   "records": "c.named",
+   "because": "c.because",
+   "action": "c.action"
+  },
+  "metrics": {
+   "durationMs": 82,
+   "externalCalls": 0,
+   "semanticCalls": 0,
+   "cacheHit": true
+  }
+ },
+ "view:RequirementSource:{\"key\":\"payments-policy/notice\"}": {
+  "executionId": "exec_9ba3e111-078d-42e6-baec-1cbd16a93cf6",
+  "operationId": "RequirementSource",
+  "contractVersion": "1",
+  "status": "SUCCEEDED",
+  "outcome": "OK",
+  "outputType": "rows",
+  "data": [
+   {
+    "key": "payments-policy/notice",
+    "text": "A holder is told of a payment on the day it is made, and can look it up",
+    "document": "requirements/source/policy.md",
+    "sections": [
+     {
+      "title": "What a holder sees",
+      "text": "A holder can see every payment made from their account, and the balance each left behind. They are told of a payment on the day it is made."
+     }
+    ],
+    "criteria": [],
+    "decisions": [],
+    "issues": []
+   }
+  ],
+  "warnings": [],
+  "error": null,
+  "columnSources": {
+   "key": "q.key",
+   "text": "q.text",
+   "document": "q.document",
+   "issues": "q.issues"
+  },
+  "metrics": {
+   "durationMs": 272,
+   "externalCalls": 0,
+   "semanticCalls": 0,
+   "cacheHit": true
+  }
+ },
+ "view:RequirementBreaks:{\"days\":7,\"key\":\"payments-policy/notice\"}": {
+  "executionId": "exec_89c72a20-4cd2-4d43-bcd2-5e3986edbe8a",
+  "operationId": "RequirementBreaks",
+  "contractVersion": "1",
+  "status": "SUCCEEDED",
+  "outcome": "EMPTY",
+  "outputType": "rows",
+  "data": [],
+  "warnings": [],
+  "error": null,
+  "columnSources": {
+   "at": "c.at",
+   "rule": "c.rule",
+   "type": "c.type",
+   "says": "c.says",
+   "broken": "c.broken",
+   "checked": "c.records",
+   "records": "c.named",
+   "because": "c.because",
+   "action": "c.action"
+  },
+  "metrics": {
+   "durationMs": 75,
+   "externalCalls": 0,
+   "semanticCalls": 0,
+   "cacheHit": true
+  }
+ },
+ "view:RequirementSource:{\"key\":\"payments-policy/weekend\"}": {
+  "executionId": "exec_0b0628e5-3a53-441e-ac91-40a5393a9a0a",
+  "operationId": "RequirementSource",
+  "contractVersion": "1",
+  "status": "SUCCEEDED",
+  "outcome": "OK",
+  "outputType": "rows",
+  "data": [
+   {
+    "key": "payments-policy/weekend",
+    "text": "Does the limit also hold for payments made at the weekend?",
+    "document": "requirements/source/policy.md",
+    "sections": [
+     {
+      "title": "Limits",
+      "text": "No payment may be over 20% of the balance of the account it is from. A payment is for more than nothing. Does the limit also hold for payments made at the weekend?"
+     }
+    ],
+    "criteria": [],
+    "decisions": [],
+    "issues": []
+   }
+  ],
+  "warnings": [],
+  "error": null,
+  "columnSources": {
+   "key": "q.key",
+   "text": "q.text",
+   "document": "q.document",
+   "issues": "q.issues"
+  },
+  "metrics": {
+   "durationMs": 320,
+   "externalCalls": 0,
+   "semanticCalls": 0,
+   "cacheHit": true
+  }
+ },
+ "view:RequirementBreaks:{\"days\":7,\"key\":\"payments-policy/weekend\"}": {
+  "executionId": "exec_4546602d-71c1-470d-9092-d83e76461bf2",
+  "operationId": "RequirementBreaks",
+  "contractVersion": "1",
+  "status": "SUCCEEDED",
+  "outcome": "EMPTY",
+  "outputType": "rows",
+  "data": [],
+  "warnings": [],
+  "error": null,
+  "columnSources": {
+   "at": "c.at",
+   "rule": "c.rule",
+   "type": "c.type",
+   "says": "c.says",
+   "broken": "c.broken",
+   "checked": "c.records",
+   "records": "c.named",
+   "because": "c.because",
+   "action": "c.action"
+  },
+  "metrics": {
+   "durationMs": 78,
+   "externalCalls": 0,
+   "semanticCalls": 0,
+   "cacheHit": true
+  }
+ },
+ "view:RequirementBuilders:{}": {
+  "executionId": "exec_dbe3593d-4972-4763-a51c-641592f15fd4",
+  "operationId": "RequirementBuilders",
+  "contractVersion": "1",
+  "status": "SUCCEEDED",
+  "outcome": "OK",
+  "outputType": "rows",
+  "data": [
+   {
+    "enabled": true,
+    "everConnected": false,
+    "lastSeenAt": ""
+   }
+  ],
+  "warnings": [],
+  "error": null,
+  "columnSources": {
+   "enabled": "d.enabled",
+   "everConnected": "d.everConnected",
+   "lastSeenAt": "d.lastSeenAt"
+  },
+  "metrics": {
+   "durationMs": 45,
+   "externalCalls": 0,
+   "semanticCalls": 0,
+   "cacheHit": true
+  }
+ },
+ "view:PartsNobodyAskedFor:{}": {
+  "executionId": "exec_8cd98ac8-d3ef-4a39-bd91-a1b32db967f4",
+  "operationId": "PartsNobodyAskedFor",
+  "contractVersion": "1",
+  "status": "SUCCEEDED",
+  "outcome": "EMPTY",
+  "outputType": "rows",
+  "data": [],
+  "warnings": [],
+  "error": null,
+  "columnSources": {
+   "realm": "p.realm",
+   "name": "p.name"
+  },
+  "metrics": {
+   "durationMs": 212,
+   "externalCalls": 0,
+   "semanticCalls": 0,
+   "cacheHit": true
+  }
+ }
+}

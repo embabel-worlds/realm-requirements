@@ -1,0 +1,104 @@
+# What the Requirements app reads: the world's own configuration nodes and what its rules found.
+- name: RequirementStatus
+  description: >-
+    Every requirement of this world and what became of it. SELECT THIS for "which requirements are
+    built", "what did we ask for that is not there", "requirements coverage", "which requirements are
+    being broken". One row per requirement, with its words, its document (`title`) and section, and `state`:
+    'broken' (records broke one of its rules in the last `days` days), 'outdated' (reworded since
+    something was built for it), 'missing' (nothing carries it out), 'partial' (it needs a kind of
+    part it has not got), 'built', or 'question' (left open, so nothing to build). 'built' says
+    something was made for it, not that it is satisfied. A write a rule refused is not a break:
+    it is in `refused`.
+  params:
+    days: { type: int, default: 7, description: "How many days back to look for broken rules." }
+  cypher: |
+    MATCH (me:AssistantUser)-[:HAS_CONFIG]->(q:SpecRequirement)
+    WITH collect(q) AS asked
+    OPTIONAL MATCH (me:AssistantUser)-[:HAS_CONFIG]->(s:SpecSection) WHERE s.level = 0
+    WITH asked, collect({key: s.key, title: s.title, document: s.document}) AS documents
+    OPTIONAL MATCH (me:AssistantUser)-[:HAS_CONFIG]->(r:ConfigRule) WHERE size(r.implements) > 0
+    WITH asked, documents, collect({key: r.key, name: r.name, implements: r.implements, outdated: r.outdated}) AS rules
+    OPTIONAL MATCH (me:AssistantUser)-[:HAS_CONFIG]->(p:ConfigPart) WHERE size(p.outdated) > 0
+    WITH asked, documents, rules, collect({name: p.name, outdated: p.outdated}) AS stale
+    OPTIONAL MATCH (c:RuleCheck)
+    WHERE c.outcome = 'broken' AND c.at >= datetime() - duration({days: $days})
+    WITH asked, documents, rules, stale, collect({key: c.key, action: c.action, at: c.at, broken: c.broken}) AS checks
+    UNWIND asked AS q
+    WITH q, documents, stale, checks, [r IN rules WHERE q.key IN r.implements | r.key] AS own
+    WITH q, head([d IN documents WHERE d.document = q.document AND d.key STARTS WITH q.realm + '/' | d.title]) AS title, [s IN stale WHERE q.key IN s.outdated | s.name] AS outdated,
+         [c IN checks WHERE c.key IN own AND c.action <> 'refused'] AS breaks,
+         [c IN checks WHERE c.key IN own AND c.action = 'refused'] AS refusals
+    RETURN q.key AS key, q.id AS id, q.realm AS realm, q.text AS text, q.kind AS kind,
+           q.document AS document, title, q.section AS section, q.implementedBy AS implementedBy, q.missing AS missing, outdated,
+           size(breaks) AS breaks, size(refusals) AS refused,
+           reduce(last = null, c IN breaks | CASE WHEN last IS NULL OR c.at > last THEN c.at ELSE last END) AS lastBroken,
+           CASE WHEN q.kind = 'question' THEN 'question'
+                WHEN size(breaks) > 0 THEN 'broken'
+                WHEN size(outdated) > 0 THEN 'outdated'
+                WHEN size(q.implementedBy) = 0 THEN 'missing'
+                WHEN size(q.missing) > 0 THEN 'partial'
+                ELSE 'built' END AS state
+    ORDER BY realm, document, id
+
+- name: RequirementSource
+  description: >-
+    Where a requirement was stated, how it is to be seen to be met, and what was decided about it.
+    SELECT THIS for "what did the document say about this", "what are the acceptance criteria",
+    "which decision is behind this requirement". One row: the section's title and own words, its
+    `criteria`, its `decisions`, and the `issues` it is worked on in.
+  params:
+    key: { type: string, required: true, description: "The requirement's key, `<realm>/<id>`, as RequirementStatus returns it." }
+  cypher: |
+    MATCH (me:AssistantUser)-[:HAS_CONFIG]->(q:SpecRequirement {key: $key})
+    OPTIONAL MATCH (me:AssistantUser)-[:HAS_CONFIG]->(s:SpecSection) WHERE $key IN s.states
+    WITH q, collect({title: s.title, text: s.text}) AS sections
+    OPTIONAL MATCH (me:AssistantUser)-[:HAS_CONFIG]->(c:SpecCriterion) WHERE c.requirement = $key
+    WITH q, sections, collect({id: c.id, title: c.title, text: c.text, implementedBy: c.implementedBy}) AS criteria
+    OPTIONAL MATCH (me:AssistantUser)-[:HAS_CONFIG]->(d:SpecDecision)
+    WHERE $key IN d.serves OR $key IN d.upholds OR $key IN d.overrules
+    WITH q, sections, criteria, collect({id: d.id, title: d.title, decided: d.decided, rejected: d.rejected, status: d.status, date: d.date,
+         link: CASE WHEN $key IN d.overrules THEN 'overrules' WHEN $key IN d.upholds THEN 'upholds' ELSE 'serves' END}) AS decisions
+    RETURN q.key AS key, q.text AS text, q.document AS document, [s IN sections WHERE s.title IS NOT NULL] AS sections,
+           [c IN criteria WHERE c.id IS NOT NULL] AS criteria, [d IN decisions WHERE d.id IS NOT NULL] AS decisions, q.issues AS issues
+
+- name: RequirementBreaks
+  description: >-
+    The records that broke a requirement's rules, newest first. SELECT THIS for "what broke this
+    requirement", "which records are against the policy", "when did it last fail and why". One row
+    per run of a rule that found a break: the records by id, why, and what was done: 'refused' (the
+    write was not sent), 'observed' (it was sent, and would have been refused) or 'noted' (told to
+    whoever ran the query).
+  params:
+    key: { type: string, required: true, description: "The requirement's key, `<realm>/<id>`, as RequirementStatus returns it." }
+    days: { type: int, default: 7, description: "How many days back to look." }
+    limit: { type: int, default: 20, description: "How many runs to return at most." }
+  cypher: |
+    MATCH (me:AssistantUser)-[:HAS_CONFIG]->(r:ConfigRule) WHERE $key IN r.implements
+    WITH collect(r.key) AS own
+    MATCH (c:RuleCheck)
+    WHERE c.outcome = 'broken' AND c.key IN own AND c.at >= datetime() - duration({days: $days})
+    RETURN c.at AS at, c.rule AS rule, c.type AS type, c.says AS says, c.broken AS broken, c.records AS checked, c.named AS records,
+           c.because AS because, c.action AS action
+    ORDER BY at DESC LIMIT $limit
+
+- name: PartsNobodyAskedFor
+  description: >-
+    What was built that names no requirement and gives no reason, in the realms that state
+    requirements. SELECT THIS for "what is there that nobody asked for", "what can we not explain".
+    One row per view, rule, action, app, type, verb or skill. Realms that state no requirements are
+    left out, since nothing of theirs could be traced.
+  cypher: |
+    MATCH (me:AssistantUser)-[:HAS_CONFIG]->(q:SpecRequirement)
+    WITH collect(DISTINCT q.realm) AS realms
+    MATCH (me:AssistantUser)-[:HAS_CONFIG]->(p:ConfigPart)
+    WHERE p.realm IN realms AND size(p.implements) = 0 AND p.because IS NULL
+    RETURN p.realm AS realm, head([l IN labels(p) WHERE l STARTS WITH 'Config' AND l <> 'ConfigPart']) AS kind, p.name AS name
+    ORDER BY realm, kind, name
+
+- name: RequirementBuilders
+  description: >-
+    Whether a coding agent has ever connected to this world, and when one last did. SELECT THIS for
+    "can anything build for me", "is my coding agent connected". One row for the door coding agents use.
+  cypher: |
+    MATCH (me:AssistantUser)-[:HAS_CONFIG]->(d:ConfigMcpDoor {name: 'code'})
+    RETURN d.enabled AS enabled, d.everConnected AS everConnected, d.lastSeenAt AS lastSeenAt
