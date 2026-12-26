@@ -12,8 +12,8 @@ description: |
   actions, apps, verbs and skills. It says which requirements nothing carries out yet, which were
   reworded after something was built for them, and which are being broken by real records.
 
-  From a requirement with nothing behind it, the page writes the request to build it and hands it
-  to the assistant, or to a coding agent.
+  Each requirement that needs work has a prompt to copy into a coding agent connected to the world,
+  such as Claude Code or Codex, and a skill here that tells it how to build from a requirement.
 
   It reads the world's own records and writes nothing. It holds no requirements itself: import a
   specification into a realm, or write them in the realm's `requirements/`.
