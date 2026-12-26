@@ -2,7 +2,12 @@
 
 What was asked for, and what became of it.
 
-One page, **Requirements**, lists every requirement the realms of a world state, in the words of the document it came
+Two pages. **Map** (`layer.html`) draws the whole world: its realms, the entities each knows about and how they connect,
+and for any entity, rule, view, method, action or app a line from the requirement it was made for, through what reads it, to
+what fetches its records. It can be entered from either end, and every place on it has an address. It reads the world's own
+schema with ordinary queries, so the map and its views are on it as well.
+
+**Requirements** lists every requirement the realms of a world state, in the words of the document it came
 from, with what was built for it and what is wrong. The realm holds no requirements and writes nothing.
 
 | The page says | It means |
@@ -35,13 +40,21 @@ again every 20 seconds while it is in view, so the result appears by itself.
 | `RequirementBreaks(key, days?, limit?)` | the records that broke it, and why |
 | `PartsNobodyAskedFor()` | what was built that names no requirement, in realms that state some |
 | `RequirementBuilders()` | whether a coding agent has connected |
+| `LayerEntities(system?)` | every entity and its realm |
+| `LayerRelationships(system?)` | every relationship, its realm and what fetches it |
+| `LayerParts()` | every view, rule, action, app, method and skill, with what it reads and what it was made for |
+| `LayerEntity(name)` | the properties and methods of one, with its own from what it is a kind of |
+| `LayerPart(kind, id)` | one part as it is written |
 
 ## What to keep in mind
 
 - **A rule is run on records that are read or written,** not on everything a source holds. A requirement whose records
   nobody has looked at shows as built.
 - **A write a rule refused is no break.** It is counted apart, as `refused`.
-- **It needs a server with `issues` on requirements** (embabel/worlds#6058) `code` on what is built, and `examples` on criteria.
+- **What an app, action or method reads is found in its source.** A query put together as the program runs is not found, and
+  the map says so where it shows nothing.
+- **It needs a server with `issues` on requirements** (embabel/worlds#6058), `code` on what is built, `examples` on criteria, and the
+  schema in the graph (`ConfigProperty`, `ConfigRelationship`).
 
 ## Tests
 

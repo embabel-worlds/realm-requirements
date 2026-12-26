@@ -18,7 +18,7 @@ def check(ok, label, detail=''):
     print(('ok   ' if ok else 'FAIL ') + label + (f'  [{detail}]' if detail and not ok else ''), flush=True)
     if not ok: fails.append(label)
 
-def run(name, **args):
+def run(name, /, **args):
     req = urllib.request.Request(f'{BASE}/api/v1/views/{name}/invoke', data=json.dumps({'args': args}).encode(), headers={
         'Content-Type': 'application/json', 'Authorization': 'Basic ' + base64.b64encode(CREDS.encode()).decode()})
     try: env = json.loads(urllib.request.urlopen(req, timeout=120).read())
@@ -84,8 +84,31 @@ check(run('RequirementParts', key=P + 'approval')[0] == [], 'RequirementParts: n
 check(len(run('RequirementBuilders')[0]) == 1, 'RequirementBuilders: one door')
 parts = [(p['kind'], p['name']) for p in run('PartsNobodyAskedFor')[0] if p['realm'] == 'payments-policy']
 check(parts == [('ConfigType', 'Account'), ('ConfigType', 'Payment')], 'PartsNobodyAskedFor: the two types no requirement names', str(parts))
-ms = max(int(run(n, **a)[1].get('cost', {}).get('ms') or 0) for n, a in (('RequirementStatus', {'days': 7}), ('RequirementBuilders', {}), ('PartsNobodyAskedFor', {})))
-check(ms <= BUDGET_MS, f'the first paint is within {BUDGET_MS} ms', f'{ms} ms')
+
+OURS = ('payments-policy', 'requirements')
+def ours(name, keep, /, **args): # the realms these tests know, whatever else the world has installed
+    rows, env = run(name, **args); env['data'] = rows = [r for r in rows if keep(r)]
+    return rows
+types = {t['name']: t for t in ours('LayerEntities', lambda t: t['system'] or t['realm'] in OURS, system=True)}
+check({k: t['realm'] for k, t in types.items() if not t['system']} == {'Payment': 'payments-policy', 'Account': 'payments-policy'}, 'LayerEntities: the realm of each', str([k for k in types if not types[k]['system']]))
+check({'AssistantUser', 'Person', 'ConfigType', 'ConfigRule'} <= set(types), 'LayerEntities: what is built in, the schema of the world among it')
+check(not [t for t in ours('LayerEntities', lambda t: t['system'] or t['realm'] in OURS) if t['system']], 'LayerEntities: and none of that unless asked for')
+ties = {r['key']: r for r in ours('LayerRelationships', lambda r: r['from'] in types and r['to'] in types, system=True)}
+check({k: (r['producers'], r['realm']) for k, r in ties.items() if r['to'] in ('Payment', 'Account')} == {'(AssistantUser)-[:MADE_PAYMENT]->(Payment)': (['payments'], 'payments-policy'), '(Payment)-[:FROM]->(Account)': (['accounts'], 'payments-policy')}, 'LayerRelationships: what leads to a payment and to an account, and what fetches each', str([k for k in ties if 'Payment' in k]))
+check(ties['(ConfigType)-[:HAS_RELATIONSHIP]->(ConfigRelationship)']['name'] == 'HAS_RELATIONSHIP', 'LayerRelationships: the schema is in the schema')
+built = {(p['kind'], p['name']): p for p in ours('LayerParts', lambda p: p['realm'] in OURS)}
+rule, view, page = built['ConfigRule', 'too_large'], built['ConfigView', 'PolicyPayments'], built['ConfigApp', 'layer.html']
+check(set(rule['reads']) == {'Payment', 'Account', 'Payment.amount', 'Account.balance', '(Payment)-[:FROM]->(Account)'} and rule['implements'] == [P + 'limit'], 'LayerParts: what a rule reads and what it is for', str(rule))
+check({'Payment.amount', 'Account.balance', '(AssistantUser)-[:MADE_PAYMENT]->(Payment)'} <= set(view['reads']) and 'Payment.account' not in view['reads'], 'LayerParts: what a view reads, and not what it does not', str(view))
+check(set(page['uses']) == {'LayerEntities', 'LayerRelationships', 'LayerParts', 'LayerEntity', 'LayerPart', 'RequirementStatus'}, 'LayerParts: the map is on the map, over its views', str(page['uses']))
+about, _ = run('LayerEntity', name='Payment')
+check(len(about) == 1 and {p['name']: p['identity'] for p in about[0]['properties']} == {'id': True, 'account': False, 'amount': False} and about[0]['methods'] == [] and about[0]['file'] == 'types/bank.yml', 'LayerEntity: its properties and where it is written', str(about)[:300])
+run('LayerEntity', name='Account'); run('LayerEntity', name='ConfigType')
+check(run('LayerEntity', name='Nothing')[0] == [], 'LayerEntity: no such entity, no row')
+for p in (rule, view, page, built['ConfigView', 'LayerParts']): shown, _ = run('LayerPart', kind=p['kind'], id=p['id']); check(len(shown) == 1 and shown[0]['name'] == p['name'], f"LayerPart: {p['name']}", str(shown)[:200])
+check('0.2 * B' in run('LayerPart', kind='ConfigRule', id=rule['id'])[0][0]['code'], 'LayerPart: the code of a rule')
 if '--capture' in sys.argv: (here / 'fixtures/envelopes.json').write_text(json.dumps(fixtures, indent=1))
+ms = max(int(run(n, **a)[1].get('cost', {}).get('ms') or 0) for n, a in (('RequirementStatus', {'days': 7}), ('RequirementBuilders', {}), ('PartsNobodyAskedFor', {}), ('LayerEntities', {'system': True}), ('LayerRelationships', {'system': True}), ('LayerParts', {})))
+check(ms <= BUDGET_MS, f'the first paint is within {BUDGET_MS} ms', f'{ms} ms')
 if fails: sys.exit(f'{len(fails)} check(s) FAILED')
 print('ALL CHECKS PASS')

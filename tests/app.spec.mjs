@@ -1,51 +1,13 @@
 /* The Requirements page, driven headless against envelopes captured from live view runs (tests/verify.py --capture).
  * A call with no fixture throws: a missing capture must fail, never pass as "no rows". */
 import { expect, test } from "@playwright/test";
-import { readFileSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { captured, env, FAILED, openApp } from "./harness.mjs";
 
-const here = dirname(fileURLToPath(import.meta.url));
-const html = readFileSync(join(here, "..", "apps", "requirements.html"), "utf8");
-const captured = JSON.parse(readFileSync(join(here, "fixtures", "envelopes.json"), "utf8"));
 const STATUS = 'view:RequirementStatus:{"days":7}', LIMIT = '{"key":"payments-policy/limit"}';
 const rows = captured[STATUS].data.filter((r) => r.realm === "payments-policy");
-const env = (key, data) => ({ ...captured[key], data });
 const base = { [STATUS]: env(STATUS, rows) };
-const FAILED = { __fail: "the world could not be read" };
 
-const stub = (fixtures, delays) => `window.__calls = [];
-  window.__fx = ${JSON.stringify(fixtures)};
-  window.embabel = (() => {
-    const delays = ${JSON.stringify(delays)};
-    const invoke = async (id, args) => {
-      const k = 'view:' + id + ':' + JSON.stringify(Object.fromEntries(Object.entries(args || {}).sort()));
-      window.__calls.push(k);
-      if (delays[id]) await new Promise((r) => setTimeout(r, delays[id]));
-      const e = window.__fx[k];
-      if (!e) throw new Error('NO FIXTURE for ' + k);
-      if (e.__fail) throw new Error(e.__fail);
-      return structuredClone(e);
-    };
-    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    return { views: { invoke }, html: { escape: esc }, cache: { invalidate() {}, clear() {} },
-      format: { number: (n) => new Intl.NumberFormat('en').format(n), date: (d, o) => new Intl.DateTimeFormat('en', o).format(new Date(d)) } };
-  })();`;
-
-async function open(page, { fixtures = {}, delays = {} } = {}) {
-  const errors = [];
-  page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
-  page.on("pageerror", (e) => errors.push(String(e)));
-  await page.clock.install();
-  await page.route("https://app.test/**", (r) => {
-    const path = new URL(r.request().url()).pathname;
-    if (path.endsWith("embabel.js")) return r.fulfill({ contentType: "text/javascript", body: stub({ ...captured, ...base, ...fixtures }, delays) });
-    if (path.endsWith("theme.css")) return r.fulfill({ contentType: "text/css", body: "" });
-    return r.fulfill({ contentType: "text/html", body: html });
-  });
-  await page.goto("https://app.test/apps/requirements/requirements.html");
-  return errors;
-}
+const open = (page, { fixtures = {}, ...rest } = {}) => openApp(page, "requirements.html", { fixtures: { ...base, ...fixtures }, ...rest });
 const card = (page, id) => page.locator(`.req[data-key="payments-policy/${id}"]`);
 
 test("every requirement is listed under its document with its state, worst first", async ({ page }) => {
@@ -177,6 +139,14 @@ test("text from a realm is shown and never run", async ({ page }) => {
   await open(page, { fixtures: { [STATUS]: env(STATUS, evil) } });
   await expect(page.locator("#list")).toContainText("<img src=x");
   expect(await page.evaluate(() => window.__hit)).toBeUndefined();
+});
+
+test("a requirement can be opened by its address, and is on the map", async ({ page }) => {
+  const errors = await open(page, { at: "?open=payments-policy%2Flimit" });
+  await expect(card(page, "limit").locator(".detail")).toBeVisible();
+  await expect(card(page, "limit").getByRole("link", { name: "See it on the map" })).toHaveAttribute("href", "layer.html#/requirement/payments-policy%2Flimit");
+  await expect(page.getByRole("navigation", { name: "Pages" }).getByRole("link", { name: "Map" })).toHaveAttribute("href", "layer.html");
+  expect(errors).toEqual([]);
 });
 
 test("How it works and the badge are there", async ({ page }) => {

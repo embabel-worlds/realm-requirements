@@ -16,7 +16,9 @@
   * { box-sizing:border-box; }
   body { margin:0; padding:0 0 72px; background:var(--embabel-bg); color:var(--embabel-text); font:15px/1.5 var(--embabel-font); }
   .wrap { max-width:980px; margin:0 auto; padding:0 20px; }
-  h1 { font-size:26px; letter-spacing:-.02em; margin:32px 0 4px; }
+  .tabs { display:flex; gap:20px; margin:18px 0 0; border-bottom:1px solid var(--embabel-border); }
+  .tabs a { padding:6px 0; color:var(--embabel-text-muted); text-decoration:none; } .tabs a[aria-current] { color:var(--embabel-text); font-weight:600; box-shadow:inset 0 -2px 0 var(--embabel-accent); }
+  h1 { font-size:26px; letter-spacing:-.02em; margin:20px 0 4px; }
   h2 { font-size:16px; margin:28px 0 8px; } h2 small { font-weight:400; color:var(--embabel-text-muted); margin-left:8px; }
   h4 { font-size:12.5px; margin:16px 0 4px; color:var(--embabel-text-muted); font-weight:600; }
   .lede, .muted { color:var(--embabel-text-muted); } .lede { margin:0 0 18px; }
@@ -54,6 +56,7 @@
 </head>
 <body>
 <main class="wrap">
+  <nav class="tabs" aria-label="Pages"><a href="layer.html">Map</a><a href="requirements.html" aria-current="page">Requirements</a></nav>
   <h1>Requirements</h1>
   <p class="lede" id="lede">What was asked for, and what became of it.</p>
   <div id="summary"></div>
@@ -169,7 +172,8 @@ RETURN d.enabled AS enabled, d.everConnected AS everConnected, d.lastSeenAt AS l
   const NAME = Object.fromEntries(STATES), GAPS = ['missing', 'partial', 'outdated'];
   const KINDS = { ConfigView: 'view', ConfigRule: 'rule', ConfigAction: 'action', ConfigApp: 'app', ConfigType: 'type', ConfigVerb: 'verb', ConfigSkill: 'skill' };
   let rows = [], drawn = '', filter = null;
-  const open = new Set(), details = new Map();
+  const wanted = new URLSearchParams(location.search).get('open');
+  const open = new Set(wanted ? [wanted] : []), details = new Map();
 
   const view = async (name, args = {}) => (await embabel.views.invoke(name, args)).data || [];
   const fresh = (name, args = {}) => { embabel.cache.invalidate('view', name, args); return view(name, args); };
@@ -242,7 +246,7 @@ RETURN d.enabled AS enabled, d.everConnected AS everConnected, d.lastSeenAt AS l
     if (s && s.criteria.length) out.push(`<h4>How it is to be seen to be met</h4><ul>${s.criteria.map((c) => `<li>${esc(c.text)}${c.implementedBy.length ? ` <span class="muted">(${c.implementedBy.map(esc).join(', ')})</span>` : ''}</li>`).join('')}</ul>`);
     if (s && s.decisions.length) out.push(`<h4>What was decided</h4><ul>${s.decisions.map((d) => `<li><b>${esc(d.title)}</b>${d.date ? ` <span class="muted">${esc(d.date)}, ${esc(d.status)}</span>` : ''}${d.link === 'overrules' ? '. <b>This requirement gives way.</b>' : ''}<br>${esc(d.decided)}${d.rejected ? `<br><span class="muted">Rejected: ${esc(d.rejected)}</span>` : ''}</li>`).join('')}</ul>`);
     if (s && s.issues.length) out.push(`<h4>Worked on in</h4><p>${s.issues.map((i) => { const m = /^(github\.com\/[^#]+)#(\d+)$/.exec(i); return m ? `<a href="https://${esc(m[1])}/issues/${m[2]}" target="_blank" rel="noopener noreferrer">${esc(m[1].slice(11))}#${m[2]}</a>` : esc(i); }).join(', ')}</p>`);
-    out.push(`<p class="muted">${esc(q.key)}</p>`);
+    out.push(`<p class="muted">${esc(q.key)} · <a href="layer.html#/requirement/${encodeURIComponent(q.key)}">See it on the map</a></p>`);
     return out.join('');
   }
 
