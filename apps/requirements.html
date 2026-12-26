@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="/api/v1/apps-runtime/v1/theme.css">
 <script src="/api/v1/apps-runtime/v1/embabel.js"></script>
 <script type="application/embabel-app+json">
-{"version": 1, "name": "requirements", "requires": {"lenses": [], "views": ["RequirementStatus", "RequirementSource", "RequirementBreaks", "RequirementBuilders", "PartsNobodyAskedFor"], "realms": ["requirements"], "namespaces": []}}
+{"version": 1, "name": "requirements", "requires": {"lenses": [], "views": ["RequirementStatus", "RequirementSource", "RequirementParts", "RequirementBreaks", "RequirementBuilders", "PartsNobodyAskedFor"], "realms": ["requirements"], "namespaces": []}}
 </script>
 <style>
   :root { --good:#2e7d4f; --good-bg:#e7f5ec; --info:#4a5fc1; --info-bg:#eceffc; }
@@ -42,6 +42,7 @@
   .prompt { display:grid; grid-template-columns:1fr auto; gap:12px; align-items:start; background:var(--embabel-surface-subtle); border-radius:var(--embabel-radius-sm); padding:10px 12px; margin:6px 0; font-size:14px; overflow-wrap:anywhere; }
   .copy { background:var(--embabel-accent-strong); color:var(--embabel-bg); border:0; border-radius:6px; padding:6px 12px; font-size:13.5px; white-space:nowrap; }
   .scroll { overflow-x:auto; } table { border-collapse:collapse; width:100%; font-size:13.5px; } th { text-align:left; font-weight:500; color:var(--embabel-text-muted); } th, td { padding:5px 10px 5px 0; vertical-align:top; border-bottom:1px solid var(--embabel-border); }
+  .part { margin:4px 0; } .part pre { overflow-x:auto; margin:6px 0 10px; padding:10px 12px; font-size:12.5px; line-height:1.5; background:var(--embabel-surface-subtle); border-radius:var(--embabel-radius-sm); } summary { cursor:pointer; }
   .state { padding:24px; text-align:center; color:var(--embabel-text-muted); background:var(--embabel-surface); border:1px solid var(--embabel-border); border-radius:var(--embabel-radius-sm); }
   .state.err { color:var(--embabel-error); }
   a { color:var(--embabel-accent); }
@@ -107,6 +108,12 @@ WITH q, sections, criteria, collect({id: d.id, title: d.title, decided: d.decide
      link: CASE WHEN $key IN d.overrules THEN &#x27;overrules&#x27; WHEN $key IN d.upholds THEN &#x27;upholds&#x27; ELSE &#x27;serves&#x27; END}) AS decisions
 RETURN q.key AS key, q.text AS text, q.document AS document, [s IN sections WHERE s.title IS NOT NULL] AS sections,
        [c IN criteria WHERE c.id IS NOT NULL] AS criteria, [d IN decisions WHERE d.id IS NOT NULL] AS decisions, q.issues AS issues</pre>
+<h4>RequirementParts: key (required)</h4>
+<p>What carries a requirement out, with its code.</p>
+<pre>MATCH (me:AssistantUser)-[:HAS_CONFIG]-&gt;(p:ConfigPart) WHERE $key IN p.implements
+RETURN head([l IN labels(p) WHERE l STARTS WITH &#x27;Config&#x27; AND l &lt;&gt; &#x27;ConfigPart&#x27;]) AS kind, p.name AS name, p.language AS language,
+       p.realm AS realm, p.file AS file, p.line AS line, p.code AS code, p.url AS url, $key IN p.outdated AS outdated
+ORDER BY kind, name</pre>
 <h4>RequirementBreaks: key (required), days (default 7), limit (default 20)</h4>
 <p>The records that broke a requirement&#x27;s rules, newest first.</p>
 <pre>MATCH (me:AssistantUser)-[:HAS_CONFIG]-&gt;(r:ConfigRule) WHERE $key IN r.implements
@@ -180,6 +187,15 @@ RETURN d.enabled AS enabled, d.everConnected AS everConnected, d.lastSeenAt AS l
     return by + (q.refused ? `. Refused ${many(q.refused, 'write')} in the last ${DAYS} days` : '');
   }
 
+  const LANGUAGE = { lisp: 'Lisp', prolog: 'Prolog', cypher: 'Cypher' };
+  function part(p) {
+    const where = [LANGUAGE[p.language], p.file && `${p.file}, line ${p.line}`, p.outdated && 'made for the earlier words'].filter(Boolean).join(' · ');
+    const head = `${KINDS[p.kind] || esc(p.kind)} <b>${esc(p.name)}</b>${where ? ` <span class="muted">${esc(where)}</span>` : ''}`;
+    if (p.url) return `<p class="part">${head} <a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Open it</a></p>`;
+    if (!p.code) return `<p class="part">${head} <span class="muted">Its code cannot be shown: no file of the realm declares it by name.</span></p>`;
+    return `<details class="part"${p.code.split('\n').length <= 12 ? ' open' : ''}><summary>${head}</summary><pre>${esc(p.code)}</pre></details>`;
+  }
+
   function detail(q) {
     const got = details.get(q.key);
     if (!got) return '<p class="muted">Reading…</p>';
@@ -189,6 +205,7 @@ RETURN d.enabled AS enabled, d.everConnected AS everConnected, d.lastSeenAt AS l
     if (prompt) out.push(`<h4>For your coding agent</h4>${promptBox(prompt)}`);
     if (got.breaks.length) out.push(`<h4>What broke it</h4><div class="scroll"><table><tr><th>When</th><th>Records</th><th>Why</th><th>What was done</th></tr>${got.breaks.map((b) =>
       `<tr><td>${when(b.at)}</td><td>${esc((b.records || []).join(', '))}${b.broken > (b.records || []).length ? ` and ${embabel.format.number(b.broken - (b.records || []).length)} more` : ''}</td><td>${esc(b.says)}${b.because ? `<br><span class="muted">${esc([].concat(b.because).join('; '))}</span>` : ''}</td><td>${{ refused: 'The write was refused', observed: 'The write was sent', noted: 'Reported with the answer' }[b.action] || esc(b.action)}</td></tr>`).join('')}</table></div>`);
+    if (got.parts.length) out.push(`<h4>What carries it out</h4>${got.parts.map(part).join('')}`);
     for (const x of (s && s.sections) || []) if (x.text) out.push(`<h4>In the document, under “${esc(x.title)}”</h4><blockquote>${esc(x.text)}</blockquote>`);
     if (s && s.criteria.length) out.push(`<h4>How it is to be seen to be met</h4><ul>${s.criteria.map((c) => `<li>${esc(c.text)}${c.implementedBy.length ? ` <span class="muted">(${c.implementedBy.map(esc).join(', ')})</span>` : ''}</li>`).join('')}</ul>`);
     if (s && s.decisions.length) out.push(`<h4>What was decided</h4><ul>${s.decisions.map((d) => `<li><b>${esc(d.title)}</b>${d.date ? ` <span class="muted">${esc(d.date)}, ${esc(d.status)}</span>` : ''}${d.link === 'overrules' ? '. <b>This requirement gives way.</b>' : ''}<br>${esc(d.decided)}${d.rejected ? `<br><span class="muted">Rejected: ${esc(d.rejected)}</span>` : ''}</li>`).join('')}</ul>`);
@@ -216,10 +233,12 @@ RETURN d.enabled AS enabled, d.everConnected AS everConnected, d.lastSeenAt AS l
       `<div class="req" data-key="${esc(q.key)}"><button type="button" aria-expanded="${open.has(q.key)}"><span class="chip ${q.state}">${NAME[q.state]}</span><span class="what">${esc(q.text)}<span class="by">${under(q)}</span></span></button>${open.has(q.key) ? `<div class="detail">${detail(q)}</div>` : ''}</div>`).join('')}`).join('');
   }
 
+  const forget = (key) => [['RequirementSource', { key }], ['RequirementParts', { key }], ['RequirementBreaks', { key, days: DAYS }]].forEach(([v, args]) => embabel.cache.invalidate('view', v, args));
+
   async function load(key) {
     try {
-      const [source, breaks] = await Promise.all([view('RequirementSource', { key }), view('RequirementBreaks', { key, days: DAYS })]);
-      details.set(key, { source: source[0], breaks });
+      const [source, parts, breaks] = await Promise.all([view('RequirementSource', { key }), view('RequirementParts', { key }), view('RequirementBreaks', { key, days: DAYS })]);
+      details.set(key, { source: source[0], parts, breaks });
     } catch (e) { details.set(key, { error: e.message }); }
     draw();
   }
@@ -249,7 +268,7 @@ RETURN d.enabled AS enabled, d.everConnected AS everConnected, d.lastSeenAt AS l
       const next = await fresh('RequirementStatus', { days: DAYS }), seen = JSON.stringify(next);
       if (seen !== drawn) {
         drawn = seen; rows = next; draw(); agent(); unasked();
-        for (const key of open) { embabel.cache.invalidate('view', 'RequirementSource', { key }); embabel.cache.invalidate('view', 'RequirementBreaks', { key, days: DAYS }); load(key); }
+        for (const key of open) { forget(key); load(key); }
       }
     } catch (e) {
       failed = true;
@@ -269,7 +288,7 @@ RETURN d.enabled AS enabled, d.everConnected AS everConnected, d.lastSeenAt AS l
     if (!key) return;
     if (open.delete(key)) return draw();
     open.add(key); draw();
-    if (!details.has(key) || details.get(key).error) { embabel.cache.invalidate('view', 'RequirementSource', { key }); load(key); }
+    if (!details.has(key) || details.get(key).error) { forget(key); load(key); }
   });
   /* What a coding agent builds appears here by itself. */
   document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });

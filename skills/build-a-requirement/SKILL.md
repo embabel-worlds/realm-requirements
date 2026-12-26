@@ -27,11 +27,20 @@ say which source is missing and stop: a view that can never return a row carries
 ## 3. Build it in the realm that states it
 
 A link may only name a requirement of its own realm, so the part goes in the realm before the `/` of the key.
-Read the authoring brief first. If that realm is not the person's to change, say so and stop.
+Read the authoring brief first. `realm_status` says in `source` where the realm's own files are:
+
+| `source` | Where to build |
+|---|---|
+| empty | it was written over MCP: `realm_read` lists its files, `realm_write` changes them, `realm_install` puts them in use |
+| `path:` and a folder | in that folder, with your own file tools, then `realm_refresh` |
+| a repository | in a clone of it, on a branch; tell the person it takes effect when it is merged and the realm updated |
+
+A draft that lacks the realm's other files is not that realm: installing it would replace the realm with what you wrote.
+If you cannot reach the files, or the realm is not the person's to change, give them the text to add and stop.
 
 | It asks | Build |
 |---|---|
-| something that must hold of the data | a rule, on trial |
+| something that must hold of the data | a rule. It reports what breaks it. Where the world itself writes those records it may also block, and then starts on trial |
 | to see or know something | a view |
 | something to happen | an action |
 | something to look at or work in | an app over views |

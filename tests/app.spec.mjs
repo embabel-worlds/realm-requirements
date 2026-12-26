@@ -116,6 +116,20 @@ test("the page answers at once while a requirement is still being read", async (
   await expect(card(page, "approval")).toContainText("acme/bank#12");
 });
 
+test("what carries a requirement out is shown with its code and where it is written", async ({ page }) => {
+  const key = (id) => `view:RequirementParts:{"key":"payments-policy/${id}"}`;
+  const app = { kind: "ConfigApp", name: "pay.html", realm: "payments-policy", file: "apps/pay.html", line: 1, code: null, url: "/apps/payments-policy/pay.html", language: null, outdated: false };
+  await open(page, { fixtures: { [key("balance")]: env(key("balance"), [...captured[key("balance")].data, app, { ...app, kind: "ConfigAction", name: "tell", url: null, file: null, line: null }]) } });
+  await card(page, "limit").getByRole("button").first().click();
+  await expect(card(page, "limit").locator(".part summary")).toContainText("rule too_large Prolog · functions/checks.pl, line 1");
+  await expect(card(page, "limit").locator(".part pre")).toContainText("X > 0.2 * B");
+  await card(page, "balance").getByRole("button").first().click();
+  await expect(card(page, "balance").locator(".part", { hasText: "app pay.html" })).toHaveCount(1);
+  await expect(card(page, "balance").getByRole("link", { name: "Open it" })).toHaveAttribute("href", app.url);
+  await expect(card(page, "balance")).toContainText("action tell Its code cannot be shown");
+  await expect(card(page, "balance").locator("summary")).toContainText("made for the earlier words");
+});
+
 test("with no requirements it says so and how to bring some in", async ({ page }) => {
   await open(page, { fixtures: { [STATUS]: env(STATUS, []) } });
   await expect(page.locator("#list")).toContainText("No realm in this world has any requirements yet");
@@ -150,7 +164,7 @@ test("How it works and the badge are there", async ({ page }) => {
   await open(page);
   await expect(page.locator("#how-it-works")).toBeHidden();
   await page.getByRole("link", { name: "How it works" }).click();
-  await expect(page.locator("#how-it-works pre")).toHaveCount(5);
+  await expect(page.locator("#how-it-works pre")).toHaveCount(6);
   await expect(page.locator("#embabel-badge a")).toHaveAttribute("href", /worlds\.embabel\.com/);
   await expect(page.locator("#embabel-badge")).toBeInViewport();
 });

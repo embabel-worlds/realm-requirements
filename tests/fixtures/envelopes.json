@@ -1,6 +1,6 @@
 {
  "view:PolicyPayments:{\"holder\":\"over\"}": {
-  "executionId": "exec_78440e18-61be-4735-9d3e-d25aca8898ac",
+  "executionId": "exec_ac181841-2f4e-43ff-b4f9-145bb1111692",
   "operationId": "PolicyPayments",
   "contractVersion": "1",
   "status": "SUCCEEDED",
@@ -31,14 +31,14 @@
    "balance": "a.balance"
   },
   "metrics": {
-   "durationMs": 93,
+   "durationMs": 522,
    "externalCalls": 0,
    "semanticCalls": 0,
    "cacheHit": true
   }
  },
  "view:RequirementStatus:{\"days\":7}": {
-  "executionId": "exec_62a16ec0-db78-4cfc-95d5-64b6871e0b74",
+  "executionId": "exec_49131ec6-6439-4c17-b2a5-3d8afb2c37ec",
   "operationId": "RequirementStatus",
   "contractVersion": "1",
   "status": "SUCCEEDED",
@@ -97,9 +97,9 @@
     ],
     "missing": [],
     "outdated": [],
-    "breaks": 2,
+    "breaks": 8,
     "refused": 0,
-    "lastBroken": "2026-12-26T12:00:04.723489Z",
+    "lastBroken": "2026-12-26T12:59:43.526694Z",
     "state": "broken"
    },
    {
@@ -197,14 +197,14 @@
    "refused": "size(refusals)"
   },
   "metrics": {
-   "durationMs": 296,
+   "durationMs": 333,
    "externalCalls": 0,
    "semanticCalls": 0,
    "cacheHit": true
   }
  },
  "view:RequirementStatus:{\"days\":0}": {
-  "executionId": "exec_210ccbbd-5cbd-4acc-9b1e-2887b711cf5b",
+  "executionId": "exec_be7b84e7-94e6-4c31-b6ca-495854403da3",
   "operationId": "RequirementStatus",
   "contractVersion": "1",
   "status": "SUCCEEDED",
@@ -363,14 +363,14 @@
    "refused": "size(refusals)"
   },
   "metrics": {
-   "durationMs": 318,
+   "durationMs": 359,
    "externalCalls": 0,
    "semanticCalls": 0,
    "cacheHit": true
   }
  },
  "view:RequirementSource:{\"key\":\"payments-policy/limit\"}": {
-  "executionId": "exec_6966b13a-442b-4ef3-826b-e3c8f4715fb8",
+  "executionId": "exec_f62844d8-3c39-461a-ac26-b1299c190cce",
   "operationId": "RequirementSource",
   "contractVersion": "1",
   "status": "SUCCEEDED",
@@ -411,14 +411,14 @@
    "issues": "q.issues"
   },
   "metrics": {
-   "durationMs": 266,
+   "durationMs": 402,
    "externalCalls": 0,
    "semanticCalls": 0,
    "cacheHit": true
   }
  },
  "view:RequirementSource:{\"key\":\"payments-policy/approval\"}": {
-  "executionId": "exec_2067cc8a-b6ec-4ea5-94b8-ac9e17cd397f",
+  "executionId": "exec_7474906d-0b5d-4bee-8fef-1251555f1620",
   "operationId": "RequirementSource",
   "contractVersion": "1",
   "status": "SUCCEEDED",
@@ -458,14 +458,14 @@
    "issues": "q.issues"
   },
   "metrics": {
-   "durationMs": 274,
+   "durationMs": 451,
    "externalCalls": 0,
    "semanticCalls": 0,
    "cacheHit": true
   }
  },
  "view:RequirementSource:{\"key\":\"payments-policy/nothing\"}": {
-  "executionId": "exec_a11f8762-0c47-42d2-9ae3-3155aef1407e",
+  "executionId": "exec_fa52e4d7-0783-471a-868d-560dc9f1ee1f",
   "operationId": "RequirementSource",
   "contractVersion": "1",
   "status": "SUCCEEDED",
@@ -486,20 +486,98 @@
    "issues": "q.issues"
   },
   "metrics": {
-   "durationMs": 295,
+   "durationMs": 328,
    "externalCalls": 0,
    "semanticCalls": 0,
    "cacheHit": true
   }
  },
  "view:RequirementBreaks:{\"days\":7,\"key\":\"payments-policy/limit\"}": {
-  "executionId": "exec_7fe5bd97-719a-4cc0-ab48-f84a32735f82",
+  "executionId": "exec_6027b5f6-e8d6-45c7-947e-91f3c5ce1e6a",
   "operationId": "RequirementBreaks",
   "contractVersion": "1",
   "status": "SUCCEEDED",
   "outcome": "OK",
   "outputType": "rows",
   "data": [
+   {
+    "at": "2026-12-26T12:59:43.526694Z",
+    "rule": "too_large",
+    "type": "Payment",
+    "says": "A payment is over 20% of its account's balance",
+    "broken": 1,
+    "checked": 2,
+    "records": [
+     "p1"
+    ],
+    "because": "paid_from(p1, a1), amount(p1, 900), balance(a1, 1000)",
+    "action": "noted"
+   },
+   {
+    "at": "2026-12-26T12:24:13.542405Z",
+    "rule": "too_large",
+    "type": "Payment",
+    "says": "A payment is over 20% of its account's balance",
+    "broken": 1,
+    "checked": 2,
+    "records": [
+     "p1"
+    ],
+    "because": "paid_from(p1, a1), amount(p1, 900), balance(a1, 1000)",
+    "action": "noted"
+   },
+   {
+    "at": "2026-12-26T12:20:18.199835Z",
+    "rule": "too_large",
+    "type": "Payment",
+    "says": "A payment is over 20% of its account's balance",
+    "broken": 1,
+    "checked": 2,
+    "records": [
+     "p1"
+    ],
+    "because": "paid_from(p1, a1), amount(p1, 900), balance(a1, 1000)",
+    "action": "noted"
+   },
+   {
+    "at": "2026-12-26T12:12:57.350761Z",
+    "rule": "too_large",
+    "type": "Payment",
+    "says": "A payment is over 20% of its account's balance",
+    "broken": 1,
+    "checked": 2,
+    "records": [
+     "p1"
+    ],
+    "because": "paid_from(p1, a1), amount(p1, 900), balance(a1, 1000)",
+    "action": "noted"
+   },
+   {
+    "at": "2026-12-26T12:01:32.063476Z",
+    "rule": "too_large",
+    "type": "Payment",
+    "says": "A payment is over 20% of its account's balance",
+    "broken": 1,
+    "checked": 2,
+    "records": [
+     "p1"
+    ],
+    "because": "paid_from(p1, a1), amount(p1, 900), balance(a1, 1000)",
+    "action": "noted"
+   },
+   {
+    "at": "2026-12-26T12:01:26.688502Z",
+    "rule": "too_large",
+    "type": "Payment",
+    "says": "A payment is over 20% of its account's balance",
+    "broken": 1,
+    "checked": 2,
+    "records": [
+     "p1"
+    ],
+    "because": "paid_from(p1, a1), amount(p1, 900), balance(a1, 1000)",
+    "action": "noted"
+   },
    {
     "at": "2026-12-26T12:00:04.723489Z",
     "rule": "too_large",
@@ -541,14 +619,14 @@
    "action": "c.action"
   },
   "metrics": {
-   "durationMs": 76,
+   "durationMs": 93,
    "externalCalls": 0,
    "semanticCalls": 0,
    "cacheHit": true
   }
  },
  "view:RequirementBreaks:{\"days\":7,\"key\":\"payments-policy/limit\",\"limit\":1}": {
-  "executionId": "exec_12af18d8-f648-4058-a891-79dfd558ca5b",
+  "executionId": "exec_849a9e55-9375-4f8d-a909-0807f61e8511",
   "operationId": "RequirementBreaks",
   "contractVersion": "1",
   "status": "SUCCEEDED",
@@ -556,7 +634,7 @@
   "outputType": "rows",
   "data": [
    {
-    "at": "2026-12-26T12:00:04.723489Z",
+    "at": "2026-12-26T12:59:43.526694Z",
     "rule": "too_large",
     "type": "Payment",
     "says": "A payment is over 20% of its account's balance",
@@ -583,14 +661,14 @@
    "action": "c.action"
   },
   "metrics": {
-   "durationMs": 78,
+   "durationMs": 90,
    "externalCalls": 0,
    "semanticCalls": 0,
    "cacheHit": true
   }
  },
  "view:RequirementBreaks:{\"days\":0,\"key\":\"payments-policy/limit\"}": {
-  "executionId": "exec_352e8561-5010-489e-87c6-b34367c9c686",
+  "executionId": "exec_97d53903-392c-4bb9-8948-384609bccc3c",
   "operationId": "RequirementBreaks",
   "contractVersion": "1",
   "status": "SUCCEEDED",
@@ -618,7 +696,7 @@
   }
  },
  "view:RequirementBreaks:{\"days\":7,\"key\":\"payments-policy/approval\"}": {
-  "executionId": "exec_063b9efc-8fb7-4310-8937-f0c6a421db3a",
+  "executionId": "exec_8c480d6a-78b2-4a1b-a187-712d1b002ad8",
   "operationId": "RequirementBreaks",
   "contractVersion": "1",
   "status": "SUCCEEDED",
@@ -639,14 +717,14 @@
    "action": "c.action"
   },
   "metrics": {
-   "durationMs": 92,
+   "durationMs": 81,
    "externalCalls": 0,
    "semanticCalls": 0,
    "cacheHit": true
   }
  },
  "view:RequirementSource:{\"key\":\"payments-policy/balance\"}": {
-  "executionId": "exec_e32a4ce1-178a-434c-b07b-b6c61665fb55",
+  "executionId": "exec_0c85df8b-c9f5-413b-9c17-e2465ca237f6",
   "operationId": "RequirementSource",
   "contractVersion": "1",
   "status": "SUCCEEDED",
@@ -677,80 +755,52 @@
    "issues": "q.issues"
   },
   "metrics": {
-   "durationMs": 330,
+   "durationMs": 313,
    "externalCalls": 0,
    "semanticCalls": 0,
    "cacheHit": true
   }
  },
- "view:RequirementBreaks:{\"days\":7,\"key\":\"payments-policy/balance\"}": {
-  "executionId": "exec_198bfa38-6913-4050-aba7-b41d23a9aa80",
-  "operationId": "RequirementBreaks",
-  "contractVersion": "1",
-  "status": "SUCCEEDED",
-  "outcome": "EMPTY",
-  "outputType": "rows",
-  "data": [],
-  "warnings": [],
-  "error": null,
-  "columnSources": {
-   "at": "c.at",
-   "rule": "c.rule",
-   "type": "c.type",
-   "says": "c.says",
-   "broken": "c.broken",
-   "checked": "c.records",
-   "records": "c.named",
-   "because": "c.because",
-   "action": "c.action"
-  },
-  "metrics": {
-   "durationMs": 77,
-   "externalCalls": 0,
-   "semanticCalls": 0,
-   "cacheHit": true
-  }
- },
- "view:RequirementSource:{\"key\":\"payments-policy/listed\"}": {
-  "executionId": "exec_02ef5859-6433-4d43-8f10-757dec56594b",
-  "operationId": "RequirementSource",
+ "view:RequirementParts:{\"key\":\"payments-policy/balance\"}": {
+  "executionId": "exec_199c6a63-616d-422b-845c-bb168c585036",
+  "operationId": "RequirementParts",
   "contractVersion": "1",
   "status": "SUCCEEDED",
   "outcome": "OK",
   "outputType": "rows",
   "data": [
    {
-    "key": "payments-policy/listed",
-    "text": "A holder can see every payment made from their account",
-    "document": "requirements/source/policy.md",
-    "sections": [
-     {
-      "title": "What a holder sees",
-      "text": "A holder can see every payment made from their account, and the balance each left behind. They are told of a payment on the day it is made."
-     }
-    ],
-    "criteria": [],
-    "decisions": [],
-    "issues": []
+    "kind": "ConfigView",
+    "name": "PolicyBalances",
+    "language": null,
+    "realm": "payments-policy",
+    "file": "views/payments.yml",
+    "line": 8,
+    "code": "name: PolicyBalances\ndescription: The balance behind each payment of a holder.\nparams:\n  holder: { type: string, required: true, description: \"Whose payments.\" }\ncypher: |\n  MATCH (u:AssistantUser {id: $holder})-[:MADE_PAYMENT]->(p:Payment)-[:FROM]->(a:Account)\n  RETURN a.id AS account, a.balance AS balance",
+    "url": null,
+    "outdated": true
    }
   ],
   "warnings": [],
   "error": null,
   "columnSources": {
-   "key": "q.key",
-   "text": "q.text",
-   "document": "q.document",
-   "issues": "q.issues"
+   "name": "p.name",
+   "language": "p.language",
+   "realm": "p.realm",
+   "file": "p.file",
+   "line": "p.line",
+   "code": "p.code",
+   "url": "p.url"
   },
   "metrics": {
-   "durationMs": 296,
+   "durationMs": 97,
    "externalCalls": 0,
    "semanticCalls": 0,
    "cacheHit": true
   }
  },
- "view:RequirementBreaks:{\"days\":7,\"key\":\"payments-policy/listed\"}": {
-  "executionId": "exec_83a3fb92-5da1-4168-96e9-75f58d9a3aa0",
+ "view:RequirementBreaks:{\"days\":7,\"key\":\"payments-policy/balance\"}": {
+  "executionId": "exec_c1c5cce4-5b10-432d-acf8-1891695872ca",
   "operationId": "RequirementBreaks",
   "contractVersion": "1",
   "status": "SUCCEEDED",
@@ -771,14 +821,14 @@
    "action": "c.action"
   },
   "metrics": {
-   "durationMs": 77,
+   "durationMs": 78,
    "externalCalls": 0,
    "semanticCalls": 0,
    "cacheHit": true
   }
  },
  "view:RequirementSource:{\"key\":\"payments-policy/positive\"}": {
-  "executionId": "exec_2be6ebf3-905a-41fc-831d-39cf54915bcf",
+  "executionId": "exec_0e30e2ed-a2b9-43f8-931d-c9d5b5172c55",
   "operationId": "RequirementSource",
   "contractVersion": "1",
   "status": "SUCCEEDED",
@@ -809,14 +859,52 @@
    "issues": "q.issues"
   },
   "metrics": {
-   "durationMs": 319,
+   "durationMs": 317,
+   "externalCalls": 0,
+   "semanticCalls": 0,
+   "cacheHit": true
+  }
+ },
+ "view:RequirementParts:{\"key\":\"payments-policy/positive\"}": {
+  "executionId": "exec_cc231597-1dd7-4e15-a759-1231f5063fb2",
+  "operationId": "RequirementParts",
+  "contractVersion": "1",
+  "status": "SUCCEEDED",
+  "outcome": "OK",
+  "outputType": "rows",
+  "data": [
+   {
+    "kind": "ConfigRule",
+    "name": "positive",
+    "language": "lisp",
+    "realm": "payments-policy",
+    "file": "functions/checks.clj",
+    "line": 1,
+    "code": "(defn positive \"A payment is more than nothing\" [p] (> (get-or (:amount p) 0) 0))",
+    "url": null,
+    "outdated": false
+   }
+  ],
+  "warnings": [],
+  "error": null,
+  "columnSources": {
+   "name": "p.name",
+   "language": "p.language",
+   "realm": "p.realm",
+   "file": "p.file",
+   "line": "p.line",
+   "code": "p.code",
+   "url": "p.url"
+  },
+  "metrics": {
+   "durationMs": 99,
    "externalCalls": 0,
    "semanticCalls": 0,
    "cacheHit": true
   }
  },
  "view:RequirementBreaks:{\"days\":7,\"key\":\"payments-policy/positive\"}": {
-  "executionId": "exec_59d7d1bc-b195-48fb-b6df-23e9afca0c4a",
+  "executionId": "exec_912f600a-2ab5-4fff-8237-7be3c6bfe9c5",
   "operationId": "RequirementBreaks",
   "contractVersion": "1",
   "status": "SUCCEEDED",
@@ -837,14 +925,14 @@
    "action": "c.action"
   },
   "metrics": {
-   "durationMs": 82,
+   "durationMs": 96,
    "externalCalls": 0,
    "semanticCalls": 0,
    "cacheHit": true
   }
  },
  "view:RequirementSource:{\"key\":\"payments-policy/notice\"}": {
-  "executionId": "exec_9ba3e111-078d-42e6-baec-1cbd16a93cf6",
+  "executionId": "exec_ba0ba7de-ffca-43d3-9528-e51823723e24",
   "operationId": "RequirementSource",
   "contractVersion": "1",
   "status": "SUCCEEDED",
@@ -875,14 +963,52 @@
    "issues": "q.issues"
   },
   "metrics": {
-   "durationMs": 272,
+   "durationMs": 317,
+   "externalCalls": 0,
+   "semanticCalls": 0,
+   "cacheHit": true
+  }
+ },
+ "view:RequirementParts:{\"key\":\"payments-policy/notice\"}": {
+  "executionId": "exec_70b22abe-4825-476e-8496-d73110c6ecb7",
+  "operationId": "RequirementParts",
+  "contractVersion": "1",
+  "status": "SUCCEEDED",
+  "outcome": "OK",
+  "outputType": "rows",
+  "data": [
+   {
+    "kind": "ConfigView",
+    "name": "PolicyPayments",
+    "language": null,
+    "realm": "payments-policy",
+    "file": "views/payments.yml",
+    "line": 1,
+    "code": "name: PolicyPayments\ndescription: The payments of one account holder, with the account each is from. SELECT THIS for \"what was paid\".\nparams:\n  holder: { type: string, required: true, description: \"Whose payments, such as 'over' or 'fine'.\" }\ncypher: |\n  MATCH (u:AssistantUser {id: $holder})-[:MADE_PAYMENT]->(p:Payment)-[:FROM]->(a:Account)\n  RETURN p.id AS payment, p.amount AS amount, a.balance AS balance",
+    "url": null,
+    "outdated": false
+   }
+  ],
+  "warnings": [],
+  "error": null,
+  "columnSources": {
+   "name": "p.name",
+   "language": "p.language",
+   "realm": "p.realm",
+   "file": "p.file",
+   "line": "p.line",
+   "code": "p.code",
+   "url": "p.url"
+  },
+  "metrics": {
+   "durationMs": 92,
    "externalCalls": 0,
    "semanticCalls": 0,
    "cacheHit": true
   }
  },
  "view:RequirementBreaks:{\"days\":7,\"key\":\"payments-policy/notice\"}": {
-  "executionId": "exec_89c72a20-4cd2-4d43-bcd2-5e3986edbe8a",
+  "executionId": "exec_d2425254-eb62-4a15-855e-a30bf0b96168",
   "operationId": "RequirementBreaks",
   "contractVersion": "1",
   "status": "SUCCEEDED",
@@ -903,14 +1029,14 @@
    "action": "c.action"
   },
   "metrics": {
-   "durationMs": 75,
+   "durationMs": 81,
    "externalCalls": 0,
    "semanticCalls": 0,
    "cacheHit": true
   }
  },
  "view:RequirementSource:{\"key\":\"payments-policy/weekend\"}": {
-  "executionId": "exec_0b0628e5-3a53-441e-ac91-40a5393a9a0a",
+  "executionId": "exec_9e3ac5e0-b588-4cff-9b66-6a093105ef8d",
   "operationId": "RequirementSource",
   "contractVersion": "1",
   "status": "SUCCEEDED",
@@ -941,14 +1067,40 @@
    "issues": "q.issues"
   },
   "metrics": {
-   "durationMs": 320,
+   "durationMs": 274,
+   "externalCalls": 0,
+   "semanticCalls": 0,
+   "cacheHit": true
+  }
+ },
+ "view:RequirementParts:{\"key\":\"payments-policy/weekend\"}": {
+  "executionId": "exec_b9823916-683a-4a35-afa1-56f12b9efbc4",
+  "operationId": "RequirementParts",
+  "contractVersion": "1",
+  "status": "SUCCEEDED",
+  "outcome": "EMPTY",
+  "outputType": "rows",
+  "data": [],
+  "warnings": [],
+  "error": null,
+  "columnSources": {
+   "name": "p.name",
+   "language": "p.language",
+   "realm": "p.realm",
+   "file": "p.file",
+   "line": "p.line",
+   "code": "p.code",
+   "url": "p.url"
+  },
+  "metrics": {
+   "durationMs": 89,
    "externalCalls": 0,
    "semanticCalls": 0,
    "cacheHit": true
   }
  },
  "view:RequirementBreaks:{\"days\":7,\"key\":\"payments-policy/weekend\"}": {
-  "executionId": "exec_4546602d-71c1-470d-9092-d83e76461bf2",
+  "executionId": "exec_fcd75064-6bf6-4f61-bc12-a7e631f80ee0",
   "operationId": "RequirementBreaks",
   "contractVersion": "1",
   "status": "SUCCEEDED",
@@ -969,14 +1121,182 @@
    "action": "c.action"
   },
   "metrics": {
-   "durationMs": 78,
+   "durationMs": 99,
+   "externalCalls": 0,
+   "semanticCalls": 0,
+   "cacheHit": true
+  }
+ },
+ "view:RequirementSource:{\"key\":\"payments-policy/listed\"}": {
+  "executionId": "exec_17f10593-22d8-4e3b-971e-48ff86353f81",
+  "operationId": "RequirementSource",
+  "contractVersion": "1",
+  "status": "SUCCEEDED",
+  "outcome": "OK",
+  "outputType": "rows",
+  "data": [
+   {
+    "key": "payments-policy/listed",
+    "text": "A holder can see every payment made from their account",
+    "document": "requirements/source/policy.md",
+    "sections": [
+     {
+      "title": "What a holder sees",
+      "text": "A holder can see every payment made from their account, and the balance each left behind. They are told of a payment on the day it is made."
+     }
+    ],
+    "criteria": [],
+    "decisions": [],
+    "issues": []
+   }
+  ],
+  "warnings": [],
+  "error": null,
+  "columnSources": {
+   "key": "q.key",
+   "text": "q.text",
+   "document": "q.document",
+   "issues": "q.issues"
+  },
+  "metrics": {
+   "durationMs": 263,
+   "externalCalls": 0,
+   "semanticCalls": 0,
+   "cacheHit": true
+  }
+ },
+ "view:RequirementParts:{\"key\":\"payments-policy/listed\"}": {
+  "executionId": "exec_bef6de36-84e5-42f2-817e-0d67f464623d",
+  "operationId": "RequirementParts",
+  "contractVersion": "1",
+  "status": "SUCCEEDED",
+  "outcome": "OK",
+  "outputType": "rows",
+  "data": [
+   {
+    "kind": "ConfigView",
+    "name": "PolicyPayments",
+    "language": null,
+    "realm": "payments-policy",
+    "file": "views/payments.yml",
+    "line": 1,
+    "code": "name: PolicyPayments\ndescription: The payments of one account holder, with the account each is from. SELECT THIS for \"what was paid\".\nparams:\n  holder: { type: string, required: true, description: \"Whose payments, such as 'over' or 'fine'.\" }\ncypher: |\n  MATCH (u:AssistantUser {id: $holder})-[:MADE_PAYMENT]->(p:Payment)-[:FROM]->(a:Account)\n  RETURN p.id AS payment, p.amount AS amount, a.balance AS balance",
+    "url": null,
+    "outdated": false
+   }
+  ],
+  "warnings": [],
+  "error": null,
+  "columnSources": {
+   "name": "p.name",
+   "language": "p.language",
+   "realm": "p.realm",
+   "file": "p.file",
+   "line": "p.line",
+   "code": "p.code",
+   "url": "p.url"
+  },
+  "metrics": {
+   "durationMs": 85,
+   "externalCalls": 0,
+   "semanticCalls": 0,
+   "cacheHit": true
+  }
+ },
+ "view:RequirementBreaks:{\"days\":7,\"key\":\"payments-policy/listed\"}": {
+  "executionId": "exec_59dd635a-1936-4cbf-b49a-83c73e955856",
+  "operationId": "RequirementBreaks",
+  "contractVersion": "1",
+  "status": "SUCCEEDED",
+  "outcome": "EMPTY",
+  "outputType": "rows",
+  "data": [],
+  "warnings": [],
+  "error": null,
+  "columnSources": {
+   "at": "c.at",
+   "rule": "c.rule",
+   "type": "c.type",
+   "says": "c.says",
+   "broken": "c.broken",
+   "checked": "c.records",
+   "records": "c.named",
+   "because": "c.because",
+   "action": "c.action"
+  },
+  "metrics": {
+   "durationMs": 84,
+   "externalCalls": 0,
+   "semanticCalls": 0,
+   "cacheHit": true
+  }
+ },
+ "view:RequirementParts:{\"key\":\"payments-policy/limit\"}": {
+  "executionId": "exec_cd7c0384-a5fe-44e8-b2cf-0319cce7db63",
+  "operationId": "RequirementParts",
+  "contractVersion": "1",
+  "status": "SUCCEEDED",
+  "outcome": "OK",
+  "outputType": "rows",
+  "data": [
+   {
+    "kind": "ConfigRule",
+    "name": "too_large",
+    "language": "prolog",
+    "realm": "payments-policy",
+    "file": "functions/checks.pl",
+    "line": 1,
+    "code": "too_large(P) :- paid_from(P, A), amount(P, X), balance(A, B), X > 0.2 * B.",
+    "url": null,
+    "outdated": false
+   }
+  ],
+  "warnings": [],
+  "error": null,
+  "columnSources": {
+   "name": "p.name",
+   "language": "p.language",
+   "realm": "p.realm",
+   "file": "p.file",
+   "line": "p.line",
+   "code": "p.code",
+   "url": "p.url"
+  },
+  "metrics": {
+   "durationMs": 129,
+   "externalCalls": 0,
+   "semanticCalls": 0,
+   "cacheHit": true
+  }
+ },
+ "view:RequirementParts:{\"key\":\"payments-policy/approval\"}": {
+  "executionId": "exec_00138928-74ef-4386-b59d-16619bbbc7a8",
+  "operationId": "RequirementParts",
+  "contractVersion": "1",
+  "status": "SUCCEEDED",
+  "outcome": "EMPTY",
+  "outputType": "rows",
+  "data": [],
+  "warnings": [],
+  "error": null,
+  "columnSources": {
+   "name": "p.name",
+   "language": "p.language",
+   "realm": "p.realm",
+   "file": "p.file",
+   "line": "p.line",
+   "code": "p.code",
+   "url": "p.url"
+  },
+  "metrics": {
+   "durationMs": 86,
    "externalCalls": 0,
    "semanticCalls": 0,
    "cacheHit": true
   }
  },
  "view:RequirementBuilders:{}": {
-  "executionId": "exec_dbe3593d-4972-4763-a51c-641592f15fd4",
+  "executionId": "exec_54be5f21-c450-41cb-a278-be9c83aa7b76",
   "operationId": "RequirementBuilders",
   "contractVersion": "1",
   "status": "SUCCEEDED",
@@ -985,8 +1305,8 @@
   "data": [
    {
     "enabled": true,
-    "everConnected": false,
-    "lastSeenAt": ""
+    "everConnected": true,
+    "lastSeenAt": "2026-12-26T12:24:55.264668Z"
    }
   ],
   "warnings": [],
@@ -997,20 +1317,31 @@
    "lastSeenAt": "d.lastSeenAt"
   },
   "metrics": {
-   "durationMs": 45,
+   "durationMs": 43,
    "externalCalls": 0,
    "semanticCalls": 0,
    "cacheHit": true
   }
  },
  "view:PartsNobodyAskedFor:{}": {
-  "executionId": "exec_8cd98ac8-d3ef-4a39-bd91-a1b32db967f4",
+  "executionId": "exec_238b3d85-7293-4f09-bacd-b704eaefc4d8",
   "operationId": "PartsNobodyAskedFor",
   "contractVersion": "1",
   "status": "SUCCEEDED",
-  "outcome": "EMPTY",
+  "outcome": "OK",
   "outputType": "rows",
-  "data": [],
+  "data": [
+   {
+    "realm": "payments-policy",
+    "kind": "ConfigType",
+    "name": "Account"
+   },
+   {
+    "realm": "payments-policy",
+    "kind": "ConfigType",
+    "name": "Payment"
+   }
+  ],
   "warnings": [],
   "error": null,
   "columnSources": {
@@ -1018,7 +1349,7 @@
    "name": "p.name"
   },
   "metrics": {
-   "durationMs": 212,
+   "durationMs": 201,
    "externalCalls": 0,
    "semanticCalls": 0,
    "cacheHit": true

@@ -63,11 +63,16 @@ check(broke and all(b['records'] == ['p1'] and '900' in str(b['because']) for b 
 check(broke and len(broke) == min(20, mine['limit']['breaks']) and broke[0]['at'] == mine['limit']['lastBroken'], 'and agrees with RequirementStatus on how many and when last')
 check(len(run('RequirementBreaks', key=P + 'limit', days=7, limit=1)[0]) == 1 and run('RequirementBreaks', key=P + 'limit', days=0)[0] == [], 'and keeps to limit and days')
 check(run('RequirementBreaks', key=P + 'approval', days=7)[0] == [], 'and is empty for a requirement no rule carries out')
-for k in set(want) - {'limit', 'approval'}: run('RequirementSource', key=P + k); run('RequirementBreaks', key=P + k, days=7)
+for k in set(want) - {'limit', 'approval'}: run('RequirementSource', key=P + k); run('RequirementParts', key=P + k); run('RequirementBreaks', key=P + k, days=7)
 
+parts, _ = run('RequirementParts', key=P + 'limit')
+check([(p['kind'], p['name'], p['language'], p['file']) for p in parts] == [('ConfigRule', 'too_large', 'prolog', 'functions/checks.pl')] and 'X > 0.2 * B' in parts[0]['code'], 'RequirementParts: a rule and its code', str(parts))
+parts, _ = run('RequirementParts', key=P + 'listed')
+check([(p['kind'], p['name'], p['file'], p['line']) for p in parts] == [('ConfigView', 'PolicyPayments', 'views/payments.yml', 1)] and 'MADE_PAYMENT' in parts[0]['code'], 'RequirementParts: a view and its Cypher', str(parts))
+check(run('RequirementParts', key=P + 'approval')[0] == [], 'RequirementParts: nothing carries it out, no row')
 check(len(run('RequirementBuilders')[0]) == 1, 'RequirementBuilders: one door')
 parts = [(p['kind'], p['name']) for p in run('PartsNobodyAskedFor')[0] if p['realm'] == 'payments-policy']
-print('     parts naming no requirement:', parts)
+check(parts == [('ConfigType', 'Account'), ('ConfigType', 'Payment')], 'PartsNobodyAskedFor: the two types no requirement names', str(parts))
 ms = max(int(run(n, **a)[1].get('cost', {}).get('ms') or 0) for n, a in (('RequirementStatus', {'days': 7}), ('RequirementBuilders', {}), ('PartsNobodyAskedFor', {})))
 check(ms <= BUDGET_MS, f'the first paint is within {BUDGET_MS} ms', f'{ms} ms')
 if '--capture' in sys.argv: (here / 'fixtures/envelopes.json').write_text(json.dumps(fixtures, indent=1))

@@ -27,6 +27,7 @@ again every 20 seconds while it is in view, so the result appears by itself.
 |---|---|
 | `RequirementStatus(days?)` | every requirement and its state |
 | `RequirementSource(key)` | the document's words, the criteria, the decisions and the issues |
+| `RequirementParts(key)` | what carries it out, with its code, file and line |
 | `RequirementBreaks(key, days?, limit?)` | the records that broke it, and why |
 | `PartsNobodyAskedFor()` | what was built that names no requirement, in realms that state some |
 | `RequirementBuilders()` | whether a coding agent has connected |
@@ -36,7 +37,7 @@ again every 20 seconds while it is in view, so the result appears by itself.
 - **A rule is run on records that are read or written,** not on everything a source holds. A requirement whose records
   nobody has looked at shows as built.
 - **A write a rule refused is no break.** It is counted apart, as `refused`.
-- **It needs a server with `issues` on requirements** (embabel/worlds#6058).
+- **It needs a server with `issues` on requirements** (embabel/worlds#6058) and `code` on what is built.
 
 ## Tests
 

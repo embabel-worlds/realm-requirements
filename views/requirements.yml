@@ -61,6 +61,20 @@
     RETURN q.key AS key, q.text AS text, q.document AS document, [s IN sections WHERE s.title IS NOT NULL] AS sections,
            [c IN criteria WHERE c.id IS NOT NULL] AS criteria, [d IN decisions WHERE d.id IS NOT NULL] AS decisions, q.issues AS issues
 
+- name: RequirementParts
+  description: >-
+    What carries a requirement out, with its code. SELECT THIS for "show me the rule for this
+    requirement", "what code implements this", "where is it written". One row per view, rule,
+    action, app, type, verb or skill made for it: its `realm`, `file` and `line`, and its `code` as
+    written. An app has its `url` in place of code, and a part no file declares has neither.
+  params:
+    key: { type: string, required: true, description: "The requirement's key, `<realm>/<id>`, as RequirementStatus returns it." }
+  cypher: |
+    MATCH (me:AssistantUser)-[:HAS_CONFIG]->(p:ConfigPart) WHERE $key IN p.implements
+    RETURN head([l IN labels(p) WHERE l STARTS WITH 'Config' AND l <> 'ConfigPart']) AS kind, p.name AS name, p.language AS language,
+           p.realm AS realm, p.file AS file, p.line AS line, p.code AS code, p.url AS url, $key IN p.outdated AS outdated
+    ORDER BY kind, name
+
 - name: RequirementBreaks
   description: >-
     The records that broke a requirement's rules, newest first. SELECT THIS for "what broke this
