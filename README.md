@@ -53,7 +53,7 @@ again every 20 seconds while it is in view, so the result appears by itself.
 - **A write a rule refused is no break.** It is counted apart, as `refused`.
 - **What an app, action or method reads is found in its source.** A query put together as the program runs is not found, and
   the map says so where it shows nothing.
-- **It needs a server with `issues` on requirements** (embabel/worlds#6058), `code` on what is built, `examples` on criteria, and the
+- **It needs a server with `issues` on requirements**, `code` on what is built, `examples` on criteria, and the
   schema in the graph (`ConfigProperty`, `ConfigRelationship`).
 
 ## Tests

@@ -41,9 +41,20 @@ for (const [id, says] of [["approval", /^Build requirement payments-policy\/appr
     await card(page, id).getByRole("button", { name: "Copy" }).first().click();
     const copied = await page.evaluate(() => navigator.clipboard.readText());
     expect(copied).toMatch(says);
-    expect(copied).toContain("build-a-requirement skill");
+    expect(copied).toContain("Work on this requirement only. Use the build-a-requirement skill");
+    expect(copied).toBe(await card(page, id).locator(".prompt span").first().innerText());
   });
 }
+
+test("no prompt is offered but that of a requirement somebody opened, and none is copied unseen", async ({ page }) => {
+  await open(page);
+  await expect(page.locator("#agent")).toContainText("Open a requirement to see what to ask it");
+  await expect(page.locator("[data-copy]")).toHaveCount(0);
+  for (const id of ["approval", "limit"]) await card(page, id).getByRole("button").first().click();
+  await expect(page.locator("[data-copy]").first()).toBeVisible();
+  const unseen = await page.locator("[data-copy]").evaluateAll((all) => all.filter((b) => b.previousElementSibling?.innerText !== b.dataset.copy).length);
+  expect(unseen).toBe(0);
+});
 
 test("a built requirement offers nothing to build, and a tap on a state shows only that state", async ({ page }) => {
   await open(page);
