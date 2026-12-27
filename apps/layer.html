@@ -39,7 +39,7 @@
   .box:hover { border-color:var(--embabel-accent); } .box b { display:block; overflow:hidden; text-overflow:ellipsis; } .box span { display:block; font-size:12px; color:var(--embabel-text-muted); overflow:hidden; text-overflow:ellipsis; }
   .plane .box { position:absolute; white-space:nowrap; background:var(--embabel-bg); } .box.else { border-style:dashed; } .box.focus { border-color:var(--embabel-accent); box-shadow:inset 0 0 0 1px var(--embabel-accent); }
   .stack { display:flex; height:5px; gap:1px; margin-top:5px; border-radius:3px; overflow:hidden; } .stack i { display:block; border-radius:0; width:auto; height:5px; margin:0; } .stack i.none { background:var(--embabel-border); box-shadow:none; }
-  .lanes { position:relative; display:grid; grid-template-columns:repeat(5,minmax(180px,1fr)); gap:0 44px; min-width:1080px; padding:12px 14px 18px; }
+  .lanes { position:relative; display:grid; grid-template-columns:repeat(4,minmax(180px,1fr)); gap:0 44px; min-width:880px; padding:12px 14px 18px; }
   .lane { position:relative; display:flex; flex-direction:column; gap:8px; } .lane h3 { font-size:12.5px; font-weight:600; color:var(--embabel-text-muted); margin:0; }
   .lane .box { width:100%; } .lane .box b { overflow-wrap:anywhere; } .lane > .muted { position:relative; background:var(--embabel-surface); } .lane .more { background:none; border:0; color:var(--embabel-accent); text-align:left; padding:0 10px; font-size:13px; }
   .kinds { margin:14px 0; } .chips { display:flex; flex-wrap:wrap; gap:6px; } .chips button { background:var(--embabel-surface); border:1px solid var(--embabel-border); border-radius:999px; padding:2px 11px; font-size:13px; max-width:100%; overflow-wrap:anywhere; text-align:left; }
@@ -79,7 +79,7 @@ ORDER BY realm, name</pre>
 <pre>MATCH (me:AssistantUser)-[:HAS_CONFIG]-&gt;(t:ConfigType) WHERE $system OR NOT t.system
 WITH collect(t.name) AS listed
 MATCH (me:AssistantUser)-[:HAS_CONFIG]-&gt;(r:ConfigRelationship) WHERE r.to IN listed
-RETURN r.key AS key, r.from AS from, r.name AS name, r.to AS to, r.description AS description, r.realm AS realm, r.producers AS producers
+RETURN r.key AS key, r.from AS from, r.name AS name, r.to AS to, r.description AS description, r.realm AS realm
 ORDER BY key</pre>
 <h4>LayerParts</h4>
 <p>Everything in this world that does something, what it reads and what it was made for.</p>
@@ -241,7 +241,6 @@ RETURN p.name AS name, p.file AS file, p.line AS line, p.code AS code, p.returns
     else { ps = parts.filter((p) => directly(p).includes(focus.e.name)); ps = uniq([...ps, ...ps.flatMap(usedBy)]); es = [focus.e.name]; qs = uniq([...ps.flatMap(reqs), ...reqs(focus.e)]); }
     const near = focus.e ? relationships.filter((r) => r.from === focus.e.name || r.to === focus.e.name) : relationships.filter((r) => es.includes(r.from) && es.includes(r.to));
     if (focus.e) es = uniq([...es, ...near.flatMap((r) => [r.from, r.to]), ...focus.e.parents.filter((n) => byName.has(n)), ...entities.filter((x) => x.parents.includes(focus.e.name)).map((x) => x.name)]);
-    const fetched = uniq(ways.filter((r) => focus.e ? r.from === focus.e.name || r.to === focus.e.name : es.includes(r.to)).flatMap((r) => r.producers));
     const box = (id, to, html, on, tip) => ({ id, html: `<button type="button" class="box${on ? ' focus' : ''}" data-node="${esc(id)}" ${to ? `data-go="${esc(to)}"` : 'disabled'} title="${esc(tip || '')}">${html}</button>` });
     const partBox = (p) => box('p ' + p.kind + ' ' + p.id, go('part', p.kind, p.id), `<b>${dot(stateOf(p))}${esc(title(p))}</b><span>${kind(p)} · ${esc(realmName(p.realm))}</span>`, p === focus.p, p.description);
     const lanes = [
@@ -249,13 +248,12 @@ RETURN p.name AS name, p.file AS file, p.line AS line, p.code AS code, p.returns
       ['Apps, actions and skills', ps.filter((p) => ['ConfigApp', 'ConfigAction', 'ConfigSkill'].includes(p.kind)).map(partBox)],
       ['Rules, views and methods', ps.filter((p) => ['ConfigRule', 'ConfigView', 'ConfigVerb'].includes(p.kind)).map(partBox)],
       ['Entities', es.map((n) => { const e = byName.get(n), tie = focus.e && near.find((r) => r.from === n || r.to === n); return box('e ' + n, go('entity', n), `<b>${esc(n)}</b><span>${tie && n !== focus.e.name ? `${esc(tie.key)}` : esc(realmName(e.realm))}</span>`, e === focus.e, e.description); })],
-      ['Fetched by', fetched.map((n) => box('f ' + n, null, `<b>${esc(n)}</b><span>${esc(uniq(ways.filter((r) => r.producers.includes(n)).map((r) => realmName(r.realm))).join(', '))}</span>`))],
     ];
     const ties = [
       ...ps.flatMap((p) => [...reqs(p).map((q) => ['q ' + q.key, 'p ' + p.kind + ' ' + p.id]), ...uses(p).map((u) => ['p ' + p.kind + ' ' + p.id, 'p ' + u.kind + ' ' + u.id]), ...directly(p).map((n) => ['p ' + p.kind + ' ' + p.id, 'e ' + n])]),
-      ...es.flatMap((n) => reqs(byName.get(n)).map((q) => ['q ' + q.key, 'e ' + n])), ...ways.filter((r) => es.includes(r.to)).flatMap((r) => r.producers.map((f) => ['e ' + r.to, 'f ' + f])),
+      ...es.flatMap((n) => reqs(byName.get(n)).map((q) => ['q ' + q.key, 'e ' + n])),
     ];
-    const none = ['No requirement named', 'None that can be told', 'None', 'None that can be told', 'Stored in this world'];
+    const none = ['No requirement named', 'None that can be told', 'None', 'None that can be told'];
     return { ties, html: `<div class="canvas"><div class="lanes" id="lanes">${lanes.map(([name, all], i) => { const more = !opened.has(i) && all.length > CAP, first = more ? [...all].sort((a, b) => b.html.includes('box focus') - a.html.includes('box focus')).slice(0, CAP) : all; return `<div class="lane"><h3>${name}</h3>${first.map((b) => b.html).join('') || `<span class="muted">${none[i]}</span>`}${more ? `<button type="button" class="more" data-lane="${i}">and ${embabel.format.number(all.length - CAP)} more</button>` : ''}</div>`; }).join('')}</div></div>${legend()}` };
   }
   function tieUp(ties) {
@@ -290,7 +288,7 @@ RETURN p.name AS name, p.file AS file, p.line AS line, p.code AS code, p.returns
       const r = (await view('LayerEntity', { name: x.name }))[0] || { properties: [], methods: [] }, from = (p) => p.type === x.name ? '' : ` <span class="muted">from ${esc(p.type)}</span>`;
       const tied = ways.filter((l) => l.from === x.name || l.to === x.name), touching = (p) => parts.filter((k) => k.reads.includes(`${p.type}.${p.name}`));
       put(`${head}${r.properties.length ? `<h4>What it has</h4><div class="scroll"><table class="has"><tr><th>Property</th><th>Value</th><th>Meaning</th><th>Read by</th></tr>${r.properties.map((p) => { const by = touching(p); return `<tr><td><b>${esc(p.name)}</b>${p.identity ? ' <span class="muted">identifies it</span>' : p.required ? ' <span class="muted">required</span>' : ''}${from(p)}</td><td>${esc(p.valueType)}${p.many ? ' list' : ''}${p.values.length ? `<br><span class="muted">${p.values.map(esc).join(', ')}</span>` : ''}</td><td>${esc(p.description === p.name ? '' : p.description)}</td><td>${by.slice(0, 4).map((k) => esc(title(k))).join(', ')}${by.length > 4 ? ` and ${by.length - 4} more` : ''}</td></tr>`; }).join('')}</table></div>` : ''}
-        ${tied.length ? `<h4>How it connects</h4><div class="scroll"><table><tr><th>Relationship</th><th>Meaning</th><th>Realm</th><th>Fetched by</th></tr>${tied.map((l) => `<tr><td><code>${esc(l.key)}</code></td><td>${esc(l.description)}</td><td>${esc(realmName(l.realm))}</td><td>${l.producers.map(esc).join(', ') || 'stored here'}</td></tr>`).join('')}</table></div>` : ''}
+        ${tied.length ? `<h4>How it connects</h4><div class="scroll"><table><tr><th>Relationship</th><th>Meaning</th><th>Realm</th></tr>${tied.map((l) => `<tr><td><code>${esc(l.key)}</code></td><td>${esc(l.description)}</td><td>${esc(realmName(l.realm))}</td></tr>`).join('')}</table></div>` : ''}
         ${r.methods.length ? `<h4>What can be done with it</h4><ul>${r.methods.map((m) => `<li><code>${esc(m.name)}</code>${from(m)} ${esc(m.description)}</li>`).join('')}</ul>` : ''}${where(r)}${code(r)}`);
     } catch (e) { put(`${head}<p class="state err">The rest could not be read: ${esc(e.message)}</p>`); }
   }
@@ -328,7 +326,7 @@ RETURN p.name AS name, p.file AS file, p.line AS line, p.code AS code, p.returns
     try {
       const [e, r, p, q] = await Promise.all([view('LayerEntities', { system: true }), view('LayerRelationships', { system: true }), view('LayerParts'), view('RequirementStatus', { days: 7 })]);
       every = e.map((x) => x.system ? { ...x, realm: SYSTEM } : x); const system = new Set(e.filter((x) => x.system).map((x) => x.name));
-      ways = r.map((w) => w.realm === 'world' && system.has(w.to) ? { ...w, realm: SYSTEM, producers: w.producers.length ? ['The system itself'] : [] } : w); parts = p; asked = q; [byKey, byId].forEach((m) => m.clear());
+      ways = r.map((w) => w.realm === 'world' && system.has(w.to) ? { ...w, realm: SYSTEM } : w); parts = p; asked = q; [byKey, byId].forEach((m) => m.clear());
       q.forEach((x) => byKey.set(x.key, x)); p.forEach((x) => byId.set(x.kind + ' ' + x.id, x));
       pick();
       const done = q.filter((x) => ['built', 'tested', 'broken', 'failing', 'outdated'].includes(x.state)).length;

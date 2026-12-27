@@ -35,13 +35,11 @@ test("from the world to a realm to an entity, and back by the browser's own butt
   expect(errors).toEqual([]);
 });
 
-test("an entity is traced to what was asked for and to what fetches it", async ({ page }) => {
+test("an entity is traced to what was asked for", async ({ page }) => {
   const errors = await open(page, { at: "#/entity/Payment" });
   await expect(line(page, "q payments-policy/limit", RULE)).toHaveCount(1);
   await expect(line(page, RULE, "e Payment")).toHaveCount(1);
   await expect(line(page, RULE, "e Account")).toHaveCount(1);
-  await expect(line(page, "e Payment", "f payments")).toHaveCount(1);
-  await expect(line(page, "e Account", "f accounts")).toHaveCount(1);
   await expect(page.locator("#detail .has tr", { hasText: "amount" })).toContainText("too_large");
   await expect(page.locator("#detail")).toContainText("(AssistantUser)-[:MADE_PAYMENT]->(Payment)");
   await expect(page.locator("#detail")).toContainText("types/bank.yml");
@@ -69,7 +67,6 @@ test("the map and what it reads are on the map", async ({ page }) => {
   await open(page, { at: "#/part/ConfigApp/" + encodeURIComponent("/apps/requirements/layer.html") });
   await expect(line(page, "p ConfigApp /apps/requirements/layer.html", "p ConfigView LayerParts")).toHaveCount(1);
   await expect(line(page, "p ConfigView LayerEntities", "e ConfigType")).toHaveCount(1);
-  await expect(page.locator('#map [data-node^="f "]')).toHaveText(["The system itselfBuilt in"]);
   await page.locator("#crumbs").getByRole("button", { name: "requirements" }).click();
   await expect(line(page, "ConfigType", "ConfigRelationship")).toHaveCount(1); // it has no entities, and uses these
 });
@@ -98,9 +95,9 @@ test("anything can be found by name", async ({ page }) => {
 
 test("pointing at a box leaves only what it is tied to", async ({ page }) => {
   await open(page, { at: "#/entity/Payment" });
-  await box(page, "f payments").hover();
-  await expect(box(page, "e Payment")).not.toHaveClass(/dim/);
-  await expect(box(page, RULE)).toHaveClass(/dim/);
+  await box(page, "e Account").hover();
+  await expect(box(page, RULE)).not.toHaveClass(/dim/);
+  await expect(box(page, "q payments-policy/positive")).toHaveClass(/dim/);
 });
 
 test("no two boxes of a drawing overlap, and none leaves it", async ({ page }) => {

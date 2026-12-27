@@ -94,7 +94,7 @@ check({k: t['realm'] for k, t in types.items() if not t['system']} == {'Payment'
 check({'AssistantUser', 'Person', 'ConfigType', 'ConfigRule'} <= set(types), 'LayerEntities: what is built in, the schema of the world among it')
 check(not [t for t in ours('LayerEntities', lambda t: t['system'] or t['realm'] in OURS) if t['system']], 'LayerEntities: and none of that unless asked for')
 ties = {r['key']: r for r in ours('LayerRelationships', lambda r: r['from'] in types and r['to'] in types, system=True)}
-check({k: (r['producers'], r['realm']) for k, r in ties.items() if r['to'] in ('Payment', 'Account')} == {'(AssistantUser)-[:MADE_PAYMENT]->(Payment)': (['payments'], 'payments-policy'), '(Payment)-[:FROM]->(Account)': (['accounts'], 'payments-policy')}, 'LayerRelationships: what leads to a payment and to an account, and what fetches each', str([k for k in ties if 'Payment' in k]))
+check({k: r['realm'] for k, r in ties.items() if r['to'] in ('Payment', 'Account')} == {'(AssistantUser)-[:MADE_PAYMENT]->(Payment)': 'payments-policy', '(Payment)-[:FROM]->(Account)': 'payments-policy'}, 'LayerRelationships: what leads to a payment and to an account, and whose each is', str([k for k in ties if 'Payment' in k]))
 check(ties['(ConfigType)-[:HAS_RELATIONSHIP]->(ConfigRelationship)']['name'] == 'HAS_RELATIONSHIP', 'LayerRelationships: the schema is in the schema')
 built = {(p['kind'], p['name']): p for p in ours('LayerParts', lambda p: p['realm'] in OURS)}
 rule, view, page = built['ConfigRule', 'too_large'], built['ConfigView', 'PolicyPayments'], built['ConfigApp', 'layer.html']

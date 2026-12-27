@@ -4,7 +4,7 @@ How a world's AI layer works, what was asked for, and what became of it.
 
 Two pages. **Map** (`layer.html`), the one to open first, draws the whole world: its realms, the entities each knows about and how they connect,
 and for any entity, rule, view, method, action or app a line from the requirement it was made for, through what reads it, to
-what fetches its records. It can be entered from either end, and every place on it has an address. It reads the world's own
+the entities it reads. It can be entered from either end, and every place on it has an address. It reads the world's own
 schema with ordinary queries, so the map and its views are on it as well.
 
 **Requirements** lists every requirement the realms of a world state, in the words of the document it came
@@ -41,7 +41,7 @@ again every 20 seconds while it is in view, so the result appears by itself.
 | `PartsNobodyAskedFor()` | what was built that names no requirement, in realms that state some |
 | `RequirementBuilders()` | whether a coding agent has connected |
 | `LayerEntities(system?)` | every entity and its realm |
-| `LayerRelationships(system?)` | every relationship, its realm and what fetches it |
+| `LayerRelationships(system?)` | every relationship, what it means and its realm |
 | `LayerParts()` | every view, rule, action, app, method and skill, with what it reads and what it was made for |
 | `LayerEntity(name)` | the properties and methods of one, with its own from what it is a kind of |
 | `LayerPart(kind, id)` | one part as it is written |

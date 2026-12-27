@@ -16,16 +16,15 @@
 - name: LayerRelationships
   description: >-
     How the entities of this world connect. SELECT THIS for "what leads from a payment to an account", "how do these realms
-    join up", "where do these records come from". One row per relationship: the types at its ends, what it means, the realm
-    that declares it, and the `producers` that fetch it, none where its records are only stored. One that starts at the user is how
-    a world comes by those records in the first place.
+    join up". One row per relationship: the types at its ends, what it means and the realm that declares it. One that starts
+    at the user is how a world comes by those records in the first place.
   params:
     system: { type: boolean, default: false, description: "Whether to give those that lead to the host's own types too." }
   cypher: |
     MATCH (me:AssistantUser)-[:HAS_CONFIG]->(t:ConfigType) WHERE $system OR NOT t.system
     WITH collect(t.name) AS listed
     MATCH (me:AssistantUser)-[:HAS_CONFIG]->(r:ConfigRelationship) WHERE r.to IN listed
-    RETURN r.key AS key, r.from AS from, r.name AS name, r.to AS to, r.description AS description, r.realm AS realm, r.producers AS producers
+    RETURN r.key AS key, r.from AS from, r.name AS name, r.to AS to, r.description AS description, r.realm AS realm
     ORDER BY key
 
 - name: LayerParts
