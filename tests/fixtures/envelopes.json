@@ -2984,10 +2984,7 @@
     "name": "HOLDS",
     "to": "Duty",
     "description": "The DUTIES an agent holds \u2014 conditions it keeps true, each checked on a schedule against a view whose rows are the violations \u2014 with how the last check went.",
-    "realm": "world",
-    "producers": [
-     "agentModelDuties"
-    ]
+    "realm": "world"
    },
    {
     "key": "(Agent)-[:HOLDS]->(Routine)",
@@ -2995,10 +2992,7 @@
     "name": "HOLDS",
     "to": "Routine",
     "description": "The ROUTINES an agent holds \u2014 TypeScript actions that run on a schedule or when a signal arrives.",
-    "realm": "world",
-    "producers": [
-     "agentModelRoutines"
-    ]
+    "realm": "world"
    },
    {
     "key": "(Agent)-[:READ]->(Metric)",
@@ -3006,10 +3000,7 @@
     "name": "READ",
     "to": "Metric",
     "description": "The agent that took a metric reading.",
-    "realm": "world",
-    "producers": [
-     "agentModelAgentsNamed"
-    ]
+    "realm": "world"
    },
    {
     "key": "(AssistantUser)-[:CAN_PLAN]->(PlanAction)",
@@ -3017,10 +3008,7 @@
     "name": "CAN_PLAN",
     "to": "PlanAction",
     "description": "The ACTIONS the planner can chain in this world: each a typed step with what it needs and what it establishes, the realm that shipped it, and whether it uses a model or changes anything. Answers \"how many actions does this world have?\" and \"which actions write?\".",
-    "realm": "world",
-    "producers": [
-     "planModelActions"
-    ]
+    "realm": "world"
    },
    {
     "key": "(AssistantUser)-[:HAS_AGENT]->(Agent)",
@@ -3028,10 +3016,7 @@
     "name": "HAS_AGENT",
     "to": "Agent",
     "description": "The AGENTS in this world, each with a job, its stage (off / observing / on), its signed version, and who answers for it. Answers \"which agents do I have?\", \"who is on duty?\".",
-    "realm": "world",
-    "producers": [
-     "agentModelAgents"
-    ]
+    "realm": "world"
    },
    {
     "key": "(AssistantUser)-[:HAS_CONFIG]->(ConfigAction)",
@@ -3039,10 +3024,7 @@
     "name": "HAS_CONFIG",
     "to": "ConfigAction",
     "description": "The world's ACTIONS/HANDLERS \u2014 TypeScript programs that run on a cron schedule or react to a signal. One row per action: its trigger, schedule, whether it is active, and whether it may make changes. Answers \"what handlers/automations do I have?\", \"what runs on a schedule?\", \"which handlers are disabled?\".",
-    "realm": "world",
-    "producers": [
-     "configActions"
-    ]
+    "realm": "world"
    },
    {
     "key": "(AssistantUser)-[:HAS_CONFIG]->(ConfigApi)",
@@ -3050,10 +3032,7 @@
     "name": "HAS_CONFIG",
     "to": "ConfigApi",
     "description": "The integrations that LOADED \u2014 one row per API, with its type and how it\nauthenticates. Names only, never a secret value. The mirror of\nConfigSkippedApi, which reports the ones that did not.",
-    "realm": "world",
-    "producers": [
-     "configApis"
-    ]
+    "realm": "world"
    },
    {
     "key": "(AssistantUser)-[:HAS_CONFIG]->(ConfigApp)",
@@ -3061,10 +3040,7 @@
     "name": "HAS_CONFIG",
     "to": "ConfigApp",
     "description": "The world's APPS \u2014 the HTML pages this world serves, shipped by a realm, by the world\ntemplate, or built by the user. One row per app: its name, what it does, which scope\nships it, and the URL it opens at. Answers \"what apps do I have?\", \"is there an app\nfor X?\".",
-    "realm": "world",
-    "producers": [
-     "configApps"
-    ]
+    "realm": "world"
    },
    {
     "key": "(AssistantUser)-[:HAS_CONFIG]->(ConfigAppChange)",
@@ -3072,10 +3048,7 @@
     "name": "HAS_CONFIG",
     "to": "ConfigAppChange",
     "description": "What happened to this world's apps, newest first: each save, copy, chat build,\nREST write, delete and restore, with the git commit holding the result. Answers\n\"what changed in my apps this week\", \"who rewrote this app\", and \"which version\ndo I restore\" \u2014 `commit` is what a restore names.",
-    "realm": "world",
-    "producers": [
-     "configAppChanges"
-    ]
+    "realm": "world"
    },
    {
     "key": "(AssistantUser)-[:HAS_CONFIG]->(ConfigCronJob)",
@@ -3083,10 +3056,7 @@
     "name": "HAS_CONFIG",
     "to": "ConfigCronJob",
     "description": "The scheduled jobs REGISTERED on the platform scheduler right now \u2014 actions, view\nwatches and realm schedules alike. Distinct from ConfigAction.schedule, which\nis what an action DECLARES: a declared schedule with no job here has not been\nregistered, and will never fire.",
-    "realm": "world",
-    "producers": [
-     "configCronJobs"
-    ]
+    "realm": "world"
    },
    {
     "key": "(AssistantUser)-[:HAS_CONFIG]->(ConfigDeclaredSignal)",
@@ -3094,10 +3064,7 @@
     "name": "HAS_CONFIG",
     "to": "ConfigDeclaredSignal",
     "description": "Event types the installed realms DECLARE, and how each is delivered (webhook,\npoll, or both). The counterpart to ConfigSignalType, which reports only what\nhas ARRIVED: a declared type with no arrivals usually means its webhook was\nnever wired. Answers \"what could reach me?\" and \"which of my realms'\nevents have never fired?\".",
-    "realm": "world",
-    "producers": [
-     "configDeclaredSignals"
-    ]
+    "realm": "world"
    },
    {
     "key": "(AssistantUser)-[:HAS_CONFIG]->(ConfigFact)",
@@ -3105,10 +3072,7 @@
     "name": "HAS_CONFIG",
     "to": "ConfigFact",
     "description": "Typed answers about the running server \u2014 the graph engine and store, the version,\nBolt (on/off, ports, TLS), the MCP doors, the model each LLM role uses, the\nembedding model and its dimensions, and YOUR world directory. One row per fact,\nkeyed like 'graph.engine'. Server paths are shown to administrators only. Answers\n\"what engine are we on?\", \"where is my world?\", \"which embedding model?\".",
-    "realm": "world",
-    "producers": [
-     "configFacts"
-    ]
+    "realm": "world"
    },
    {
     "key": "(AssistantUser)-[:HAS_CONFIG]->(ConfigFocus)",
@@ -3116,10 +3080,7 @@
     "name": "HAS_CONFIG",
     "to": "ConfigFocus",
     "description": "The world's FOCUSES \u2014 named scopings of the chat surface: which realms' skills are\nvisible, and which persona answers. Answers \"what focuses do I have?\" and\n\"which realms does focus X show?\".",
-    "realm": "world",
-    "producers": [
-     "configFocuses"
-    ]
+    "realm": "world"
    },
    {
     "key": "(AssistantUser)-[:HAS_CONFIG]->(ConfigLlmRole)",
@@ -3127,10 +3088,7 @@
     "name": "HAS_CONFIG",
     "to": "ConfigLlmRole",
     "description": "The world's LLM role\u2192model mappings (Settings \u2192 LLM Roles). One row per configured role. Answers \"which model does role X use?\". Empty when everything inherits the deployment defaults.",
-    "realm": "world",
-    "producers": [
-     "configLlmRoles"
-    ]
+    "realm": "world"
    },
    {
     "key": "(AssistantUser)-[:HAS_CONFIG]->(ConfigMcpAccess)",
@@ -3138,10 +3096,7 @@
     "name": "HAS_CONFIG",
     "to": "ConfigMcpAccess",
     "description": "Whether a coding agent has ever CONNECTED to this world over MCP, and when. One row, always. Answers \"has anything actually used the MCP server?\", \"when did an agent last connect?\". Registering a server writes a line in a client's config; only a completed handshake proves it works, and this reports the second. everConnected false means nothing ever has; absent means this deployment cannot tell.",
-    "realm": "world",
-    "producers": [
-     "configMcpAccess"
-    ]
+    "realm": "world"
    },
    {
     "key": "(AssistantUser)-[:HAS_CONFIG]->(ConfigMcpClient)",
@@ -3149,10 +3104,7 @@
     "name": "HAS_CONFIG",
     "to": "ConfigMcpClient",
     "description": "The MCP clients that have connected, by the name each SENT AT HANDSHAKE \u2014 'claude-code', 'cursor', and so on. Answers \"which agent has used this appliance?\". Self-declared and unverified: report it, never gate on it. Empty means none has connected, or none named itself.",
-    "realm": "world",
-    "producers": [
-     "configMcpClients"
-    ]
+    "realm": "world"
    },
    {
     "key": "(AssistantUser)-[:HAS_CONFIG]->(ConfigMcpDoor)",
@@ -3160,10 +3112,7 @@
     "name": "HAS_CONFIG",
     "to": "ConfigMcpDoor",
     "description": "The MCP DOORS this appliance serves and whether each has been reached \u2014 'code' (what a coding agent is wired to) and 'chat' (what an assistant client uses). Answers \"has a CODING AGENT connected, as opposed to anything at all?\", \"is the code door even turned on?\". A door with enabled false is not served here, so its never-connected is a configuration answer, not a user one.",
-    "realm": "world",
-    "producers": [
-     "configMcpDoors"
-    ]
+    "realm": "world"
    },
    {
     "key": "(AssistantUser)-[:HAS_CONFIG]->(ConfigMetric)",
@@ -3171,10 +3120,7 @@
     "name": "HAS_CONFIG",
     "to": "ConfigMetric",
     "description": "The METRICS declared in this world's notebooks \u2014 each a 0 to 1 reading with a kind (feeling, assessment, measure), what 0 and 1 mean, and which end is good.",
-    "realm": "world",
-    "producers": [
-     "configMetrics"
-    ]
+    "realm": "world"
    },
    {
     "key": "(AssistantUser)-[:HAS_CONFIG]->(ConfigParameter)",
@@ -3182,10 +3128,7 @@
     "name": "HAS_CONFIG",
     "to": "ConfigParameter",
     "description": "The schema of this world: what its types have, what leads from one to another, and what can be called.",
-    "realm": "world",
-    "producers": [
-     "schemaParameterByOwnerKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(AssistantUser)-[:HAS_CONFIG]->(ConfigPersonality)",
@@ -3193,10 +3136,7 @@
     "name": "HAS_CONFIG",
     "to": "ConfigPersonality",
     "description": "The personas this world can answer as \u2014 the slugs ConfigFocus refers to. Answers\n\"who can the assistant be?\".",
-    "realm": "world",
-    "producers": [
-     "configPersonalities"
-    ]
+    "realm": "world"
    },
    {
     "key": "(AssistantUser)-[:HAS_CONFIG]->(ConfigProblem)",
@@ -3204,10 +3144,7 @@
     "name": "HAS_CONFIG",
     "to": "ConfigProblem",
     "description": "What FAILED to load in this world \u2014 a realm that would not parse, an unreadable\nskill, a bad spec \u2014 with where it was detected, what went wrong, and the hint\nfor fixing it. Answers \"what is broken?\", which was previously answerable\nonly by reading the server log. Empty means everything loaded.",
-    "realm": "world",
-    "producers": [
-     "configProblems"
-    ]
+    "realm": "world"
    },
    {
     "key": "(AssistantUser)-[:HAS_CONFIG]->(ConfigProducer)",
@@ -3215,10 +3152,7 @@
     "name": "HAS_CONFIG",
     "to": "ConfigProducer",
     "description": "What fetches data for a virtual type, and on what cache policy \u2014 the machinery\nbehind every virtual join, which was itself invisible to virtual Cypher. Answers\n\"which producer backs this edge\", \"what is cached and for how long\", and \"which\nrealm brought this\".",
-    "realm": "world",
-    "producers": [
-     "configProducers"
-    ]
+    "realm": "world"
    },
    {
     "key": "(AssistantUser)-[:HAS_CONFIG]->(ConfigProperty)",
@@ -3226,10 +3160,7 @@
     "name": "HAS_CONFIG",
     "to": "ConfigProperty",
     "description": "The schema of this world: what its types have, what leads from one to another, and what can be called.",
-    "realm": "world",
-    "producers": [
-     "schemaPropertyByOwnerKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(AssistantUser)-[:HAS_CONFIG]->(ConfigRelationship)",
@@ -3237,10 +3168,7 @@
     "name": "HAS_CONFIG",
     "to": "ConfigRelationship",
     "description": "The schema of this world: what its types have, what leads from one to another, and what can be called.",
-    "realm": "world",
-    "producers": [
-     "schemaRelationshipByOwnerKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(AssistantUser)-[:HAS_CONFIG]->(ConfigRule)",
@@ -3248,10 +3176,7 @@
     "name": "HAS_CONFIG",
     "to": "ConfigRule",
     "description": "The RULES this world's realms declare, in every language, each with its text, what it reads and whether it can run. Answers \"what rules do I have?\", \"which can refuse a change?\" and \"which cannot run, and why?\".",
-    "realm": "world",
-    "producers": [
-     "configRules"
-    ]
+    "realm": "world"
    },
    {
     "key": "(AssistantUser)-[:HAS_CONFIG]->(ConfigRun)",
@@ -3259,10 +3184,7 @@
     "name": "HAS_CONFIG",
     "to": "ConfigRun",
     "description": "What code-mode ACTUALLY ran, newest first: status, exit code, duration, and the\n`gateway.*` calls the source made. ConfigCronJob says a job is registered and\nConfigAction says one is declared \u2014 this is the only thing that says anything\nexecuted. Answers \"did it run\", \"did it fail\", and \"what has been calling\ngateway.github.*\".",
-    "realm": "world",
-    "producers": [
-     "configRuns"
-    ]
+    "realm": "world"
    },
    {
     "key": "(AssistantUser)-[:HAS_CONFIG]->(ConfigSetting)",
@@ -3270,10 +3192,7 @@
     "name": "HAS_CONFIG",
     "to": "ConfigSetting",
     "description": "Every property of the server's configuration in effect \u2014 one row per key, with the\nvalue, the property source that supplied it (a config file, an environment variable,\na system property) and the file and line. Secrets read '******' with `redacted` true.\nAdministrators only; anyone else gets no rows. Answers \"what is graph.bolt.port set\nto, and by what?\" and \"what has an environment variable overridden?\".",
-    "realm": "world",
-    "producers": [
-     "configSettings"
-    ]
+    "realm": "world"
    },
    {
     "key": "(AssistantUser)-[:HAS_CONFIG]->(ConfigSignalType)",
@@ -3281,10 +3200,7 @@
     "name": "HAS_CONFIG",
     "to": "ConfigSignalType",
     "description": "The SIGNAL TYPES this world actually receives \u2014 every event on record, with how\nmany arrived recently, when the last one did, and the fields it carries. The\ncounterpart to ConfigAction: that says what reacts, this says what COULD be\nreacted to. Answers \"what does my world notice?\", and \u2014 joined against\nConfigAction \u2014 \"what happens here that nothing handles?\".",
-    "realm": "world",
-    "producers": [
-     "configSignalTypes"
-    ]
+    "realm": "world"
    },
    {
     "key": "(AssistantUser)-[:HAS_CONFIG]->(ConfigSkill)",
@@ -3292,10 +3208,7 @@
     "name": "HAS_CONFIG",
     "to": "ConfigSkill",
     "description": "The user's installed skills (guided workflows) \u2014 one row per skill with its name and description. Answers \"what skills do I have?\".",
-    "realm": "world",
-    "producers": [
-     "configSkills"
-    ]
+    "realm": "world"
    },
    {
     "key": "(AssistantUser)-[:HAS_CONFIG]->(ConfigSkippedApi)",
@@ -3303,10 +3216,7 @@
     "name": "HAS_CONFIG",
     "to": "ConfigSkippedApi",
     "description": "APIs that FAILED to load \u2014 usually a missing key \u2014 with the exact secret that would unlock each. Answers \"what integrations are inert?\", \"what keys am I missing?\", \"what would setting key X unlock?\". Empty means every declared API loaded.",
-    "realm": "world",
-    "producers": [
-     "configSkippedApis"
-    ]
+    "realm": "world"
    },
    {
     "key": "(AssistantUser)-[:HAS_CONFIG]->(ConfigTour)",
@@ -3314,10 +3224,7 @@
     "name": "HAS_CONFIG",
     "to": "ConfigTour",
     "description": "The guided walks this world offers \u2014 shipped with it, brought by a realm, or\nimported by this user. `source` names the realm that shipped one, so \"what does\nthis realm teach?\" is a join rather than a directory listing.",
-    "realm": "world",
-    "producers": [
-     "configTours"
-    ]
+    "realm": "world"
    },
    {
     "key": "(AssistantUser)-[:HAS_CONFIG]->(ConfigType)",
@@ -3325,10 +3232,7 @@
     "name": "HAS_CONFIG",
     "to": "ConfigType",
     "description": "The DOMAIN TYPES this world knows \u2014 every label the schema carries, with its\ndescription and whether rows may be created for it. Answers \"what can I ask\nabout?\" without reading the whole schema snapshot.",
-    "realm": "world",
-    "producers": [
-     "configTypes"
-    ]
+    "realm": "world"
    },
    {
     "key": "(AssistantUser)-[:HAS_CONFIG]->(ConfigVerb)",
@@ -3336,10 +3240,7 @@
     "name": "HAS_CONFIG",
     "to": "ConfigVerb",
     "description": "The typed gateway methods an action or app can CALL \u2014 one row per verb, with the\nrealm that provides it, its parameters and what it returns. Answers \"what can\nan agent do here?\" and \"which realm provides X?\".",
-    "realm": "world",
-    "producers": [
-     "configVerbs"
-    ]
+    "realm": "world"
    },
    {
     "key": "(AssistantUser)-[:HAS_CONFIG]->(ConfigVersion)",
@@ -3347,10 +3248,7 @@
     "name": "HAS_CONFIG",
     "to": "ConfigVersion",
     "description": "Version information for the running system \u2014 the appliance build, the graph\ndatabase and its edition, and the JVM. Answers \"what am I running?\" without\na shell on the host.",
-    "realm": "world",
-    "producers": [
-     "configVersions"
-    ]
+    "realm": "world"
    },
    {
     "key": "(AssistantUser)-[:HAS_CONFIG]->(ConfigView)",
@@ -3358,10 +3256,7 @@
     "name": "HAS_CONFIG",
     "to": "ConfigView",
     "description": "The world's SAVED VIEWS \u2014 the curated read surface. One row per view: its name (the label you MATCH to run it), description, output label, and parameter schema. Answers \"what views/saved queries do I have?\" without running any of them.",
-    "realm": "world",
-    "producers": [
-     "configViews"
-    ]
+    "realm": "world"
    },
    {
     "key": "(AssistantUser)-[:HAS_CONFIG]->(ConfigWatch)",
@@ -3369,10 +3264,7 @@
     "name": "HAS_CONFIG",
     "to": "ConfigWatch",
     "description": "The world's WATCHES \u2014 saved questions re-run on a schedule, diffed, and (when a\ndelivery channel is set) published as a signal when the answer moves. One row\nper watch: what it watches, its cron, its channel, and whether it is enabled.\nAnswers \"what am I watching?\" and \"which watches publish nothing?\".",
-    "realm": "world",
-    "producers": [
-     "configWatches"
-    ]
+    "realm": "world"
    },
    {
     "key": "(AssistantUser)-[:HAS_CONFIG]->(ConfigWatchRun)",
@@ -3380,10 +3272,7 @@
     "name": "HAS_CONFIG",
     "to": "ConfigWatchRun",
     "description": "A watch's RECEIPTS \u2014 one row per run: when it woke, whether it completed, how many\nchanges it found, and whether the change was published as a signal. Answers\n\"which watches have never fired?\" and \"did anything react?\".",
-    "realm": "world",
-    "producers": [
-     "configWatchRuns"
-    ]
+    "realm": "world"
    },
    {
     "key": "(AssistantUser)-[:HAS_CONFIG]->(SpecChange)",
@@ -3391,10 +3280,7 @@
     "name": "HAS_CONFIG",
     "to": "SpecChange",
     "description": "What this world's realms were asked for, and the documents and plans that say so.",
-    "realm": "world",
-    "producers": [
-     "specChangeByAnchorKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(AssistantUser)-[:HAS_CONFIG]->(SpecConstraint)",
@@ -3402,10 +3288,7 @@
     "name": "HAS_CONFIG",
     "to": "SpecConstraint",
     "description": "What this world's realms were asked for, and the documents and plans that say so.",
-    "realm": "world",
-    "producers": [
-     "specConstraintByAnchorKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(AssistantUser)-[:HAS_CONFIG]->(SpecCriterion)",
@@ -3413,10 +3296,7 @@
     "name": "HAS_CONFIG",
     "to": "SpecCriterion",
     "description": "What this world's realms were asked for, and the documents and plans that say so.",
-    "realm": "world",
-    "producers": [
-     "specCriterionByAnchorKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(AssistantUser)-[:HAS_CONFIG]->(SpecDecision)",
@@ -3424,10 +3304,7 @@
     "name": "HAS_CONFIG",
     "to": "SpecDecision",
     "description": "What this world's realms were asked for, and the documents and plans that say so.",
-    "realm": "world",
-    "producers": [
-     "specDecisionByAnchorKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(AssistantUser)-[:HAS_CONFIG]->(SpecDocument)",
@@ -3435,10 +3312,7 @@
     "name": "HAS_CONFIG",
     "to": "SpecDocument",
     "description": "What this world's realms were asked for, and the documents and plans that say so.",
-    "realm": "world",
-    "producers": [
-     "specDocumentByAnchorKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(AssistantUser)-[:HAS_CONFIG]->(SpecExample)",
@@ -3446,10 +3320,7 @@
     "name": "HAS_CONFIG",
     "to": "SpecExample",
     "description": "What this world's realms were asked for, and the documents and plans that say so.",
-    "realm": "world",
-    "producers": [
-     "specExampleByAnchorKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(AssistantUser)-[:HAS_CONFIG]->(SpecOutcome)",
@@ -3457,10 +3328,7 @@
     "name": "HAS_CONFIG",
     "to": "SpecOutcome",
     "description": "What this world's realms were asked for, and the documents and plans that say so.",
-    "realm": "world",
-    "producers": [
-     "specOutcomeByAnchorKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(AssistantUser)-[:HAS_CONFIG]->(SpecProposal)",
@@ -3468,10 +3336,7 @@
     "name": "HAS_CONFIG",
     "to": "SpecProposal",
     "description": "What this world's realms were asked for, and the documents and plans that say so.",
-    "realm": "world",
-    "producers": [
-     "specProposalByAnchorKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(AssistantUser)-[:HAS_CONFIG]->(SpecQuestion)",
@@ -3479,10 +3344,7 @@
     "name": "HAS_CONFIG",
     "to": "SpecQuestion",
     "description": "What this world's realms were asked for, and the documents and plans that say so.",
-    "realm": "world",
-    "producers": [
-     "specQuestionByAnchorKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(AssistantUser)-[:HAS_CONFIG]->(SpecSection)",
@@ -3490,10 +3352,7 @@
     "name": "HAS_CONFIG",
     "to": "SpecSection",
     "description": "What this world's realms were asked for, and the documents and plans that say so.",
-    "realm": "world",
-    "producers": [
-     "specSectionByAnchorKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(AssistantUser)-[:HAS_CONFIG]->(SpecStatement)",
@@ -3501,10 +3360,7 @@
     "name": "HAS_CONFIG",
     "to": "SpecStatement",
     "description": "What this world's realms were asked for, and the documents and plans that say so.",
-    "realm": "world",
-    "producers": [
-     "specStatementByAnchorKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(AssistantUser)-[:HAS_CONFIG]->(SpecTask)",
@@ -3512,10 +3368,7 @@
     "name": "HAS_CONFIG",
     "to": "SpecTask",
     "description": "What this world's realms were asked for, and the documents and plans that say so.",
-    "realm": "world",
-    "producers": [
-     "specTaskByAnchorKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(AssistantUser)-[:HAS_DECISION]->(Decision)",
@@ -3523,10 +3376,7 @@
     "name": "HAS_DECISION",
     "to": "Decision",
     "description": "The Team's DECISIONS in this world, each with who decided it, when, and in which Thread. Every agent reads the same ones; they are not anyone's memory.",
-    "realm": "world",
-    "producers": [
-     "agentModelDecisions"
-    ]
+    "realm": "world"
    },
    {
     "key": "(AssistantUser)-[:HAS_GOAL]->(PlanGoal)",
@@ -3534,10 +3384,7 @@
     "name": "HAS_GOAL",
     "to": "PlanGoal",
     "description": "The GOALS this world can be asked for: each names what must be established for it to be reached.",
-    "realm": "world",
-    "producers": [
-     "planModelGoals"
-    ]
+    "realm": "world"
    },
    {
     "key": "(AssistantUser)-[:MADE_PAYMENT]->(Payment)",
@@ -3545,10 +3392,7 @@
     "name": "MADE_PAYMENT",
     "to": "Payment",
     "description": "",
-    "realm": "payments-policy",
-    "producers": [
-     "payments"
-    ]
+    "realm": "payments-policy"
    },
    {
     "key": "(ConfigAction)-[:IMPLEMENTS]->(SpecConstraint)",
@@ -3556,10 +3400,7 @@
     "name": "IMPLEMENTS",
     "to": "SpecConstraint",
     "description": "The requirements a part of this world, a rule or a task is for.",
-    "realm": "world",
-    "producers": [
-     "specConstraintByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigAction)-[:IMPLEMENTS]->(SpecCriterion)",
@@ -3567,10 +3408,7 @@
     "name": "IMPLEMENTS",
     "to": "SpecCriterion",
     "description": "The criteria it was made for by name.",
-    "realm": "world",
-    "producers": [
-     "specCriterionByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigAction)-[:IMPLEMENTS]->(SpecDecision)",
@@ -3578,10 +3416,7 @@
     "name": "IMPLEMENTS",
     "to": "SpecDecision",
     "description": "The decisions it was made because of.",
-    "realm": "world",
-    "producers": [
-     "specDecisionByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigAction)-[:IMPLEMENTS]->(SpecOutcome)",
@@ -3589,10 +3424,7 @@
     "name": "IMPLEMENTS",
     "to": "SpecOutcome",
     "description": "The requirements a part of this world, a rule or a task is for.",
-    "realm": "world",
-    "producers": [
-     "specOutcomeByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigAction)-[:IMPLEMENTS]->(SpecQuestion)",
@@ -3600,10 +3432,7 @@
     "name": "IMPLEMENTS",
     "to": "SpecQuestion",
     "description": "The requirements a part of this world, a rule or a task is for.",
-    "realm": "world",
-    "producers": [
-     "specQuestionByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigAction)-[:IMPLEMENTS]->(SpecStatement)",
@@ -3611,10 +3440,7 @@
     "name": "IMPLEMENTS",
     "to": "SpecStatement",
     "description": "The requirements a part of this world, a rule or a task is for.",
-    "realm": "world",
-    "producers": [
-     "specStatementByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigAction)-[:READS]->(ConfigProperty)",
@@ -3622,10 +3448,7 @@
     "name": "READS",
     "to": "ConfigProperty",
     "description": "The properties it reads.",
-    "realm": "world",
-    "producers": [
-     "schemaPropertyByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigAction)-[:READS]->(ConfigRelationship)",
@@ -3633,10 +3456,7 @@
     "name": "READS",
     "to": "ConfigRelationship",
     "description": "The relationships it follows.",
-    "realm": "world",
-    "producers": [
-     "schemaRelationshipByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigAction)-[:READS]->(ConfigType)",
@@ -3644,10 +3464,7 @@
     "name": "READS",
     "to": "ConfigType",
     "description": "The types a part of this world reads.",
-    "realm": "world",
-    "producers": [
-     "configTypeByName"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigAction)-[:USES]->(ConfigView)",
@@ -3655,10 +3472,7 @@
     "name": "USES",
     "to": "ConfigView",
     "description": "The views it is written over.",
-    "realm": "world",
-    "producers": [
-     "configViewByName"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigApp)-[:IMPLEMENTS]->(SpecConstraint)",
@@ -3666,10 +3480,7 @@
     "name": "IMPLEMENTS",
     "to": "SpecConstraint",
     "description": "The requirements a part of this world, a rule or a task is for.",
-    "realm": "world",
-    "producers": [
-     "specConstraintByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigApp)-[:IMPLEMENTS]->(SpecCriterion)",
@@ -3677,10 +3488,7 @@
     "name": "IMPLEMENTS",
     "to": "SpecCriterion",
     "description": "The criteria it was made for by name.",
-    "realm": "world",
-    "producers": [
-     "specCriterionByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigApp)-[:IMPLEMENTS]->(SpecDecision)",
@@ -3688,10 +3496,7 @@
     "name": "IMPLEMENTS",
     "to": "SpecDecision",
     "description": "The decisions it was made because of.",
-    "realm": "world",
-    "producers": [
-     "specDecisionByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigApp)-[:IMPLEMENTS]->(SpecOutcome)",
@@ -3699,10 +3504,7 @@
     "name": "IMPLEMENTS",
     "to": "SpecOutcome",
     "description": "The requirements a part of this world, a rule or a task is for.",
-    "realm": "world",
-    "producers": [
-     "specOutcomeByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigApp)-[:IMPLEMENTS]->(SpecQuestion)",
@@ -3710,10 +3512,7 @@
     "name": "IMPLEMENTS",
     "to": "SpecQuestion",
     "description": "The requirements a part of this world, a rule or a task is for.",
-    "realm": "world",
-    "producers": [
-     "specQuestionByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigApp)-[:IMPLEMENTS]->(SpecStatement)",
@@ -3721,10 +3520,7 @@
     "name": "IMPLEMENTS",
     "to": "SpecStatement",
     "description": "The requirements a part of this world, a rule or a task is for.",
-    "realm": "world",
-    "producers": [
-     "specStatementByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigApp)-[:READS]->(ConfigProperty)",
@@ -3732,10 +3528,7 @@
     "name": "READS",
     "to": "ConfigProperty",
     "description": "The properties it reads.",
-    "realm": "world",
-    "producers": [
-     "schemaPropertyByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigApp)-[:READS]->(ConfigRelationship)",
@@ -3743,10 +3536,7 @@
     "name": "READS",
     "to": "ConfigRelationship",
     "description": "The relationships it follows.",
-    "realm": "world",
-    "producers": [
-     "schemaRelationshipByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigApp)-[:READS]->(ConfigType)",
@@ -3754,10 +3544,7 @@
     "name": "READS",
     "to": "ConfigType",
     "description": "The types a part of this world reads.",
-    "realm": "world",
-    "producers": [
-     "configTypeByName"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigApp)-[:USES]->(ConfigView)",
@@ -3765,10 +3552,7 @@
     "name": "USES",
     "to": "ConfigView",
     "description": "The views it is written over.",
-    "realm": "world",
-    "producers": [
-     "configViewByName"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigRelationship)-[:FETCHED_BY]->(ConfigProducer)",
@@ -3776,10 +3560,7 @@
     "name": "FETCHED_BY",
     "to": "ConfigProducer",
     "description": "What gets the records at the end of a relationship.",
-    "realm": "world",
-    "producers": [
-     "configProducerByName"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigRelationship)-[:POINTS_TO]->(ConfigType)",
@@ -3787,10 +3568,7 @@
     "name": "POINTS_TO",
     "to": "ConfigType",
     "description": "The type a relationship leads to.",
-    "realm": "world",
-    "producers": [
-     "configTypeByName"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigRule)-[:IMPLEMENTS]->(SpecConstraint)",
@@ -3798,10 +3576,7 @@
     "name": "IMPLEMENTS",
     "to": "SpecConstraint",
     "description": "The requirements a part of this world, a rule or a task is for.",
-    "realm": "world",
-    "producers": [
-     "specConstraintByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigRule)-[:IMPLEMENTS]->(SpecCriterion)",
@@ -3809,10 +3584,7 @@
     "name": "IMPLEMENTS",
     "to": "SpecCriterion",
     "description": "The criteria it was made for by name.",
-    "realm": "world",
-    "producers": [
-     "specCriterionByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigRule)-[:IMPLEMENTS]->(SpecDecision)",
@@ -3820,10 +3592,7 @@
     "name": "IMPLEMENTS",
     "to": "SpecDecision",
     "description": "The decisions it was made because of.",
-    "realm": "world",
-    "producers": [
-     "specDecisionByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigRule)-[:IMPLEMENTS]->(SpecOutcome)",
@@ -3831,10 +3600,7 @@
     "name": "IMPLEMENTS",
     "to": "SpecOutcome",
     "description": "The requirements a part of this world, a rule or a task is for.",
-    "realm": "world",
-    "producers": [
-     "specOutcomeByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigRule)-[:IMPLEMENTS]->(SpecQuestion)",
@@ -3842,10 +3608,7 @@
     "name": "IMPLEMENTS",
     "to": "SpecQuestion",
     "description": "The requirements a part of this world, a rule or a task is for.",
-    "realm": "world",
-    "producers": [
-     "specQuestionByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigRule)-[:IMPLEMENTS]->(SpecStatement)",
@@ -3853,10 +3616,7 @@
     "name": "IMPLEMENTS",
     "to": "SpecStatement",
     "description": "The requirements a part of this world, a rule or a task is for.",
-    "realm": "world",
-    "producers": [
-     "specStatementByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigRule)-[:READS]->(ConfigProperty)",
@@ -3864,10 +3624,7 @@
     "name": "READS",
     "to": "ConfigProperty",
     "description": "The properties it reads.",
-    "realm": "world",
-    "producers": [
-     "schemaPropertyByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigRule)-[:READS]->(ConfigRelationship)",
@@ -3875,10 +3632,7 @@
     "name": "READS",
     "to": "ConfigRelationship",
     "description": "The relationships it follows.",
-    "realm": "world",
-    "producers": [
-     "schemaRelationshipByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigRule)-[:READS]->(ConfigType)",
@@ -3886,10 +3640,7 @@
     "name": "READS",
     "to": "ConfigType",
     "description": "The types a part of this world reads.",
-    "realm": "world",
-    "producers": [
-     "configTypeByName"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigRule)-[:USES]->(ConfigView)",
@@ -3897,10 +3648,7 @@
     "name": "USES",
     "to": "ConfigView",
     "description": "The views it is written over.",
-    "realm": "world",
-    "producers": [
-     "configViewByName"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigSkill)-[:IMPLEMENTS]->(SpecConstraint)",
@@ -3908,10 +3656,7 @@
     "name": "IMPLEMENTS",
     "to": "SpecConstraint",
     "description": "The requirements a part of this world, a rule or a task is for.",
-    "realm": "world",
-    "producers": [
-     "specConstraintByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigSkill)-[:IMPLEMENTS]->(SpecCriterion)",
@@ -3919,10 +3664,7 @@
     "name": "IMPLEMENTS",
     "to": "SpecCriterion",
     "description": "The criteria it was made for by name.",
-    "realm": "world",
-    "producers": [
-     "specCriterionByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigSkill)-[:IMPLEMENTS]->(SpecDecision)",
@@ -3930,10 +3672,7 @@
     "name": "IMPLEMENTS",
     "to": "SpecDecision",
     "description": "The decisions it was made because of.",
-    "realm": "world",
-    "producers": [
-     "specDecisionByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigSkill)-[:IMPLEMENTS]->(SpecOutcome)",
@@ -3941,10 +3680,7 @@
     "name": "IMPLEMENTS",
     "to": "SpecOutcome",
     "description": "The requirements a part of this world, a rule or a task is for.",
-    "realm": "world",
-    "producers": [
-     "specOutcomeByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigSkill)-[:IMPLEMENTS]->(SpecQuestion)",
@@ -3952,10 +3688,7 @@
     "name": "IMPLEMENTS",
     "to": "SpecQuestion",
     "description": "The requirements a part of this world, a rule or a task is for.",
-    "realm": "world",
-    "producers": [
-     "specQuestionByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigSkill)-[:IMPLEMENTS]->(SpecStatement)",
@@ -3963,10 +3696,7 @@
     "name": "IMPLEMENTS",
     "to": "SpecStatement",
     "description": "The requirements a part of this world, a rule or a task is for.",
-    "realm": "world",
-    "producers": [
-     "specStatementByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigType)-[:EXTENDS]->(ConfigType)",
@@ -3974,10 +3704,7 @@
     "name": "EXTENDS",
     "to": "ConfigType",
     "description": "Every type above a type, near and far. What they have, it has. `parents` names the nearest.",
-    "realm": "world",
-    "producers": [
-     "configTypeByName"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigType)-[:HAS_METHOD]->(ConfigVerb)",
@@ -3985,10 +3712,7 @@
     "name": "HAS_METHOD",
     "to": "ConfigVerb",
     "description": "What can be called on a record of a type.",
-    "realm": "world",
-    "producers": [
-     "configVerbByNamespace"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigType)-[:HAS_PROPERTY]->(ConfigProperty)",
@@ -3996,10 +3720,7 @@
     "name": "HAS_PROPERTY",
     "to": "ConfigProperty",
     "description": "The properties a type declares.",
-    "realm": "world",
-    "producers": [
-     "schemaPropertyByType"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigType)-[:HAS_RELATIONSHIP]->(ConfigRelationship)",
@@ -4007,10 +3728,7 @@
     "name": "HAS_RELATIONSHIP",
     "to": "ConfigRelationship",
     "description": "The relationships that start at a type.",
-    "realm": "world",
-    "producers": [
-     "schemaRelationshipByFrom"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigType)-[:IMPLEMENTS]->(SpecConstraint)",
@@ -4018,10 +3736,7 @@
     "name": "IMPLEMENTS",
     "to": "SpecConstraint",
     "description": "The requirements a part of this world, a rule or a task is for.",
-    "realm": "world",
-    "producers": [
-     "specConstraintByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigType)-[:IMPLEMENTS]->(SpecCriterion)",
@@ -4029,10 +3744,7 @@
     "name": "IMPLEMENTS",
     "to": "SpecCriterion",
     "description": "The criteria it was made for by name.",
-    "realm": "world",
-    "producers": [
-     "specCriterionByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigType)-[:IMPLEMENTS]->(SpecDecision)",
@@ -4040,10 +3752,7 @@
     "name": "IMPLEMENTS",
     "to": "SpecDecision",
     "description": "The decisions it was made because of.",
-    "realm": "world",
-    "producers": [
-     "specDecisionByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigType)-[:IMPLEMENTS]->(SpecOutcome)",
@@ -4051,10 +3760,7 @@
     "name": "IMPLEMENTS",
     "to": "SpecOutcome",
     "description": "The requirements a part of this world, a rule or a task is for.",
-    "realm": "world",
-    "producers": [
-     "specOutcomeByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigType)-[:IMPLEMENTS]->(SpecQuestion)",
@@ -4062,10 +3768,7 @@
     "name": "IMPLEMENTS",
     "to": "SpecQuestion",
     "description": "The requirements a part of this world, a rule or a task is for.",
-    "realm": "world",
-    "producers": [
-     "specQuestionByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigType)-[:IMPLEMENTS]->(SpecStatement)",
@@ -4073,10 +3776,7 @@
     "name": "IMPLEMENTS",
     "to": "SpecStatement",
     "description": "The requirements a part of this world, a rule or a task is for.",
-    "realm": "world",
-    "producers": [
-     "specStatementByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigVerb)-[:HAS_PARAMETER]->(ConfigParameter)",
@@ -4084,10 +3784,7 @@
     "name": "HAS_PARAMETER",
     "to": "ConfigParameter",
     "description": "What a method is given.",
-    "realm": "world",
-    "producers": [
-     "schemaParameterByMethod"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigVerb)-[:IMPLEMENTS]->(SpecConstraint)",
@@ -4095,10 +3792,7 @@
     "name": "IMPLEMENTS",
     "to": "SpecConstraint",
     "description": "The requirements a part of this world, a rule or a task is for.",
-    "realm": "world",
-    "producers": [
-     "specConstraintByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigVerb)-[:IMPLEMENTS]->(SpecCriterion)",
@@ -4106,10 +3800,7 @@
     "name": "IMPLEMENTS",
     "to": "SpecCriterion",
     "description": "The criteria it was made for by name.",
-    "realm": "world",
-    "producers": [
-     "specCriterionByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigVerb)-[:IMPLEMENTS]->(SpecDecision)",
@@ -4117,10 +3808,7 @@
     "name": "IMPLEMENTS",
     "to": "SpecDecision",
     "description": "The decisions it was made because of.",
-    "realm": "world",
-    "producers": [
-     "specDecisionByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigVerb)-[:IMPLEMENTS]->(SpecOutcome)",
@@ -4128,10 +3816,7 @@
     "name": "IMPLEMENTS",
     "to": "SpecOutcome",
     "description": "The requirements a part of this world, a rule or a task is for.",
-    "realm": "world",
-    "producers": [
-     "specOutcomeByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigVerb)-[:IMPLEMENTS]->(SpecQuestion)",
@@ -4139,10 +3824,7 @@
     "name": "IMPLEMENTS",
     "to": "SpecQuestion",
     "description": "The requirements a part of this world, a rule or a task is for.",
-    "realm": "world",
-    "producers": [
-     "specQuestionByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigVerb)-[:IMPLEMENTS]->(SpecStatement)",
@@ -4150,10 +3832,7 @@
     "name": "IMPLEMENTS",
     "to": "SpecStatement",
     "description": "The requirements a part of this world, a rule or a task is for.",
-    "realm": "world",
-    "producers": [
-     "specStatementByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigVerb)-[:READS]->(ConfigProperty)",
@@ -4161,10 +3840,7 @@
     "name": "READS",
     "to": "ConfigProperty",
     "description": "The properties it reads.",
-    "realm": "world",
-    "producers": [
-     "schemaPropertyByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigVerb)-[:READS]->(ConfigRelationship)",
@@ -4172,10 +3848,7 @@
     "name": "READS",
     "to": "ConfigRelationship",
     "description": "The relationships it follows.",
-    "realm": "world",
-    "producers": [
-     "schemaRelationshipByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigVerb)-[:READS]->(ConfigType)",
@@ -4183,10 +3856,7 @@
     "name": "READS",
     "to": "ConfigType",
     "description": "The types a part of this world reads.",
-    "realm": "world",
-    "producers": [
-     "configTypeByName"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigVerb)-[:RETURNS]->(ConfigType)",
@@ -4194,10 +3864,7 @@
     "name": "RETURNS",
     "to": "ConfigType",
     "description": "The types a method's result is made of.",
-    "realm": "world",
-    "producers": [
-     "configTypeByName"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigVerb)-[:USES]->(ConfigView)",
@@ -4205,10 +3872,7 @@
     "name": "USES",
     "to": "ConfigView",
     "description": "The views it is written over.",
-    "realm": "world",
-    "producers": [
-     "configViewByName"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigView)-[:IMPLEMENTS]->(SpecConstraint)",
@@ -4216,10 +3880,7 @@
     "name": "IMPLEMENTS",
     "to": "SpecConstraint",
     "description": "The requirements a part of this world, a rule or a task is for.",
-    "realm": "world",
-    "producers": [
-     "specConstraintByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigView)-[:IMPLEMENTS]->(SpecCriterion)",
@@ -4227,10 +3888,7 @@
     "name": "IMPLEMENTS",
     "to": "SpecCriterion",
     "description": "The criteria it was made for by name.",
-    "realm": "world",
-    "producers": [
-     "specCriterionByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigView)-[:IMPLEMENTS]->(SpecDecision)",
@@ -4238,10 +3896,7 @@
     "name": "IMPLEMENTS",
     "to": "SpecDecision",
     "description": "The decisions it was made because of.",
-    "realm": "world",
-    "producers": [
-     "specDecisionByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigView)-[:IMPLEMENTS]->(SpecOutcome)",
@@ -4249,10 +3904,7 @@
     "name": "IMPLEMENTS",
     "to": "SpecOutcome",
     "description": "The requirements a part of this world, a rule or a task is for.",
-    "realm": "world",
-    "producers": [
-     "specOutcomeByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigView)-[:IMPLEMENTS]->(SpecQuestion)",
@@ -4260,10 +3912,7 @@
     "name": "IMPLEMENTS",
     "to": "SpecQuestion",
     "description": "The requirements a part of this world, a rule or a task is for.",
-    "realm": "world",
-    "producers": [
-     "specQuestionByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigView)-[:IMPLEMENTS]->(SpecStatement)",
@@ -4271,10 +3920,7 @@
     "name": "IMPLEMENTS",
     "to": "SpecStatement",
     "description": "The requirements a part of this world, a rule or a task is for.",
-    "realm": "world",
-    "producers": [
-     "specStatementByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigView)-[:READS]->(ConfigProperty)",
@@ -4282,10 +3928,7 @@
     "name": "READS",
     "to": "ConfigProperty",
     "description": "The properties it reads.",
-    "realm": "world",
-    "producers": [
-     "schemaPropertyByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigView)-[:READS]->(ConfigRelationship)",
@@ -4293,10 +3936,7 @@
     "name": "READS",
     "to": "ConfigRelationship",
     "description": "The relationships it follows.",
-    "realm": "world",
-    "producers": [
-     "schemaRelationshipByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigView)-[:READS]->(ConfigType)",
@@ -4304,10 +3944,7 @@
     "name": "READS",
     "to": "ConfigType",
     "description": "The types a part of this world reads.",
-    "realm": "world",
-    "producers": [
-     "configTypeByName"
-    ]
+    "realm": "world"
    },
    {
     "key": "(ConfigView)-[:USES]->(ConfigView)",
@@ -4315,10 +3952,7 @@
     "name": "USES",
     "to": "ConfigView",
     "description": "The views it is written over.",
-    "realm": "world",
-    "producers": [
-     "configViewByName"
-    ]
+    "realm": "world"
    },
    {
     "key": "(FileHistory)-[:TOUCHED]->(FileTouch)",
@@ -4326,10 +3960,7 @@
     "name": "TOUCHED",
     "to": "FileTouch",
     "description": "What touched one file: the commits that changed it and every Receipt whose call named it, with its run, its request, who asked and who approved. At least these: a call that named the file some other way is not found.",
-    "realm": "world",
-    "producers": [
-     "agentModelFileTouches"
-    ]
+    "realm": "world"
    },
    {
     "key": "(Metric)-[:ABOUT]->(Agent)",
@@ -4337,10 +3968,7 @@
     "name": "ABOUT",
     "to": "Agent",
     "description": "The agent an agent-scoped reading is about: its own feeling or confidence.",
-    "realm": "world",
-    "producers": [
-     "agentModelAgentsNamed"
-    ]
+    "realm": "world"
    },
    {
     "key": "(Metric)-[:OF]->(ConfigMetric)",
@@ -4348,10 +3976,7 @@
     "name": "OF",
     "to": "ConfigMetric",
     "description": "The declaration a metric reading is of: its kind, poles and which end is good.",
-    "realm": "world",
-    "producers": [
-     "configMetricsByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(Payment)-[:FROM]->(Account)",
@@ -4359,10 +3984,7 @@
     "name": "FROM",
     "to": "Account",
     "description": "",
-    "realm": "payments-policy",
-    "producers": [
-     "accounts"
-    ]
+    "realm": "payments-policy"
    },
    {
     "key": "(PlanAction)-[:ESTABLISHES]->(PlanCondition)",
@@ -4370,10 +3992,7 @@
     "name": "ESTABLISHES",
     "to": "PlanCondition",
     "description": "What an action ESTABLISHES when it has run: the type it produces and any condition it makes true. Answers \"what can produce this?\".",
-    "realm": "world",
-    "producers": [
-     "planModelEstablishes"
-    ]
+    "realm": "world"
    },
    {
     "key": "(PlanAction)-[:NEEDS]->(PlanCondition)",
@@ -4381,10 +4000,7 @@
     "name": "NEEDS",
     "to": "PlanCondition",
     "description": "What an action NEEDS before it can run: the types it reads and the conditions that must already hold.",
-    "realm": "world",
-    "producers": [
-     "planModelNeeds"
-    ]
+    "realm": "world"
    },
    {
     "key": "(PlanGoal)-[:WANTS]->(PlanCondition)",
@@ -4392,10 +4008,7 @@
     "name": "WANTS",
     "to": "PlanCondition",
     "description": "What a goal WANTS established. A goal that wants something no action establishes cannot be planned for.",
-    "realm": "world",
-    "producers": [
-     "planModelWants"
-    ]
+    "realm": "world"
    },
    {
     "key": "(RealmCatalog)-[:LISTS]->(Realm)",
@@ -4403,10 +4016,7 @@
     "name": "LISTS",
     "to": "Realm",
     "description": "Every realm this world can name \u2014 installed ones and the directory's offerings \u2014\nwith metadata, `installed`, and `latestVersion`. MATCH (r:Realm) bare; the engine\nsupplies the door. Answers \"what realms are installed?\", \"what could I install?\",\n\"is there a realm for X?\", \"what has an update?\".",
-    "realm": "world",
-    "producers": [
-     "realms"
-    ]
+    "realm": "world"
    },
    {
     "key": "(RuleCheck)-[:RAN]->(ConfigRule)",
@@ -4414,10 +4024,7 @@
     "name": "RAN",
     "to": "ConfigRule",
     "description": "The rule a check ran, as it is declared now. From a broken rule to what it was written for: (:RuleCheck)-[:RAN]->(:ConfigRule)-[:IMPLEMENTS]->(:SpecRequirement).",
-    "realm": "world",
-    "producers": [
-     "configRulesByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(Run)-[:DECIDED]->(Receipt)",
@@ -4425,10 +4032,7 @@
     "name": "DECIDED",
     "to": "Receipt",
     "description": "The RECEIPTS for a run: every decision the Gatekeeper made on its behalf (act, request, refused and by which rule), and a person's answers.",
-    "realm": "world",
-    "producers": [
-     "agentModelReceiptsOfRun"
-    ]
+    "realm": "world"
    },
    {
     "key": "(Run)-[:FOR]->(Duty)",
@@ -4436,10 +4040,7 @@
     "name": "FOR",
     "to": "Duty",
     "description": "The RUNS made for a duty: its checks and the repairs they started, each with how it ended.",
-    "realm": "world",
-    "producers": [
-     "agentModelRunsOfDuty"
-    ]
+    "realm": "world"
    },
    {
     "key": "(Run)-[:FOR]->(Routine)",
@@ -4447,10 +4048,7 @@
     "name": "FOR",
     "to": "Routine",
     "description": "The RUNS of a routine: each time it ran, what started it, whether it only observed, and how it ended.",
-    "realm": "world",
-    "producers": [
-     "agentModelRunsOfRoutine"
-    ]
+    "realm": "world"
    },
    {
     "key": "(Run)-[:RAISED]->(Request)",
@@ -4458,10 +4056,7 @@
     "name": "RAISED",
     "to": "Request",
     "description": "The REQUESTS a run raised \u2014 writes it asked a person to approve \u2014 with the outcome: done, failed, rejected, expired or pending, and the business keys the call named as key_<field>.",
-    "realm": "world",
-    "producers": [
-     "agentModelRequestsOfRun"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecChange)-[:HAS_TASK]->(SpecTask)",
@@ -4469,10 +4064,7 @@
     "name": "HAS_TASK",
     "to": "SpecTask",
     "description": "What there is to do for a change.",
-    "realm": "world",
-    "producers": [
-     "specTaskByChange"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecChange)-[:IN_DOCUMENT]->(SpecDocument)",
@@ -4480,10 +4072,7 @@
     "name": "IN_DOCUMENT",
     "to": "SpecDocument",
     "description": "The document it is in.",
-    "realm": "world",
-    "producers": [
-     "specDocumentByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecChange)-[:PROPOSES]->(SpecProposal)",
@@ -4491,10 +4080,7 @@
     "name": "PROPOSES",
     "to": "SpecProposal",
     "description": "What a change would do, requirement by requirement.",
-    "realm": "world",
-    "producers": [
-     "specProposalByChange"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecChange)-[:STATED_IN]->(SpecSection)",
@@ -4502,10 +4088,7 @@
     "name": "STATED_IN",
     "to": "SpecSection",
     "description": "The section of the document it is stated in.",
-    "realm": "world",
-    "producers": [
-     "specSectionByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecCriterion)-[:HAS_EXAMPLE]->(SpecExample)",
@@ -4513,10 +4096,7 @@
     "name": "HAS_EXAMPLE",
     "to": "SpecExample",
     "description": "The made-up records that show a criterion, and how they came out.",
-    "realm": "world",
-    "producers": [
-     "specExampleByCriterion"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecCriterion)-[:IN_DOCUMENT]->(SpecDocument)",
@@ -4524,10 +4104,7 @@
     "name": "IN_DOCUMENT",
     "to": "SpecDocument",
     "description": "The document it is in.",
-    "realm": "world",
-    "producers": [
-     "specDocumentByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecCriterion)-[:STATED_IN]->(SpecSection)",
@@ -4535,10 +4112,7 @@
     "name": "STATED_IN",
     "to": "SpecSection",
     "description": "The section of the document it is stated in.",
-    "realm": "world",
-    "producers": [
-     "specSectionByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecDecision)-[:IN_DOCUMENT]->(SpecDocument)",
@@ -4546,10 +4120,7 @@
     "name": "IN_DOCUMENT",
     "to": "SpecDocument",
     "description": "The document it is in.",
-    "realm": "world",
-    "producers": [
-     "specDocumentByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecDecision)-[:OVERRULES]->(SpecConstraint)",
@@ -4557,10 +4128,7 @@
     "name": "OVERRULES",
     "to": "SpecConstraint",
     "description": "The requirements a decision has give way.",
-    "realm": "world",
-    "producers": [
-     "specConstraintByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecDecision)-[:OVERRULES]->(SpecOutcome)",
@@ -4568,10 +4136,7 @@
     "name": "OVERRULES",
     "to": "SpecOutcome",
     "description": "The requirements a decision has give way.",
-    "realm": "world",
-    "producers": [
-     "specOutcomeByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecDecision)-[:OVERRULES]->(SpecQuestion)",
@@ -4579,10 +4144,7 @@
     "name": "OVERRULES",
     "to": "SpecQuestion",
     "description": "The requirements a decision has give way.",
-    "realm": "world",
-    "producers": [
-     "specQuestionByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecDecision)-[:OVERRULES]->(SpecStatement)",
@@ -4590,10 +4152,7 @@
     "name": "OVERRULES",
     "to": "SpecStatement",
     "description": "The requirements a decision has give way.",
-    "realm": "world",
-    "producers": [
-     "specStatementByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecDecision)-[:REPLACES]->(SpecDecision)",
@@ -4601,10 +4160,7 @@
     "name": "REPLACES",
     "to": "SpecDecision",
     "description": "The decisions a decision takes the place of.",
-    "realm": "world",
-    "producers": [
-     "specDecisionByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecDecision)-[:SERVES]->(SpecConstraint)",
@@ -4612,10 +4168,7 @@
     "name": "SERVES",
     "to": "SpecConstraint",
     "description": "The requirements a decision was taken for.",
-    "realm": "world",
-    "producers": [
-     "specConstraintByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecDecision)-[:SERVES]->(SpecOutcome)",
@@ -4623,10 +4176,7 @@
     "name": "SERVES",
     "to": "SpecOutcome",
     "description": "The requirements a decision was taken for.",
-    "realm": "world",
-    "producers": [
-     "specOutcomeByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecDecision)-[:SERVES]->(SpecQuestion)",
@@ -4634,10 +4184,7 @@
     "name": "SERVES",
     "to": "SpecQuestion",
     "description": "The requirements a decision was taken for.",
-    "realm": "world",
-    "producers": [
-     "specQuestionByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecDecision)-[:SERVES]->(SpecStatement)",
@@ -4645,10 +4192,7 @@
     "name": "SERVES",
     "to": "SpecStatement",
     "description": "The requirements a decision was taken for.",
-    "realm": "world",
-    "producers": [
-     "specStatementByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecDecision)-[:STATED_IN]->(SpecSection)",
@@ -4656,10 +4200,7 @@
     "name": "STATED_IN",
     "to": "SpecSection",
     "description": "The section of the document it is stated in.",
-    "realm": "world",
-    "producers": [
-     "specSectionByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecDecision)-[:UPHOLDS]->(SpecConstraint)",
@@ -4667,10 +4208,7 @@
     "name": "UPHOLDS",
     "to": "SpecConstraint",
     "description": "The requirements a decision keeps where not all could be met.",
-    "realm": "world",
-    "producers": [
-     "specConstraintByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecDecision)-[:UPHOLDS]->(SpecOutcome)",
@@ -4678,10 +4216,7 @@
     "name": "UPHOLDS",
     "to": "SpecOutcome",
     "description": "The requirements a decision keeps where not all could be met.",
-    "realm": "world",
-    "producers": [
-     "specOutcomeByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecDecision)-[:UPHOLDS]->(SpecQuestion)",
@@ -4689,10 +4224,7 @@
     "name": "UPHOLDS",
     "to": "SpecQuestion",
     "description": "The requirements a decision keeps where not all could be met.",
-    "realm": "world",
-    "producers": [
-     "specQuestionByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecDecision)-[:UPHOLDS]->(SpecStatement)",
@@ -4700,10 +4232,7 @@
     "name": "UPHOLDS",
     "to": "SpecStatement",
     "description": "The requirements a decision keeps where not all could be met.",
-    "realm": "world",
-    "producers": [
-     "specStatementByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecDocument)-[:HAS_ELEMENT]->(SpecChange)",
@@ -4711,10 +4240,7 @@
     "name": "HAS_ELEMENT",
     "to": "SpecChange",
     "description": "Everything a document was found to say.",
-    "realm": "world",
-    "producers": [
-     "specChangeByDocumentKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecDocument)-[:HAS_ELEMENT]->(SpecConstraint)",
@@ -4722,10 +4248,7 @@
     "name": "HAS_ELEMENT",
     "to": "SpecConstraint",
     "description": "Everything a document was found to say.",
-    "realm": "world",
-    "producers": [
-     "specConstraintByDocumentKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecDocument)-[:HAS_ELEMENT]->(SpecCriterion)",
@@ -4733,10 +4256,7 @@
     "name": "HAS_ELEMENT",
     "to": "SpecCriterion",
     "description": "Everything a document was found to say.",
-    "realm": "world",
-    "producers": [
-     "specCriterionByDocumentKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecDocument)-[:HAS_ELEMENT]->(SpecDecision)",
@@ -4744,10 +4264,7 @@
     "name": "HAS_ELEMENT",
     "to": "SpecDecision",
     "description": "Everything a document was found to say.",
-    "realm": "world",
-    "producers": [
-     "specDecisionByDocumentKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecDocument)-[:HAS_ELEMENT]->(SpecOutcome)",
@@ -4755,10 +4272,7 @@
     "name": "HAS_ELEMENT",
     "to": "SpecOutcome",
     "description": "Everything a document was found to say.",
-    "realm": "world",
-    "producers": [
-     "specOutcomeByDocumentKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecDocument)-[:HAS_ELEMENT]->(SpecProposal)",
@@ -4766,10 +4280,7 @@
     "name": "HAS_ELEMENT",
     "to": "SpecProposal",
     "description": "Everything a document was found to say.",
-    "realm": "world",
-    "producers": [
-     "specProposalByDocumentKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecDocument)-[:HAS_ELEMENT]->(SpecQuestion)",
@@ -4777,10 +4288,7 @@
     "name": "HAS_ELEMENT",
     "to": "SpecQuestion",
     "description": "Everything a document was found to say.",
-    "realm": "world",
-    "producers": [
-     "specQuestionByDocumentKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecDocument)-[:HAS_ELEMENT]->(SpecStatement)",
@@ -4788,10 +4296,7 @@
     "name": "HAS_ELEMENT",
     "to": "SpecStatement",
     "description": "Everything a document was found to say.",
-    "realm": "world",
-    "producers": [
-     "specStatementByDocumentKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecDocument)-[:HAS_ELEMENT]->(SpecTask)",
@@ -4799,10 +4304,7 @@
     "name": "HAS_ELEMENT",
     "to": "SpecTask",
     "description": "Everything a document was found to say.",
-    "realm": "world",
-    "producers": [
-     "specTaskByDocumentKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecProposal)-[:CHANGES]->(SpecConstraint)",
@@ -4810,10 +4312,7 @@
     "name": "CHANGES",
     "to": "SpecConstraint",
     "description": "The requirement a proposal would change, where it is there already.",
-    "realm": "world",
-    "producers": [
-     "specConstraintByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecProposal)-[:CHANGES]->(SpecOutcome)",
@@ -4821,10 +4320,7 @@
     "name": "CHANGES",
     "to": "SpecOutcome",
     "description": "The requirement a proposal would change, where it is there already.",
-    "realm": "world",
-    "producers": [
-     "specOutcomeByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecProposal)-[:CHANGES]->(SpecQuestion)",
@@ -4832,10 +4328,7 @@
     "name": "CHANGES",
     "to": "SpecQuestion",
     "description": "The requirement a proposal would change, where it is there already.",
-    "realm": "world",
-    "producers": [
-     "specQuestionByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecProposal)-[:CHANGES]->(SpecStatement)",
@@ -4843,10 +4336,7 @@
     "name": "CHANGES",
     "to": "SpecStatement",
     "description": "The requirement a proposal would change, where it is there already.",
-    "realm": "world",
-    "producers": [
-     "specStatementByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecProposal)-[:IN_DOCUMENT]->(SpecDocument)",
@@ -4854,10 +4344,7 @@
     "name": "IN_DOCUMENT",
     "to": "SpecDocument",
     "description": "The document it is in.",
-    "realm": "world",
-    "producers": [
-     "specDocumentByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecProposal)-[:STATED_IN]->(SpecSection)",
@@ -4865,10 +4352,7 @@
     "name": "STATED_IN",
     "to": "SpecSection",
     "description": "The section of the document it is stated in.",
-    "realm": "world",
-    "producers": [
-     "specSectionByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecRequirement)-[:HAS_CRITERION]->(SpecCriterion)",
@@ -4876,10 +4360,7 @@
     "name": "HAS_CRITERION",
     "to": "SpecCriterion",
     "description": "How a requirement is told to be met.",
-    "realm": "world",
-    "producers": [
-     "specCriterionByRequirement"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecRequirement)-[:IN_DOCUMENT]->(SpecDocument)",
@@ -4887,10 +4368,7 @@
     "name": "IN_DOCUMENT",
     "to": "SpecDocument",
     "description": "The document it is in.",
-    "realm": "world",
-    "producers": [
-     "specDocumentByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecRequirement)-[:STATED_IN]->(SpecSection)",
@@ -4898,10 +4376,7 @@
     "name": "STATED_IN",
     "to": "SpecSection",
     "description": "The section of the document it is stated in.",
-    "realm": "world",
-    "producers": [
-     "specSectionByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecSection)-[:HAS_ELEMENT]->(SpecChange)",
@@ -4909,10 +4384,7 @@
     "name": "HAS_ELEMENT",
     "to": "SpecChange",
     "description": "Everything stated in a section.",
-    "realm": "world",
-    "producers": [
-     "specChangeBySection"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecSection)-[:HAS_ELEMENT]->(SpecConstraint)",
@@ -4920,10 +4392,7 @@
     "name": "HAS_ELEMENT",
     "to": "SpecConstraint",
     "description": "Everything stated in a section.",
-    "realm": "world",
-    "producers": [
-     "specConstraintBySection"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecSection)-[:HAS_ELEMENT]->(SpecCriterion)",
@@ -4931,10 +4400,7 @@
     "name": "HAS_ELEMENT",
     "to": "SpecCriterion",
     "description": "Everything stated in a section.",
-    "realm": "world",
-    "producers": [
-     "specCriterionBySection"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecSection)-[:HAS_ELEMENT]->(SpecDecision)",
@@ -4942,10 +4408,7 @@
     "name": "HAS_ELEMENT",
     "to": "SpecDecision",
     "description": "Everything stated in a section.",
-    "realm": "world",
-    "producers": [
-     "specDecisionBySection"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecSection)-[:HAS_ELEMENT]->(SpecOutcome)",
@@ -4953,10 +4416,7 @@
     "name": "HAS_ELEMENT",
     "to": "SpecOutcome",
     "description": "Everything stated in a section.",
-    "realm": "world",
-    "producers": [
-     "specOutcomeBySection"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecSection)-[:HAS_ELEMENT]->(SpecProposal)",
@@ -4964,10 +4424,7 @@
     "name": "HAS_ELEMENT",
     "to": "SpecProposal",
     "description": "Everything stated in a section.",
-    "realm": "world",
-    "producers": [
-     "specProposalBySection"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecSection)-[:HAS_ELEMENT]->(SpecQuestion)",
@@ -4975,10 +4432,7 @@
     "name": "HAS_ELEMENT",
     "to": "SpecQuestion",
     "description": "Everything stated in a section.",
-    "realm": "world",
-    "producers": [
-     "specQuestionBySection"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecSection)-[:HAS_ELEMENT]->(SpecStatement)",
@@ -4986,10 +4440,7 @@
     "name": "HAS_ELEMENT",
     "to": "SpecStatement",
     "description": "Everything stated in a section.",
-    "realm": "world",
-    "producers": [
-     "specStatementBySection"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecSection)-[:HAS_ELEMENT]->(SpecTask)",
@@ -4997,10 +4448,7 @@
     "name": "HAS_ELEMENT",
     "to": "SpecTask",
     "description": "Everything stated in a section.",
-    "realm": "world",
-    "producers": [
-     "specTaskBySection"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecSection)-[:HAS_SECTION]->(SpecSection)",
@@ -5008,10 +4456,7 @@
     "name": "HAS_SECTION",
     "to": "SpecSection",
     "description": "The sections directly in a section.",
-    "realm": "world",
-    "producers": [
-     "specSectionByParent"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecSection)-[:IN_DOCUMENT]->(SpecDocument)",
@@ -5019,10 +4464,7 @@
     "name": "IN_DOCUMENT",
     "to": "SpecDocument",
     "description": "The document it is in.",
-    "realm": "world",
-    "producers": [
-     "specDocumentByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecTask)-[:CHECKS]->(SpecConstraint)",
@@ -5030,10 +4472,7 @@
     "name": "CHECKS",
     "to": "SpecConstraint",
     "description": "The requirements a task tests.",
-    "realm": "world",
-    "producers": [
-     "specConstraintByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecTask)-[:CHECKS]->(SpecCriterion)",
@@ -5041,10 +4480,7 @@
     "name": "CHECKS",
     "to": "SpecCriterion",
     "description": "The criteria a task tests.",
-    "realm": "world",
-    "producers": [
-     "specCriterionByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecTask)-[:CHECKS]->(SpecOutcome)",
@@ -5052,10 +4488,7 @@
     "name": "CHECKS",
     "to": "SpecOutcome",
     "description": "The requirements a task tests.",
-    "realm": "world",
-    "producers": [
-     "specOutcomeByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecTask)-[:CHECKS]->(SpecQuestion)",
@@ -5063,10 +4496,7 @@
     "name": "CHECKS",
     "to": "SpecQuestion",
     "description": "The requirements a task tests.",
-    "realm": "world",
-    "producers": [
-     "specQuestionByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecTask)-[:CHECKS]->(SpecStatement)",
@@ -5074,10 +4504,7 @@
     "name": "CHECKS",
     "to": "SpecStatement",
     "description": "The requirements a task tests.",
-    "realm": "world",
-    "producers": [
-     "specStatementByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecTask)-[:HAS_TASK]->(SpecTask)",
@@ -5085,10 +4512,7 @@
     "name": "HAS_TASK",
     "to": "SpecTask",
     "description": "The tasks a task is made of.",
-    "realm": "world",
-    "producers": [
-     "specTaskByParent"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecTask)-[:IMPLEMENTS]->(SpecConstraint)",
@@ -5096,10 +4520,7 @@
     "name": "IMPLEMENTS",
     "to": "SpecConstraint",
     "description": "The requirements a part of this world, a rule or a task is for.",
-    "realm": "world",
-    "producers": [
-     "specConstraintByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecTask)-[:IMPLEMENTS]->(SpecCriterion)",
@@ -5107,10 +4528,7 @@
     "name": "IMPLEMENTS",
     "to": "SpecCriterion",
     "description": "The criteria it was made for by name.",
-    "realm": "world",
-    "producers": [
-     "specCriterionByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecTask)-[:IMPLEMENTS]->(SpecDecision)",
@@ -5118,10 +4536,7 @@
     "name": "IMPLEMENTS",
     "to": "SpecDecision",
     "description": "The decisions it was made because of.",
-    "realm": "world",
-    "producers": [
-     "specDecisionByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecTask)-[:IMPLEMENTS]->(SpecOutcome)",
@@ -5129,10 +4544,7 @@
     "name": "IMPLEMENTS",
     "to": "SpecOutcome",
     "description": "The requirements a part of this world, a rule or a task is for.",
-    "realm": "world",
-    "producers": [
-     "specOutcomeByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecTask)-[:IMPLEMENTS]->(SpecQuestion)",
@@ -5140,10 +4552,7 @@
     "name": "IMPLEMENTS",
     "to": "SpecQuestion",
     "description": "The requirements a part of this world, a rule or a task is for.",
-    "realm": "world",
-    "producers": [
-     "specQuestionByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecTask)-[:IMPLEMENTS]->(SpecStatement)",
@@ -5151,10 +4560,7 @@
     "name": "IMPLEMENTS",
     "to": "SpecStatement",
     "description": "The requirements a part of this world, a rule or a task is for.",
-    "realm": "world",
-    "producers": [
-     "specStatementByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecTask)-[:IN_DOCUMENT]->(SpecDocument)",
@@ -5162,10 +4568,7 @@
     "name": "IN_DOCUMENT",
     "to": "SpecDocument",
     "description": "The document it is in.",
-    "realm": "world",
-    "producers": [
-     "specDocumentByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(SpecTask)-[:STATED_IN]->(SpecSection)",
@@ -5173,10 +4576,7 @@
     "name": "STATED_IN",
     "to": "SpecSection",
     "description": "The section of the document it is stated in.",
-    "realm": "world",
-    "producers": [
-     "specSectionByKey"
-    ]
+    "realm": "world"
    },
    {
     "key": "(TextUse)-[:HAS_TEXT]->(LoggedText)",
@@ -5184,10 +4584,7 @@
     "name": "HAS_TEXT",
     "to": "LoggedText",
     "description": "The whole text of a use in the activity log: a prompt's message, a reply, a tool's arguments or result. Only its owner's, and only while it is kept.",
-    "realm": "world",
-    "producers": [
-     "loggedTexts"
-    ]
+    "realm": "world"
    },
    {
     "key": "(WorldCatalog)-[:NAMES]->(WorldName)",
@@ -5195,10 +4592,7 @@
     "name": "NAMES",
     "to": "WorldName",
     "description": "The names of what is installed: each realm, its saved views and the world's own, and its types, each with its kind and one line. MATCH (n:WorldName) bare lists them.",
-    "realm": "world",
-    "producers": [
-     "worldSearchNames"
-    ]
+    "realm": "world"
    },
    {
     "key": "(WorldName)-[:DESCRIBED_BY]->(WorldDescription)",
@@ -5206,10 +4600,7 @@
     "name": "DESCRIBED_BY",
     "to": "WorldDescription",
     "description": "What a name in this world is: a realm's schema, a saved view's contract, or a type with every edge that reaches it.",
-    "realm": "world",
-    "producers": [
-     "worldSearchDescriptions"
-    ]
+    "realm": "world"
    },
    {
     "key": "(WorldSearch)-[:FINDS]->(WorldMatch)",
@@ -5217,10 +4608,7 @@
     "name": "FINDS",
     "to": "WorldMatch",
     "description": "What answers a question, best first: the saved views that fit it, with their contracts, then the types to query when none does.",
-    "realm": "world",
-    "producers": [
-     "worldSearchMatches"
-    ]
+    "realm": "world"
    }
   ],
   "warnings": [],
@@ -5231,8 +4619,7 @@
    "name": "r.name",
    "to": "r.to",
    "description": "r.description",
-   "realm": "r.realm",
-   "producers": "r.producers"
+   "realm": "r.realm"
   },
   "metrics": {
    "durationMs": 131,
@@ -5507,7 +4894,7 @@
     "realm": "requirements",
     "language": null,
     "url": null,
-    "description": "How the entities of this world connect. SELECT THIS for \"what leads from a payment to an account\", \"how do these realms join up\", \"where do these records come from\". One row per relationship: the types at its ends, what it means, the realm that declares it, and the `producers` that fetch it, none where its records are only stored. One that starts at the user is how a world comes by those records in the first place.",
+    "description": "How the entities of this world connect. SELECT THIS for \"what leads from a payment to an account\", \"how do these realms join up\". One row per relationship: the types at its ends, what it means and the realm that declares it. One that starts at the user is how a world comes by those records in the first place.",
     "reads": [
      "(AssistantUser)-[:HAS_CONFIG]->(ConfigRelationship)",
      "(AssistantUser)-[:HAS_CONFIG]->(ConfigType)",
@@ -5517,7 +4904,6 @@
      "ConfigRelationship.from",
      "ConfigRelationship.key",
      "ConfigRelationship.name",
-     "ConfigRelationship.producers",
      "ConfigRelationship.realm",
      "ConfigRelationship.to",
      "ConfigType",
