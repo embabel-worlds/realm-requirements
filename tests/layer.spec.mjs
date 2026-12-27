@@ -137,6 +137,18 @@ test("a failure is shown, is not retried in a loop, and can be tried again", asy
   await expect(box(page, "payments-policy")).toBeVisible();
 });
 
+test("a world with no requirements yet is mapped without a word on their state", async ({ page }) => {
+  const errors = await open(page, { fixtures: { [STATUS]: env(STATUS, []) } });
+  await expect(page.locator("#lede")).toContainText("No requirements yet: bring some in.");
+  await expect(page.locator("#lede").getByRole("link")).toHaveAttribute("href", "requirements.html");
+  await expect(box(page, "payments-policy")).toContainText("2 entities, 2 rules");
+  await expect(page.locator("#map .legend, #map .dot, #map .stack")).toHaveCount(0);
+  await box(page, "payments-policy").click();
+  await expect(line(page, "Payment", "Account")).toContainText("FROM");
+  await expect(page.locator(".legend, .dot")).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
 test("a world with nothing in it says so", async ({ page }) => {
   await open(page, { fixtures: { [ENTITIES]: env(ENTITIES, []), [TIES]: env(TIES, []), [PARTS]: env(PARTS, []), [STATUS]: env(STATUS, []) } });
   await expect(page.locator("#map")).toContainText("Nothing is installed in this world yet");
